@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - TaruGuardians</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #00f0ff; --primary-dark: #00b4d8; --secondary: #7b2ff7;
+            --accent: #ff2d75; --gold: #ffd700; --bg: #0a0a1a;
+            --bg-card: rgba(15,15,35,0.9); --glass-border: rgba(255,255,255,0.08);
+            --text: #fff; --text-secondary: rgba(255,255,255,0.7); --text-muted: rgba(255,255,255,0.4);
+            --success: #00ff88; --error: #ff4444; --warning: #ffaa00; --sidebar-width: 260px;
+        }
+
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+        .dash-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+            background: radial-gradient(ellipse at 20% 80%, rgba(255,45,117,0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(123,47,247,0.05) 0%, transparent 50%),
+                linear-gradient(135deg, #0a0a1a, #0d0d2b, #0a0a1a);
+        }
+
+        .dash-grid {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+            background: linear-gradient(90deg, rgba(255,45,117,0.02) 1px, transparent 1px), linear-gradient(0deg, rgba(255,45,117,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed; left: 0; top: 0; width: var(--sidebar-width); height: 100vh;
+            background: rgba(10,10,30,0.95); backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border); z-index: 100;
+            display: flex; flex-direction: column; transition: transform 0.3s ease; overflow-y: auto;
+        }
+
+        .sidebar-header { padding: 24px 20px; border-bottom: 1px solid var(--glass-border); text-align: center; }
+
+        .sidebar-logo {
+            font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: 2px;
+        }
+
+        .sidebar-logo-sub { font-size: 10px; color: var(--accent); letter-spacing: 3px; font-family: 'Rajdhani', sans-serif; font-weight: 600; text-transform: uppercase; margin-top: 4px; }
+
+        .sidebar-user { padding: 20px; border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; gap: 12px; }
+
+        .sidebar-avatar {
+            width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--gold));
+            display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;
+            overflow: hidden; flex-shrink: 0; border: 2px solid var(--accent);
+        }
+
+        .sidebar-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .sidebar-user-info { overflow: hidden; }
+        .sidebar-user-name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sidebar-user-role { font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; font-family: 'Rajdhani', sans-serif; font-weight: 600; }
+
+        .sidebar-nav { flex: 1; padding: 16px 12px; }
+
+        .sidebar-nav-item {
+            display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px;
+            color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease; cursor: pointer; margin-bottom: 4px;
+        }
+
+        .sidebar-nav-item:hover { background: rgba(255,45,117,0.05); color: var(--text); }
+
+        .sidebar-nav-item.active {
+            background: linear-gradient(135deg, rgba(255,45,117,0.1), rgba(255,215,0,0.1));
+            color: var(--accent); border: 1px solid rgba(255,45,117,0.15);
+        }
+
+        .sidebar-nav-item i { width: 20px; text-align: center; font-size: 16px; }
+        .sidebar-footer { padding: 16px; border-top: 1px solid var(--glass-border); }
+
+        .sidebar-logout {
+            display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px;
+            color: var(--error); font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.3s;
+            border: none; background: none; width: 100%; text-align: left;
+        }
+
+        .sidebar-logout:hover { background: rgba(255,68,68,0.1); }
+
+        /* Main Content */
+        .main-content { margin-left: var(--sidebar-width); padding: 32px; position: relative; z-index: 1; min-height: 100vh; }
+
+        /* Mobile */
+        .mobile-header {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+            background: rgba(10,10,30,0.95); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border); z-index: 200;
+            padding: 0 16px; align-items: center; justify-content: space-between;
+        }
+
+        .mobile-menu-btn { background: none; border: none; color: var(--text); font-size: 24px; cursor: pointer; padding: 8px; }
+
+        .mobile-logo {
+            font-family: 'Orbitron', sans-serif; font-size: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 99; }
+
+        .page-header { margin-bottom: 32px; }
+        .page-title { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+        .page-subtitle { color: var(--text-muted); font-size: 14px; }
+
+        /* Stats */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
+
+        .stat-card {
+            background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 16px;
+            padding: 24px; backdrop-filter: blur(10px); transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+
+        .stat-card:hover { border-color: rgba(255,45,117,0.2); transform: translateY(-2px); }
+
+        .stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent), var(--gold)); }
+
+        .stat-card .stat-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px; }
+        .stat-card .stat-icon.red { background: rgba(255,45,117,0.1); color: var(--accent); }
+        .stat-card .stat-icon.purple { background: rgba(123,47,247,0.1); color: var(--secondary); }
+        .stat-card .stat-icon.blue { background: rgba(0,240,255,0.1); color: var(--primary); }
+        .stat-card .stat-icon.gold { background: rgba(255,215,0,0.1); color: var(--gold); }
+        .stat-card .stat-icon.green { background: rgba(0,255,136,0.1); color: var(--success); }
+        .stat-card .stat-icon.orange { background: rgba(255,170,0,0.1); color: var(--warning); }
+
+        .stat-card .stat-value { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+        .stat-card .stat-label { font-size: 13px; color: var(--text-muted); }
+
+        /* Sections */
+        .dash-section { background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 16px; padding: 24px; margin-bottom: 24px; backdrop-filter: blur(10px); }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+        .section-title { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .section-title i { color: var(--accent); }
+
+        /* Buttons */
+        .btn { padding: 10px 20px; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; border: none; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, var(--accent), var(--secondary)); color: white; box-shadow: 0 4px 15px rgba(255,45,117,0.3); }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255,45,117,0.4); }
+        .btn-outline { background: transparent; border: 1px solid var(--glass-border); color: var(--text-secondary); }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-danger { background: rgba(255,68,68,0.1); border: 1px solid rgba(255,68,68,0.3); color: var(--error); }
+        .btn-danger:hover { background: rgba(255,68,68,0.2); }
+        .btn-success { background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.3); color: var(--success); }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+
+        /* Tables */
+        .table-container { overflow-x: auto; }
+        .dash-table { width: 100%; border-collapse: collapse; }
+        .dash-table th { padding: 12px 16px; text-align: left; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--glass-border); font-family: 'Rajdhani', sans-serif; font-weight: 600; }
+        .dash-table td { padding: 14px 16px; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.03); }
+        .dash-table tr:hover td { background: rgba(255,45,117,0.02); }
+
+        .user-cell { display: flex; align-items: center; gap: 10px; }
+        .user-cell-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; overflow: hidden; }
+        .user-cell-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .user-cell-info { overflow: hidden; }
+        .user-cell-name { font-weight: 600; font-size: 14px; }
+        .user-cell-email { font-size: 12px; color: var(--text-muted); }
+
+        .role-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .role-admin { background: rgba(255,45,117,0.1); color: var(--accent); border: 1px solid rgba(255,45,117,0.2); }
+        .role-user { background: rgba(0,240,255,0.1); color: var(--primary); border: 1px solid rgba(0,240,255,0.2); }
+
+        .status-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .status-active { background: rgba(0,255,136,0.1); color: #00ff88; border: 1px solid rgba(0,255,136,0.2); }
+        .status-inactive { background: rgba(255,68,68,0.1); color: #ff4444; border: 1px solid rgba(255,68,68,0.2); }
+        .status-pending { background: rgba(255,170,0,0.1); color: #ffaa00; border: 1px solid rgba(255,170,0,0.2); }
+        .status-approved { background: rgba(0,255,136,0.1); color: #00ff88; border: 1px solid rgba(0,255,136,0.2); }
+        .status-rejected { background: rgba(255,68,68,0.1); color: #ff4444; border: 1px solid rgba(255,68,68,0.2); }
+        .status-reviewed { background: rgba(0,240,255,0.1); color: #00f0ff; border: 1px solid rgba(0,240,255,0.2); }
+
+        /* Search */
+        .search-bar { display: flex; gap: 12px; flex-wrap: wrap; }
+        .search-input { padding: 10px 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: 10px; color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: all 0.3s; min-width: 200px; }
+        .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,45,117,0.1); }
+        .search-input::placeholder { color: var(--text-muted); }
+
+        select.search-input { cursor: pointer; }
+        select.search-input option { background: #1a1a3a; color: var(--text); }
+
+        /* Pagination */
+        .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+        .page-btn { padding: 8px 14px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); color: var(--text-secondary); cursor: pointer; font-size: 13px; transition: all 0.3s; }
+        .page-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .page-btn.active { background: rgba(255,45,117,0.15); border-color: var(--accent); color: var(--accent); }
+        .page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* Empty State */
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+        .empty-state i { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
+        .empty-state p { font-size: 14px; }
+
+        /* Notification */
+        .dash-notification { position: fixed; top: 20px; right: 20px; z-index: 2000; padding: 14px 24px; border-radius: 12px; backdrop-filter: blur(20px); border: 1px solid var(--glass-border); font-size: 14px; transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.68,-0.55,0.265,1.55); max-width: 400px; }
+        .dash-notification.show { transform: translateX(0); }
+        .dash-notification.success { background: rgba(0,255,136,0.1); border-color: rgba(0,255,136,0.3); color: var(--success); }
+        .dash-notification.error { background: rgba(255,68,68,0.1); border-color: rgba(255,68,68,0.3); color: var(--error); }
+
+        /* Tab content */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay.show { display: block; }
+            .mobile-header { display: flex; }
+            .main-content { margin-left: 0; padding: 80px 16px 32px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .page-title { font-size: 22px; }
+        }
+
+        @media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="dash-bg"></div>
+    <div class="dash-grid"></div>
+    <div class="dash-notification" id="notification"></div>
+
+    <div class="mobile-header">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="mobile-logo">ADMIN PANEL</div>
+        <button class="mobile-menu-btn" onclick="TaruAuth.logout()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">TARUGUARDIANS</div>
+            <div class="sidebar-logo-sub">Admin Panel</div>
+        </div>
+        <div class="sidebar-user">
+            <div class="sidebar-avatar" id="sidebarAvatar"><span id="sidebarAvatarText">A</span></div>
+            <div class="sidebar-user-info">
+                <div class="sidebar-user-name" id="sidebarUserName">Admin</div>
+                <div class="sidebar-user-role">Administrator</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a class="sidebar-nav-item active" data-section="overview" onclick="switchSection('overview')"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a class="sidebar-nav-item" data-section="users" onclick="switchSection('users')"><i class="fas fa-users"></i> Users</a>
+            <a class="sidebar-nav-item" data-section="submissions" onclick="switchSection('submissions')"><i class="fas fa-file-alt"></i> Submissions</a>
+            <a class="sidebar-nav-item" href="dashboard.html"><i class="fas fa-user"></i> My Dashboard</a>
+            <a class="sidebar-nav-item" href="index.html"><i class="fas fa-home"></i> Back to Home</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="sidebar-logout" onclick="TaruAuth.logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <!-- OVERVIEW -->
+        <div class="tab-content active" id="section-overview">
+            <div class="page-header">
+                <h1 class="page-title">Admin Dashboard</h1>
+                <p class="page-subtitle">System overview and management</p>
+            </div>
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card"><div class="stat-icon red"><i class="fas fa-users"></i></div><div class="stat-value" id="statTotal">0</div><div class="stat-label">Total Users</div></div>
+                <div class="stat-card"><div class="stat-icon green"><i class="fas fa-user-check"></i></div><div class="stat-value" id="statActive">0</div><div class="stat-label">Active Users</div></div>
+                <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-user-times"></i></div><div class="stat-value" id="statInactive">0</div><div class="stat-label">Inactive</div></div>
+                <div class="stat-card"><div class="stat-icon blue"><i class="fab fa-google"></i></div><div class="stat-value" id="statGoogle">0</div><div class="stat-label">Google Users</div></div>
+                <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-file-alt"></i></div><div class="stat-value" id="statSubs">0</div><div class="stat-label">Submissions</div></div>
+                <div class="stat-card"><div class="stat-icon gold"><i class="fas fa-certificate"></i></div><div class="stat-value" id="statCerts">0</div><div class="stat-label">Certificates</div></div>
+            </div>
+
+            <div class="dash-section">
+                <div class="section-header"><h2 class="section-title"><i class="fas fa-user-plus"></i> Recent Users</h2></div>
+                <div id="recentUsersTable">
+                    <div class="empty-state"><i class="fas fa-users"></i><p>No users yet.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- USERS -->
+        <div class="tab-content" id="section-users">
+            <div class="page-header">
+                <h1 class="page-title">User Management</h1>
+                <p class="page-subtitle">Manage all registered users</p>
+            </div>
+            <div class="dash-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-users"></i> All Users</h2>
+                    <div class="search-bar">
+                        <input type="text" class="search-input" id="userSearch" placeholder="Search users..." oninput="searchUsers()">
+                        <select class="search-input" id="roleFilter" onchange="searchUsers()" style="min-width:120px;">
+                            <option value="">All Roles</option>
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                        <select class="search-input" id="statusFilter" onchange="searchUsers()" style="min-width:130px;">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container" id="usersTableContainer">
+                    <div class="empty-state"><i class="fas fa-users"></i><p>Loading users...</p></div>
+                </div>
+                <div class="pagination" id="usersPagination"></div>
+            </div>
+        </div>
+
+        <!-- SUBMISSIONS -->
+        <div class="tab-content" id="section-submissions">
+            <div class="page-header">
+                <h1 class="page-title">Form Submissions</h1>
+                <p class="page-subtitle">View and manage all form submissions</p>
+            </div>
+            <div class="dash-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-file-alt"></i> All Submissions</h2>
+                    <div class="search-bar">
+                        <select class="search-input" id="subStatusFilter" onchange="loadSubmissions()" style="min-width:130px;">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="reviewed">Reviewed</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container" id="submissionsTableContainer">
+                    <div class="empty-state"><i class="fas fa-file-alt"></i><p>Loading submissions...</p></div>
+                </div>
+                <div class="pagination" id="subsPagination"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="frontend-auth.js"></script>
+    <script>
+        if (!TaruAuth.requireAdmin()) { /* redirects */ }
+
+        var usersPage = 1;
+        var subsPage = 1;
+
+        async function initAdmin() {
+            try {
+                var res = await TaruAuth.authFetch('/admin/stats');
+                var data = await res.json();
+                if (data.success) {
+                    renderStats(data.stats);
+                    renderRecentUsers(data.stats.recentUsers);
+                }
+                var user = TaruAuth.getUser();
+                if (user) {
+                    document.getElementById('sidebarUserName').textContent = user.name || 'Admin';
+                    document.getElementById('sidebarAvatarText').textContent = (user.name || 'A').charAt(0).toUpperCase();
+                }
+            } catch (err) { console.error('Admin init error:', err); }
+        }
+
+        function renderStats(stats) {
+            document.getElementById('statTotal').textContent = stats.totalUsers || 0;
+            document.getElementById('statActive').textContent = stats.activeUsers || 0;
+            document.getElementById('statInactive').textContent = stats.inactiveUsers || 0;
+            document.getElementById('statGoogle').textContent = stats.googleUsers || 0;
+            document.getElementById('statSubs').textContent = stats.totalSubmissions || 0;
+            document.getElementById('statCerts').textContent = stats.totalCertificates || 0;
+        }
+
+        function renderRecentUsers(users) {
+            if (!users || users.length === 0) {
+                document.getElementById('recentUsersTable').innerHTML = '<div class="empty-state"><i class="fas fa-users"></i><p>No users yet.</p></div>';
+                return;
+            }
+            var html = '<table class="dash-table"><thead><tr><th>User</th><th>Auth</th><th>Joined</th></tr></thead><tbody>';
+            users.forEach(function(u) {
+                var initial = (u.name || 'U').charAt(0).toUpperCase();
+                var avatar = u.profilePicture ? '<img src="' + u.profilePicture + '" alt="">' : initial;
+                html += '<tr><td><div class="user-cell"><div class="user-cell-avatar">' + avatar + '</div><div class="user-cell-info"><div class="user-cell-name">' + escapeHtml(u.name) + '</div><div class="user-cell-email">' + escapeHtml(u.email) + '</div></div></div></td>';
+                html += '<td>' + (u.authProvider || 'local') + '</td>';
+                html += '<td>' + new Date(u.createdAt).toLocaleDateString() + '</td></tr>';
+            });
+            document.getElementById('recentUsersTable').innerHTML = html + '</tbody></table>';
+        }
+
+        async function searchUsers() {
+            usersPage = 1;
+            await loadUsers();
+        }
+
+        async function loadUsers(page) {
+            page = page || usersPage;
+            usersPage = page;
+            var search = document.getElementById('userSearch').value.trim();
+            var role = document.getElementById('roleFilter').value;
+            var status = document.getElementById('statusFilter').value;
+            var query = '?page=' + page + '&limit=15';
+            if (search) query += '&search=' + encodeURIComponent(search);
+            if (role) query += '&role=' + role;
+            if (status) query += '&status=' + status;
+
+            try {
+                var res = await TaruAuth.authFetch('/admin/users' + query);
+                var data = await res.json();
+                if (data.success) {
+                    renderUsersTable(data.users);
+                    renderPagination('usersPagination', data.pagination, 'loadUsers');
+                }
+            } catch (err) { console.error('Load users error:', err); }
+        }
+
+        function renderUsersTable(users) {
+            var container = document.getElementById('usersTableContainer');
+            if (!users || users.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-users"></i><p>No users found.</p></div>';
+                return;
+            }
+            var html = '<table class="dash-table"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Auth</th><th>Joined</th><th>Actions</th></tr></thead><tbody>';
+            users.forEach(function(u) {
+                var initial = (u.name || 'U').charAt(0).toUpperCase();
+                var avatar = u.profilePicture ? '<img src="' + u.profilePicture + '" alt="">' : initial;
+                html += '<tr><td><div class="user-cell"><div class="user-cell-avatar">' + avatar + '</div><div class="user-cell-info"><div class="user-cell-name">' + escapeHtml(u.name) + '</div><div class="user-cell-email">' + escapeHtml(u.email) + '</div></div></div></td>';
+                html += '<td><span class="role-badge role-' + u.role + '">' + u.role + '</span></td>';
+                html += '<td><span class="status-badge status-' + (u.isActive ? 'active' : 'inactive') + '">' + (u.isActive ? 'Active' : 'Inactive') + '</span></td>';
+                html += '<td>' + (u.authProvider || 'local') + '</td>';
+                html += '<td>' + new Date(u.createdAt).toLocaleDateString() + '</td>';
+                html += '<td style="white-space:nowrap;">';
+                if (u.role === 'user') {
+                    html += '<button class="btn btn-outline btn-sm" onclick="changeRole(\'' + u._id + '\', \'admin\')" title="Make Admin"><i class="fas fa-crown"></i></button> ';
+                } else {
+                    html += '<button class="btn btn-outline btn-sm" onclick="changeRole(\'' + u._id + '\', \'user\')" title="Remove Admin"><i class="fas fa-user"></i></button> ';
+                }
+                if (u.isActive) {
+                    html += '<button class="btn btn-outline btn-sm" onclick="toggleUserStatus(\'' + u._id + '\', false)" title="Deactivate"><i class="fas fa-ban"></i></button> ';
+                } else {
+                    html += '<button class="btn btn-success btn-sm" onclick="toggleUserStatus(\'' + u._id + '\', true)" title="Activate"><i class="fas fa-check"></i></button> ';
+                }
+                html += '<button class="btn btn-danger btn-sm" onclick="deleteUser(\'' + u._id + '\')" title="Delete"><i class="fas fa-trash"></i></button>';
+                html += '</td></tr>';
+            });
+            container.innerHTML = html + '</tbody></table>';
+        }
+
+        async function changeRole(userId, newRole) {
+            if (!confirm('Change this user\'s role to ' + newRole + '?')) return;
+            try {
+                var res = await TaruAuth.authFetch('/admin/users/' + userId, { method: 'PUT', body: JSON.stringify({ role: newRole }) });
+                var data = await res.json();
+                if (data.success) { showNotification('Role updated', 'success'); loadUsers(); initAdmin(); }
+                else { showNotification(data.message || 'Failed', 'error'); }
+            } catch (err) { showNotification('Error', 'error'); }
+        }
+
+        async function toggleUserStatus(userId, isActive) {
+            try {
+                var res = await TaruAuth.authFetch('/admin/users/' + userId, { method: 'PUT', body: JSON.stringify({ isActive: isActive }) });
+                var data = await res.json();
+                if (data.success) { showNotification('User ' + (isActive ? 'activated' : 'deactivated'), 'success'); loadUsers(); initAdmin(); }
+                else { showNotification(data.message || 'Failed', 'error'); }
+            } catch (err) { showNotification('Error', 'error'); }
+        }
+
+        async function deleteUser(userId) {
+            if (!confirm('Are you sure you want to permanently delete this user? This cannot be undone.')) return;
+            try {
+                var res = await TaruAuth.authFetch('/admin/users/' + userId, { method: 'DELETE' });
+                var data = await res.json();
+                if (data.success) { showNotification('User deleted', 'success'); loadUsers(); initAdmin(); }
+                else { showNotification(data.message || 'Failed', 'error'); }
+            } catch (err) { showNotification('Error', 'error'); }
+        }
+
+        async function loadSubmissions(page) {
+            page = page || subsPage;
+            subsPage = page;
+            var status = document.getElementById('subStatusFilter').value;
+            var query = '?page=' + page + '&limit=15';
+            if (status) query += '&status=' + status;
+
+            try {
+                var res = await TaruAuth.authFetch('/admin/submissions' + query);
+                var data = await res.json();
+                if (data.success) {
+                    renderSubmissionsTable(data.submissions);
+                    renderPagination('subsPagination', data.pagination, 'loadSubmissions');
+                }
+            } catch (err) { console.error('Load submissions error:', err); }
+        }
+
+        function renderSubmissionsTable(subs) {
+            var container = document.getElementById('submissionsTableContainer');
+            if (!subs || subs.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-file-alt"></i><p>No submissions found.</p></div>';
+                return;
+            }
+            var html = '<table class="dash-table"><thead><tr><th>User</th><th>Form Type</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
+            subs.forEach(function(s) {
+                html += '<tr><td><div class="user-cell-info"><div class="user-cell-name">' + escapeHtml(s.userName) + '</div><div class="user-cell-email">' + escapeHtml(s.userEmail) + '</div></div></td>';
+                html += '<td>' + escapeHtml(s.formType) + '</td>';
+                html += '<td>' + new Date(s.submittedAt).toLocaleDateString() + '</td>';
+                html += '<td><span class="status-badge status-' + s.status + '">' + s.status + '</span></td>';
+                html += '<td style="white-space:nowrap;">';
+                html += '<select class="search-input" style="padding:6px 8px;font-size:12px;min-width:100px;" onchange="updateSubmissionStatus(\'' + s.userId + '\', \'' + s._id + '\', this.value)">';
+                ['pending', 'reviewed', 'approved', 'rejected'].forEach(function(st) {
+                    html += '<option value="' + st + '"' + (s.status === st ? ' selected' : '') + '>' + st.charAt(0).toUpperCase() + st.slice(1) + '</option>';
+                });
+                html += '</select></td></tr>';
+            });
+            container.innerHTML = html + '</tbody></table>';
+        }
+
+        async function updateSubmissionStatus(userId, subId, status) {
+            try {
+                var res = await TaruAuth.authFetch('/admin/submissions/' + userId + '/' + subId, { method: 'PUT', body: JSON.stringify({ status: status }) });
+                var data = await res.json();
+                if (data.success) { showNotification('Status updated', 'success'); }
+                else { showNotification(data.message || 'Failed', 'error'); loadSubmissions(); }
+            } catch (err) { showNotification('Error', 'error'); }
+        }
+
+        function renderPagination(containerId, pagination, fnName) {
+            var container = document.getElementById(containerId);
+            if (!pagination || pagination.pages <= 1) { container.innerHTML = ''; return; }
+            var html = '';
+            html += '<button class="page-btn" onclick="' + fnName + '(' + (pagination.page - 1) + ')"' + (pagination.page <= 1 ? ' disabled' : '') + '><i class="fas fa-chevron-left"></i></button>';
+            for (var i = 1; i <= pagination.pages; i++) {
+                if (i === pagination.page || i === 1 || i === pagination.pages || Math.abs(i - pagination.page) <= 2) {
+                    html += '<button class="page-btn' + (i === pagination.page ? ' active' : '') + '" onclick="' + fnName + '(' + i + ')">' + i + '</button>';
+                } else if (Math.abs(i - pagination.page) === 3) {
+                    html += '<span style="color:var(--text-muted);padding:8px 4px;">...</span>';
+                }
+            }
+            html += '<button class="page-btn" onclick="' + fnName + '(' + (pagination.page + 1) + ')"' + (pagination.page >= pagination.pages ? ' disabled' : '') + '><i class="fas fa-chevron-right"></i></button>';
+            container.innerHTML = html;
+        }
+
+        function switchSection(section) {
+            document.querySelectorAll('.tab-content').forEach(function(t) { t.classList.remove('active'); });
+            document.getElementById('section-' + section).classList.add('active');
+            document.querySelectorAll('.sidebar-nav-item').forEach(function(n) { n.classList.remove('active'); });
+            var navItem = document.querySelector('.sidebar-nav-item[data-section="' + section + '"]');
+            if (navItem) navItem.classList.add('active');
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('show');
+            if (section === 'users') loadUsers();
+            if (section === 'submissions') loadSubmissions();
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('show');
+        }
+
+        function showNotification(msg, type) {
+            var el = document.getElementById('notification');
+            el.textContent = msg;
+            el.className = 'dash-notification ' + type + ' show';
+            setTimeout(function() { el.classList.remove('show'); }, 4000);
+        }
+
+        function escapeHtml(text) { var div = document.createElement('div'); div.textContent = text || ''; return div.innerHTML; }
+
+        initAdmin();
+    </script>
+</body>
+</html>

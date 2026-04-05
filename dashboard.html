@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TaruGuardians</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #00f0ff;
+            --primary-dark: #00b4d8;
+            --secondary: #7b2ff7;
+            --accent: #ff2d75;
+            --gold: #ffd700;
+            --bg: #0a0a1a;
+            --bg-card: rgba(15, 15, 35, 0.9);
+            --glass-border: rgba(255,255,255,0.08);
+            --text: #ffffff;
+            --text-secondary: rgba(255,255,255,0.7);
+            --text-muted: rgba(255,255,255,0.4);
+            --success: #00ff88;
+            --error: #ff4444;
+            --sidebar-width: 260px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .dash-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(0,240,255,0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(123,47,247,0.05) 0%, transparent 50%),
+                linear-gradient(135deg, #0a0a1a, #0d0d2b, #0a0a1a);
+        }
+
+        .dash-grid {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+            background: linear-gradient(90deg, rgba(0,240,255,0.02) 1px, transparent 1px), linear-gradient(0deg, rgba(0,240,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            position: fixed; left: 0; top: 0; width: var(--sidebar-width); height: 100vh;
+            background: rgba(10,10,30,0.95); backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border); z-index: 100;
+            display: flex; flex-direction: column; transition: transform 0.3s ease; overflow-y: auto;
+        }
+
+        .sidebar-header { padding: 24px 20px; border-bottom: 1px solid var(--glass-border); text-align: center; }
+
+        .sidebar-logo {
+            font-family: 'Orbitron', sans-serif; font-size: 16px; font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--gold));
+            -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: 2px;
+        }
+
+        .sidebar-user {
+            padding: 20px; border-bottom: 1px solid var(--glass-border);
+            display: flex; align-items: center; gap: 12px;
+        }
+
+        .sidebar-avatar {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 16px; overflow: hidden; flex-shrink: 0;
+            border: 2px solid var(--primary);
+        }
+
+        .sidebar-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .sidebar-user-info { overflow: hidden; }
+        .sidebar-user-name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sidebar-user-role { font-size: 11px; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; font-family: 'Rajdhani', sans-serif; font-weight: 600; }
+
+        .sidebar-nav { flex: 1; padding: 16px 12px; }
+
+        .sidebar-nav-item {
+            display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+            border-radius: 12px; color: var(--text-secondary); text-decoration: none;
+            font-size: 14px; font-weight: 500; transition: all 0.3s ease; cursor: pointer; margin-bottom: 4px;
+        }
+
+        .sidebar-nav-item:hover { background: rgba(0,240,255,0.05); color: var(--text); }
+
+        .sidebar-nav-item.active {
+            background: linear-gradient(135deg, rgba(0,240,255,0.1), rgba(123,47,247,0.1));
+            color: var(--primary); border: 1px solid rgba(0,240,255,0.15);
+        }
+
+        .sidebar-nav-item i { width: 20px; text-align: center; font-size: 16px; }
+
+        .sidebar-footer { padding: 16px; border-top: 1px solid var(--glass-border); }
+
+        .sidebar-logout {
+            display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+            border-radius: 12px; color: var(--error); font-size: 14px; font-weight: 500;
+            cursor: pointer; transition: all 0.3s; border: none; background: none; width: 100%; text-align: left;
+        }
+
+        .sidebar-logout:hover { background: rgba(255,68,68,0.1); }
+
+        /* === MAIN CONTENT === */
+        .main-content { margin-left: var(--sidebar-width); padding: 32px; position: relative; z-index: 1; min-height: 100vh; }
+
+        /* === MOBILE HEADER === */
+        .mobile-header {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+            background: rgba(10,10,30,0.95); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border); z-index: 200;
+            padding: 0 16px; align-items: center; justify-content: space-between;
+        }
+
+        .mobile-menu-btn { background: none; border: none; color: var(--text); font-size: 24px; cursor: pointer; padding: 8px; }
+
+        .mobile-logo {
+            font-family: 'Orbitron', sans-serif; font-size: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--gold));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 99; }
+
+        /* === PAGE HEADER === */
+        .page-header { margin-bottom: 32px; }
+        .page-title { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+        .page-subtitle { color: var(--text-muted); font-size: 14px; }
+
+        /* === STATS CARDS === */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 32px; }
+
+        .stat-card {
+            background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 16px;
+            padding: 24px; backdrop-filter: blur(10px); transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+
+        .stat-card:hover { border-color: rgba(0,240,255,0.2); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+
+        .stat-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .stat-card .stat-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px;
+        }
+
+        .stat-card .stat-icon.blue { background: rgba(0,240,255,0.1); color: var(--primary); }
+        .stat-card .stat-icon.purple { background: rgba(123,47,247,0.1); color: var(--secondary); }
+        .stat-card .stat-icon.pink { background: rgba(255,45,117,0.1); color: var(--accent); }
+        .stat-card .stat-icon.gold { background: rgba(255,215,0,0.1); color: var(--gold); }
+
+        .stat-card .stat-value { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+        .stat-card .stat-label { font-size: 13px; color: var(--text-muted); }
+
+        /* === SECTIONS === */
+        .dash-section {
+            background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 16px;
+            padding: 24px; margin-bottom: 24px; backdrop-filter: blur(10px);
+        }
+
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .section-title { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .section-title i { color: var(--primary); }
+
+        /* === BUTTONS === */
+        .btn {
+            padding: 10px 20px; border-radius: 10px; font-family: 'Inter', sans-serif;
+            font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+            border: none; display: inline-flex; align-items: center; gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            color: white; box-shadow: 0 4px 15px rgba(0,180,216,0.3);
+        }
+
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,180,216,0.4); }
+
+        .btn-outline { background: transparent; border: 1px solid var(--glass-border); color: var(--text-secondary); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        .btn-danger { background: rgba(255,68,68,0.1); border: 1px solid rgba(255,68,68,0.3); color: var(--error); }
+        .btn-danger:hover { background: rgba(255,68,68,0.2); }
+
+        /* === PROFILE === */
+        .profile-grid { display: grid; grid-template-columns: 200px 1fr; gap: 32px; }
+
+        .profile-avatar-large {
+            width: 120px; height: 120px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;
+            font-size: 40px; font-weight: 800; border: 3px solid var(--primary);
+            box-shadow: 0 0 30px rgba(0,240,255,0.2); overflow: hidden;
+        }
+
+        .profile-avatar-large img { width: 100%; height: 100%; object-fit: cover; }
+
+        .profile-details { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        .profile-field {
+            padding: 12px; background: rgba(255,255,255,0.02); border-radius: 10px; border: 1px solid var(--glass-border);
+        }
+
+        .profile-field-label {
+            font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;
+            margin-bottom: 4px; font-family: 'Rajdhani', sans-serif; font-weight: 600;
+        }
+
+        .profile-field-value { font-size: 14px; font-weight: 500; }
+
+        /* === FORMS === */
+        .form-group { margin-bottom: 16px; }
+
+        .form-label {
+            font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;
+            margin-bottom: 6px; display: block; font-family: 'Rajdhani', sans-serif; font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.04);
+            border: 1px solid var(--glass-border); border-radius: 10px; color: var(--text);
+            font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: all 0.3s;
+        }
+
+        .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,240,255,0.1); }
+        .form-input::placeholder { color: var(--text-muted); }
+        textarea.form-input { resize: vertical; min-height: 80px; }
+
+        /* === TABLES === */
+        .table-container { overflow-x: auto; }
+        .dash-table { width: 100%; border-collapse: collapse; }
+
+        .dash-table th {
+            padding: 12px 16px; text-align: left; font-size: 11px; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--glass-border);
+            font-family: 'Rajdhani', sans-serif; font-weight: 600;
+        }
+
+        .dash-table td { padding: 14px 16px; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.03); }
+        .dash-table tr:hover td { background: rgba(0,240,255,0.02); }
+
+        .status-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .status-pending { background: rgba(255,170,0,0.1); color: #ffaa00; border: 1px solid rgba(255,170,0,0.2); }
+        .status-approved { background: rgba(0,255,136,0.1); color: #00ff88; border: 1px solid rgba(0,255,136,0.2); }
+        .status-rejected { background: rgba(255,68,68,0.1); color: #ff4444; border: 1px solid rgba(255,68,68,0.2); }
+        .status-reviewed { background: rgba(0,240,255,0.1); color: #00f0ff; border: 1px solid rgba(0,240,255,0.2); }
+
+        /* === CERTIFICATE CARDS === */
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+
+        .cert-card {
+            background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border);
+            border-radius: 12px; padding: 20px; transition: all 0.3s;
+        }
+
+        .cert-card:hover { border-color: rgba(0,240,255,0.2); }
+
+        .cert-icon {
+            width: 40px; height: 40px; border-radius: 10px; background: rgba(255,215,0,0.1);
+            color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px;
+        }
+
+        .cert-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+        .cert-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+        .cert-date { font-size: 12px; color: var(--text-muted); }
+        .cert-actions { margin-top: 12px; display: flex; gap: 8px; }
+
+        /* === EMPTY STATE === */
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+        .empty-state i { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
+        .empty-state p { font-size: 14px; margin-bottom: 16px; }
+
+        /* === MODAL === */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 1000;
+            display: none; justify-content: center; align-items: center; padding: 20px;
+        }
+
+        .modal-overlay.show { display: flex; }
+
+        .modal-content {
+            background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 20px;
+            padding: 32px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .modal-title { font-size: 18px; font-weight: 700; }
+
+        .modal-close { background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; padding: 4px; }
+        .modal-close:hover { color: var(--text); }
+
+        /* === NOTIFICATION === */
+        .dash-notification {
+            position: fixed; top: 20px; right: 20px; z-index: 2000; padding: 14px 24px;
+            border-radius: 12px; backdrop-filter: blur(20px); border: 1px solid var(--glass-border);
+            font-size: 14px; transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            max-width: 400px;
+        }
+
+        .dash-notification.show { transform: translateX(0); }
+        .dash-notification.success { background: rgba(0,255,136,0.1); border-color: rgba(0,255,136,0.3); color: var(--success); }
+        .dash-notification.error { background: rgba(255,68,68,0.1); border-color: rgba(255,68,68,0.3); color: var(--error); }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay.show { display: block; }
+            .mobile-header { display: flex; }
+            .main-content { margin-left: 0; padding: 80px 16px 32px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .profile-grid { grid-template-columns: 1fr; text-align: center; }
+            .profile-details { grid-template-columns: 1fr; }
+            .page-title { font-size: 22px; }
+        }
+
+        @media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr; } }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div class="dash-bg"></div>
+    <div class="dash-grid"></div>
+    <div class="dash-notification" id="notification"></div>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="mobile-logo">TARUGUARDIANS</div>
+        <button class="mobile-menu-btn" onclick="TaruAuth.logout()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header"><div class="sidebar-logo">TARUGUARDIANS</div></div>
+        <div class="sidebar-user">
+            <div class="sidebar-avatar" id="sidebarAvatar"><span id="sidebarAvatarText">U</span></div>
+            <div class="sidebar-user-info">
+                <div class="sidebar-user-name" id="sidebarUserName">User</div>
+                <div class="sidebar-user-role" id="sidebarUserRole">Member</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a class="sidebar-nav-item active" data-section="overview" onclick="switchSection('overview')"><i class="fas fa-th-large"></i> Overview</a>
+            <a class="sidebar-nav-item" data-section="profile" onclick="switchSection('profile')"><i class="fas fa-user"></i> Profile</a>
+            <a class="sidebar-nav-item" data-section="certificates" onclick="switchSection('certificates')"><i class="fas fa-certificate"></i> Certificates</a>
+            <a class="sidebar-nav-item" data-section="submissions" onclick="switchSection('submissions')"><i class="fas fa-file-alt"></i> Submissions</a>
+            <a class="sidebar-nav-item" data-section="settings" onclick="switchSection('settings')"><i class="fas fa-cog"></i> Settings</a>
+            <a class="sidebar-nav-item" href="index.html"><i class="fas fa-home"></i> Back to Home</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="sidebar-logout" onclick="TaruAuth.logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- OVERVIEW -->
+        <div class="tab-content active" id="section-overview">
+            <div class="page-header">
+                <h1 class="page-title">Welcome back, <span id="welcomeName">User</span>!</h1>
+                <p class="page-subtitle">Here's your dashboard overview</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-certificate"></i></div><div class="stat-value" id="statCerts">0</div><div class="stat-label">Certificates</div></div>
+                <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-file-alt"></i></div><div class="stat-value" id="statSubmissions">0</div><div class="stat-label">Submissions</div></div>
+                <div class="stat-card"><div class="stat-icon pink"><i class="fas fa-calendar-check"></i></div><div class="stat-value" id="statEvents">0</div><div class="stat-label">Events</div></div>
+                <div class="stat-card"><div class="stat-icon gold"><i class="fas fa-clock"></i></div><div class="stat-value" id="statDays">0</div><div class="stat-label">Days Active</div></div>
+            </div>
+            <div class="dash-section">
+                <div class="section-header"><h2 class="section-title"><i class="fas fa-history"></i> Recent Certificates</h2></div>
+                <div id="recentCerts"><div class="empty-state"><i class="fas fa-certificate"></i><p>No certificates yet.</p><button class="btn btn-primary" onclick="switchSection('certificates')"><i class="fas fa-plus"></i> Add Certificate</button></div></div>
+            </div>
+            <div class="dash-section">
+                <div class="section-header"><h2 class="section-title"><i class="fas fa-file-alt"></i> Recent Submissions</h2></div>
+                <div id="recentSubmissions"><div class="empty-state"><i class="fas fa-file-alt"></i><p>No submissions yet.</p></div></div>
+            </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="tab-content" id="section-profile">
+            <div class="page-header"><h1 class="page-title">My Profile</h1><p class="page-subtitle">Manage your personal information</p></div>
+            <div class="dash-section">
+                <div class="profile-grid">
+                    <div style="text-align:center;">
+                        <div class="profile-avatar-large" id="profileAvatarLarge"><span id="profileAvatarText">U</span></div>
+                        <button class="btn btn-outline" onclick="document.getElementById('avatarUpload').click()" style="margin-top:8px;"><i class="fas fa-camera"></i> Change Photo</button>
+                        <input type="file" id="avatarUpload" accept="image/*" style="display:none" onchange="uploadAvatar(this)">
+                    </div>
+                    <div>
+                        <form id="profileForm" onsubmit="updateProfile(event)">
+                            <div class="profile-details">
+                                <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" type="text" id="profileName" placeholder="Your name"></div>
+                                <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" id="profileEmail" disabled></div>
+                                <div class="form-group"><label class="form-label">Phone</label><input class="form-input" type="tel" id="profilePhone" placeholder="Phone number"></div>
+                                <div class="form-group"><label class="form-label">College</label><input class="form-input" type="text" id="profileCollege" placeholder="Your college"></div>
+                                <div class="form-group"><label class="form-label">Year</label><input class="form-input" type="text" id="profileYear" placeholder="Your year"></div>
+                                <div class="form-group"><label class="form-label">Bio</label><textarea class="form-input" id="profileBio" placeholder="Tell us about yourself"></textarea></div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="margin-top:16px;"><i class="fas fa-save"></i> Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CERTIFICATES -->
+        <div class="tab-content" id="section-certificates">
+            <div class="page-header"><h1 class="page-title">My Certificates</h1><p class="page-subtitle">Manage your certificates</p></div>
+            <div class="dash-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-certificate"></i> Certificates</h2>
+                    <button class="btn btn-primary" onclick="openModal('addCertModal')"><i class="fas fa-plus"></i> Add Certificate</button>
+                </div>
+                <div class="cert-grid" id="certGrid"><div class="empty-state"><i class="fas fa-certificate"></i><p>No certificates yet.</p></div></div>
+            </div>
+        </div>
+
+        <!-- SUBMISSIONS -->
+        <div class="tab-content" id="section-submissions">
+            <div class="page-header"><h1 class="page-title">Form Submissions</h1><p class="page-subtitle">View all your submissions</p></div>
+            <div class="dash-section">
+                <div class="section-header"><h2 class="section-title"><i class="fas fa-file-alt"></i> All Submissions</h2></div>
+                <div class="table-container" id="submissionsTable"><div class="empty-state"><i class="fas fa-file-alt"></i><p>No submissions yet.</p></div></div>
+            </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="tab-content" id="section-settings">
+            <div class="page-header"><h1 class="page-title">Settings</h1><p class="page-subtitle">Account settings</p></div>
+            <div class="dash-section">
+                <div class="section-header"><h2 class="section-title"><i class="fas fa-lock"></i> Change Password</h2></div>
+                <form onsubmit="changePassword(event)" style="max-width:400px;">
+                    <div class="form-group"><label class="form-label">Current Password</label><input class="form-input" type="password" id="currentPassword" placeholder="Current password"></div>
+                    <div class="form-group"><label class="form-label">New Password</label><input class="form-input" type="password" id="newPassword" placeholder="New password" minlength="6"></div>
+                    <div class="form-group"><label class="form-label">Confirm Password</label><input class="form-input" type="password" id="confirmNewPassword" placeholder="Confirm password"></div>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-key"></i> Update Password</button>
+                </form>
+            </div>
+            <div class="dash-section" style="margin-top:24px;">
+                <div class="section-header"><h2 class="section-title"><i class="fas fa-info-circle"></i> Account Info</h2></div>
+                <div id="accountInfo"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Certificate Modal -->
+    <div class="modal-overlay" id="addCertModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add Certificate</h3>
+                <button class="modal-close" onclick="closeModal('addCertModal')">&times;</button>
+            </div>
+            <form onsubmit="addCertificate(event)">
+                <div class="form-group"><label class="form-label">Certificate Name</label><input class="form-input" type="text" id="certName" placeholder="e.g., Web Dev Certificate" required></div>
+                <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="certDesc" placeholder="Brief description"></textarea></div>
+                <div class="form-group"><label class="form-label">Certificate File</label><input class="form-input" type="file" id="certFile" accept=".pdf,.jpg,.jpeg,.png,.webp"></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;"><i class="fas fa-plus"></i> Add Certificate</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="frontend-auth.js"></script>
+    <script>
+        if (!TaruAuth.requireAuth()) { /* redirects */ }
+
+        var userData = null;
+
+        async function initDashboard() {
+            try {
+                var res = await TaruAuth.authFetch('/users/profile');
+                var data = await res.json();
+                if (data.success) {
+                    userData = data.user;
+                    renderUserInfo();
+                    renderStats();
+                    loadCertificates();
+                    loadSubmissions();
+                    renderAccountInfo();
+                }
+            } catch (err) {
+                console.error('Dashboard init error:', err);
+            }
+        }
+
+        function renderUserInfo() {
+            if (!userData) return;
+            var initial = userData.name ? userData.name.charAt(0).toUpperCase() : 'U';
+            document.getElementById('welcomeName').textContent = userData.name || 'User';
+            document.getElementById('sidebarUserName').textContent = userData.name || 'User';
+            document.getElementById('sidebarUserRole').textContent = userData.role || 'Member';
+            document.getElementById('sidebarAvatarText').textContent = initial;
+            document.getElementById('profileAvatarText').textContent = initial;
+            document.getElementById('profileName').value = userData.name || '';
+            document.getElementById('profileEmail').value = userData.email || '';
+            document.getElementById('profilePhone').value = userData.phone || '';
+            document.getElementById('profileCollege').value = userData.college || '';
+            document.getElementById('profileYear').value = userData.year || '';
+            document.getElementById('profileBio').value = userData.bio || '';
+            if (userData.profilePicture) {
+                document.getElementById('profileAvatarLarge').innerHTML = '<img src="' + userData.profilePicture + '" alt="Avatar">';
+                document.getElementById('sidebarAvatar').innerHTML = '<img src="' + userData.profilePicture + '" alt="" style="width:100%;height:100%;object-fit:cover;">';
+            }
+        }
+
+        function renderStats() {
+            if (!userData) return;
+            document.getElementById('statCerts').textContent = userData.certificates ? userData.certificates.length : 0;
+            document.getElementById('statSubmissions').textContent = userData.formSubmissions ? userData.formSubmissions.length : 0;
+            document.getElementById('statEvents').textContent = userData.events ? userData.events.length : 0;
+            var days = Math.floor((Date.now() - new Date(userData.createdAt).getTime()) / (1000 * 60 * 60 * 24));
+            document.getElementById('statDays').textContent = days || 1;
+        }
+
+        function loadCertificates() {
+            var certs = userData.certificates || [];
+            var grid = document.getElementById('certGrid');
+            var recentDiv = document.getElementById('recentCerts');
+            if (certs.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><i class="fas fa-certificate"></i><p>No certificates yet.</p></div>';
+                return;
+            }
+            grid.innerHTML = certs.map(function(cert) {
+                return '<div class="cert-card"><div class="cert-icon"><i class="fas fa-award"></i></div>' +
+                    '<div class="cert-name">' + escapeHtml(cert.certificateName) + '</div>' +
+                    '<div class="cert-desc">' + escapeHtml(cert.description || '') + '</div>' +
+                    '<div class="cert-date"><i class="fas fa-calendar"></i> ' + new Date(cert.issueDate).toLocaleDateString() + '</div>' +
+                    '<div class="cert-actions">' +
+                    (cert.filePath ? '<a href="' + cert.filePath + '" target="_blank" class="btn btn-outline" style="font-size:12px;padding:6px 12px;"><i class="fas fa-download"></i> View</a>' : '') +
+                    '<button class="btn btn-danger" style="font-size:12px;padding:6px 12px;" onclick="deleteCertificate(\'' + cert._id + '\')"><i class="fas fa-trash"></i></button></div></div>';
+            }).join('');
+            var recent = certs.slice(-3).reverse();
+            recentDiv.innerHTML = '<div class="cert-grid">' + recent.map(function(cert) {
+                return '<div class="cert-card"><div class="cert-icon"><i class="fas fa-award"></i></div><div class="cert-name">' + escapeHtml(cert.certificateName) + '</div><div class="cert-date">' + new Date(cert.issueDate).toLocaleDateString() + '</div></div>';
+            }).join('') + '</div>';
+        }
+
+        async function addCertificate(e) {
+            e.preventDefault();
+            var formData = new FormData();
+            formData.append('certificateName', document.getElementById('certName').value.trim());
+            formData.append('description', document.getElementById('certDesc').value.trim());
+            var file = document.getElementById('certFile').files[0];
+            if (file) formData.append('certificate', file);
+            try {
+                var res = await TaruAuth.authFetch('/users/certificates', { method: 'POST', body: formData, headers: { 'Authorization': 'Bearer ' + TaruAuth.getToken() } });
+                var data = await res.json();
+                if (data.success) { showNotification('Certificate added!', 'success'); closeModal('addCertModal'); initDashboard(); }
+                else { showNotification(data.message || 'Failed', 'error'); }
+            } catch (err) { showNotification('Error adding certificate', 'error'); }
+        }
+
+        async function deleteCertificate(certId) {
+            if (!confirm('Delete this certificate?')) return;
+            try {
+                var res = await TaruAuth.authFetch('/users/certificates/' + certId, { method: 'DELETE' });
+                var data = await res.json();
+                if (data.success) { showNotification('Deleted', 'success'); initDashboard(); }
+            } catch (err) { showNotification('Error', 'error'); }
+        }
+
+        function loadSubmissions() {
+            var subs = userData.formSubmissions || [];
+            var container = document.getElementById('submissionsTable');
+            var recentDiv = document.getElementById('recentSubmissions');
+            if (subs.length === 0) { container.innerHTML = '<div class="empty-state"><i class="fas fa-file-alt"></i><p>No submissions yet.</p></div>'; return; }
+            var tableHTML = '<table class="dash-table"><thead><tr><th>Form Type</th><th>Submitted At</th><th>Status</th></tr></thead><tbody>';
+            subs.forEach(function(sub) {
+                tableHTML += '<tr><td>' + escapeHtml(sub.formType) + '</td><td>' + new Date(sub.submittedAt).toLocaleDateString() + '</td><td><span class="status-badge status-' + sub.status + '">' + sub.status + '</span></td></tr>';
+            });
+            container.innerHTML = tableHTML + '</tbody></table>';
+            var recent = subs.slice(-3).reverse();
+            var rHTML = '<table class="dash-table"><thead><tr><th>Form</th><th>Date</th><th>Status</th></tr></thead><tbody>';
+            recent.forEach(function(sub) { rHTML += '<tr><td>' + escapeHtml(sub.formType) + '</td><td>' + new Date(sub.submittedAt).toLocaleDateString() + '</td><td><span class="status-badge status-' + sub.status + '">' + sub.status + '</span></td></tr>'; });
+            recentDiv.innerHTML = rHTML + '</tbody></table>';
+        }
+
+        async function updateProfile(e) {
+            e.preventDefault();
+            var body = { name: document.getElementById('profileName').value.trim(), phone: document.getElementById('profilePhone').value.trim(), college: document.getElementById('profileCollege').value.trim(), year: document.getElementById('profileYear').value.trim(), bio: document.getElementById('profileBio').value.trim() };
+            try {
+                var res = await TaruAuth.authFetch('/users/profile', { method: 'PUT', body: JSON.stringify(body) });
+                var data = await res.json();
+                if (data.success) { TaruAuth.saveAuth(TaruAuth.getToken(), TaruAuth.getRefreshToken(), data.user); showNotification('Profile updated!', 'success'); initDashboard(); }
+                else { showNotification(data.message || 'Failed', 'error'); }
+            } catch (err) { showNotification('Error', 'error'); }
+        }
+
+        async function uploadAvatar(input) {
+            if (!input.files[0]) return;
+            var formData = new FormData();
+            formData.append('profilePicture', input.files[0]);
+            try {
+                var res = await TaruAuth.authFetch('/users/profile', { method: 'PUT', body: formData, headers: { 'Authorization': 'Bearer ' + TaruAuth.getToken() } });
+                var data = await res.json();
+                if (data.success) { TaruAuth.saveAuth(TaruAuth.getToken(), TaruAuth.getRefreshToken(), data.user); showNotification('Avatar updated!', 'success'); initDashboard(); }
+            } catch (err) { showNotification('Error', 'error'); }
+        }
+
+        async function changePassword(e) {
+            e.preventDefault();
+            var np = document.getElementById('newPassword').value;
+            var cn = document.getElementById('confirmNewPassword').value;
+            if (np !== cn) { showNotification('Passwords do not match', 'error'); return; }
+            if (np.length < 6) { showNotification('Min 6 characters', 'error'); return; }
+            try {
+                var res = await TaruAuth.authFetch('/users/change-password', { method: 'PUT', body: JSON.stringify({ currentPassword: document.getElementById('currentPassword').value, newPassword: np }) });
+                var data = await res.json();
+                if (data.success) { showNotification('Password changed!', 'success'); document.getElementById('currentPassword').value = ''; document.getElementById('newPassword').value = ''; document.getElementById('confirmNewPassword').value = ''; }
+                else { showNotification(data.message || 'Failed', 'error'); }
+            } catch (err) { showNotification('Error', 'error'); }
+        }
+
+        function renderAccountInfo() {
+            if (!userData) return;
+            document.getElementById('accountInfo').innerHTML = '<div class="profile-details" style="max-width:500px;">' +
+                '<div class="profile-field"><div class="profile-field-label">Account Created</div><div class="profile-field-value">' + new Date(userData.createdAt).toLocaleDateString() + '</div></div>' +
+                '<div class="profile-field"><div class="profile-field-label">Auth Provider</div><div class="profile-field-value">' + (userData.authProvider || 'Local') + '</div></div>' +
+                '<div class="profile-field"><div class="profile-field-label">Last Login</div><div class="profile-field-value">' + (userData.lastLogin ? new Date(userData.lastLogin).toLocaleString() : 'N/A') + '</div></div>' +
+                '<div class="profile-field"><div class="profile-field-label">Role</div><div class="profile-field-value" style="text-transform:capitalize;">' + (userData.role || 'User') + '</div></div></div>';
+        }
+
+        function switchSection(section) {
+            document.querySelectorAll('.tab-content').forEach(function(t) { t.classList.remove('active'); });
+            document.getElementById('section-' + section).classList.add('active');
+            document.querySelectorAll('.sidebar-nav-item').forEach(function(n) { n.classList.remove('active'); });
+            var navItem = document.querySelector('.sidebar-nav-item[data-section="' + section + '"]');
+            if (navItem) navItem.classList.add('active');
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('show');
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('show');
+        }
+
+        function openModal(id) { document.getElementById(id).classList.add('show'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+        function showNotification(msg, type) {
+            var el = document.getElementById('notification');
+            el.textContent = msg;
+            el.className = 'dash-notification ' + type + ' show';
+            setTimeout(function() { el.classList.remove('show'); }, 4000);
+        }
+
+        function escapeHtml(text) { var div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
+
+        initDashboard();
+    </script>
+</body>
+</html>
