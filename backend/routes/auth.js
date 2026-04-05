@@ -134,7 +134,7 @@ router.post('/login', async (req, res) => {
 // POST /api/auth/google
 router.post('/google', async (req, res) => {
     try {
-        const { credential } = req.body;
+        const { credential, googleUser: directGoogleUser } = req.body;
 
         if (!credential) {
             return res.status(400).json({
@@ -143,7 +143,16 @@ router.post('/google', async (req, res) => {
             });
         }
 
-        const googleUser = await verifyGoogleToken(credential);
+        let googleUser;
+
+        // If directGoogleUser is provided (from access token flow), use it directly
+        if (directGoogleUser && directGoogleUser.email && directGoogleUser.googleId) {
+            googleUser = directGoogleUser;
+        } else {
+            // Otherwise verify as ID token (from One Tap flow)
+            googleUser = await verifyGoogleToken(credential);
+        }
+
         if (!googleUser) {
             return res.status(401).json({
                 success: false,
