@@ -45,6 +45,14 @@ app.get('/api/health', (req, res) => {
     });
 });
 
+// Public config endpoint (exposes non-secret configuration to the frontend)
+app.get('/api/config', (req, res) => {
+    res.json({
+        success: true,
+        googleClientId: process.env.GOOGLE_CLIENT_ID || ''
+    });
+});
+
 // Seed admin user on first run
 const User = require('./models/User');
 const seedAdmin = async () => {
