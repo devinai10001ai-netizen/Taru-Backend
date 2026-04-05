@@ -1,0 +1,258 @@
+// YAHAN SE FIREBASE CODE START HAI - UPDATED VERSION
+<script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-analytics.js";
+    import {
+        getAuth,
+        signOut,
+        onAuthStateChanged,
+        updateProfile
+    } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-auth.js";
+    import { getFirestore } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+    import { getStorage } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-storage.js";
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AI239/Cslpsv712cstTkAesxldyW3LkE7/F_obddE",
+        authDomain: "tarugmardiane-demo.firebaseapp.com",
+        projectId: "tarugmardiane-demo",
+        storageBucket: "tarugmardiane-demo.firebaseStorage.app",
+        messagingSenderId: "BS316B5S208",
+        appId: "1 85316655528b.web.G2589c8Pab87598be15cac",
+        measurementId: "G-9VML276KG"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    // Global access ke liye
+    window.firebaseApp = app;
+    window.firebaseAnalytics = analytics;
+    window.firebaseAuth = auth;
+    window.firebaseDB = db;
+    window.firebaseStorage = storage;
+
+    console.log("🔥 Firebase initialized successfully!");
+
+    // User authentication state management
+    let currentUser = null;
+
+    // Auth state listener
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            // User is signed in
+            currentUser = user;
+            console.log('User logged in:', user.email);
+            updateUIForLoggedInUser(user);
+            logUserActivity('page_visit');
+        } else {
+            // User is signed out
+            currentUser = null;
+            console.log('User logged out');
+            updateUIForLoggedOutUser();
+        }
+    });
+
+    // Update UI for logged in user
+    function updateUIForLoggedInUser(user) {
+        // Navbar mein user info show karein
+        const navbarContainer = document.querySelector('.navbar-container');
+        const existingUserMenu = document.querySelector('.user-menu');
+
+        if (existingUserMenu) {
+            existingUserMenu.remove();
+        }
+
+        const userMenu = document.createElement('div');
+        userMenu.className = 'user-menu';
+        userMenu.innerHTML = `
+            <div class="user-info">
+                <span class="user-email">${user.email}</span>
+                <button class="logout-btn">Logout</button>
+            </div>
+        `;
+
+        // Navbar ke end mein user menu add karein
+        if (navbarContainer) {
+            navbarContainer.appendChild(userMenu);
+        }
+
+        // Logout button functionality
+        userMenu.querySelector('.logout-btn').addEventListener('click', handleLogout);
+    }
+
+    // Update UI for logged out user
+    function updateUIForLoggedOutUser() {
+        const userMenu = document.querySelector('.user-menu');
+        if (userMenu) {
+            userMenu.remove();
+        }
+    }
+
+    // Logout handler
+    async function handleLogout() {
+        try {
+            await signOut(auth);
+            console.log('User logged out successfully');
+            // Optional: Redirect to login page
+            // window.location.href = 'login.html';
+        } catch (error) {
+            console.error('Logout error:', error);
+        }
+    }
+
+    // User activity logging
+    async function logUserActivity(activityType, additionalData = {}) {
+        if (!currentUser) return;
+
+        try {
+            const { collection, addDoc } = await import("https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js");
+            const activityData = {
+                userId: currentUser.uid,
+                userEmail: currentUser.email,
+                activityType: activityType,
+                timestamp: new Date(),
+                ...additionalData
+            };
+
+            await addDoc(collection(db, "userActivities"), activityData);
+            console.log('Activity logged:', activityType);
+        } catch (error) {
+            console.error("Error logging activity: ", error);
+        }
+    }
+
+    // Contact form handler (updated with user tracking)
+    document.addEventListener('DOMContentLoaded', function() {
+        // Contact form setup
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const formData = {
+                    name: document.getElementById('name')?.value || 'N/A',
+                    email: document.getElementById('email')?.value || 'N/A',
+                    message: document.getElementById('message')?.value || 'N/A',
+                    timestamp: new Date(),
+                    page: 'TaruGuardians Homepage',
+                    userId: currentUser ? currentUser.uid : 'anonymous'
+                };
+
+                try {
+                    const { collection, addDoc } = await import("https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js");
+                    await addDoc(collection(db, "contacts"), formData);
+
+                    // Log contact form submission
+                    if (currentUser) {
+                        logUserActivity('contact_form_submission', {
+                            formData: formData
+                        });
+                    }
+
+                    alert('Message sent successfully!');
+                    contactForm.reset();
+                } catch (error) {
+                    console.error("Error saving contact: ", error);
+                    alert('Error sending message. Please try again.');
+                }
+            });
+        }
+
+        // Event registration tracking with user info
+        const eventCards = document.querySelectorAll('.event-card, .blog-card');
+        eventCards.forEach(card => {
+            card.addEventListener('click', async function() {
+                const eventData = {
+                    elementType: this.className,
+                    content: this.querySelector('.event-title, .blog-card-heading')?.textContent || 'Unknown',
+                    clickedAt: new Date(),
+                    url: window.location.href,
+                    userId: currentUser ? currentUser.uid : 'anonymous',
+                    userEmail: currentUser ? currentUser.email : 'anonymous'
+                };
+
+                try {
+                    const { collection, addDoc } = await import("https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js");
+                    await addDoc(collection(db, "userInteractions"), eventData);
+
+                    if (currentUser) {
+                        logUserActivity('content_click', {
+                            content: eventData.content,
+                            elementType: eventData.elementType
+                        });
+                    }
+
+                    console.log('Interaction logged:', eventData);
+                } catch (error) {
+                    console.error("Error logging interaction: ", error);
+                }
+            });
+        });
+
+        // Page view analytics with user tracking
+        const pageViewData = {
+            page: 'TaruGuardians Homepage',
+            visitedAt: new Date(),
+            userAgent: navigator.userAgent,
+            screenSize: `${window.innerWidth}x${window.innerHeight}`,
+            userId: currentUser ? currentUser.uid : 'anonymous',
+            userEmail: currentUser ? currentUser.email : 'anonymous'
+        };
+
+        try {
+            const { collection, addDoc } = await import("https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js");
+            await addDoc(collection(db, "pageViews"), pageViewData);
+        } catch (error) {
+            console.error("Error logging page view: ", error);
+        }
+    });
+
+    // Utility functions (existing)
+    window.saveToFirestore = async (collectionName, data) => {
+        try {
+            const { collection, addDoc } = await import("https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js");
+            const docRef = await addDoc(collection(db, collectionName), {
+                ...data,
+                timestamp: new Date(),
+                userId: currentUser ? currentUser.uid : 'anonymous'
+            });
+            return docRef.id;
+        } catch (error) {
+            console.error("Error saving to Firestore: ", error);
+            throw error;
+        }
+    };
+
+    window.uploadFile = async (file, path = 'uploads/') => {
+        try {
+            const { ref, uploadBytes, getDownloadURL } = await import("https://www.gstatic.com/firebasejs/9.22.1/firebase-storage.js");
+            const storageRef = ref(storage, `${path}${file.name}`);
+            const snapshot = await uploadBytes(storageRef, file);
+            const downloadURL = await getDownloadURL(snapshot.ref);
+
+            // Log file upload activity
+            if (currentUser) {
+                logUserActivity('file_upload', {
+                    fileName: file.name,
+                    filePath: path,
+                    downloadURL: downloadURL
+                });
+            }
+
+            return downloadURL;
+        } catch (error) {
+            console.error("Upload error:", error);
+            throw error;
+        }
+    };
+
+    // Export auth for global access
+    window.currentUser = () => currentUser;
+    window.handleLogout = handleLogout;
+</script>

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taru Website</title>
+    <!-- Google Fonts for Inter and Creepster -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Creepster&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 80px 0 0 0; /* Space for sticky navbar */
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        #home {
+            background-color: #ffffff; /* White background only for home section */
+        }
+
+        .header {
+            height: 5px !important;
+            min-height: 1px !important;
+            margin: 10px !important;
+            padding: 10px !important;
+            background: none !important;
+            border: 2px !important;
+        }
+
+        /* Home Section and content styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 120px;
+            height: auto;
+        }
+
+        .logo-text {
+            margin-left: 10px;
+        }
+
+        .logo-text h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo-text p {
+            margin: 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .content-section {
+            padding: 40px;
+            text-align: center;
+            min-height: 600px;
+        }
+
+        .main-content {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .center-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .center-text h2 {
+            color: #a41034;
+            font-size: 24px;
+            font-weight: normal;
+            margin-bottom: 0;
+        }
+
+        .center-text h1 {
+            color: #a41034;
+            font-size: 80px;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .center-text p {
+            color: #a41034;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .image-container {
+            position: absolute;
+        }
+
+        .img1 { top: 34%; left: 10%; width: 150px; height: 150px; border-radius: 50%; overflow: hidden; }
+        .img2 { top: 15%; left: 30%; width: 180px; height: 120px; border-radius: 10px; overflow: hidden; }
+        .img3 { top: 47%; right: 10%; width: 180px; height: 180px; border-radius: 50%; overflow: hidden; }
+        .img8 { bottom: 30%; left: 200px; width: 180px; height: 100px; border-radius: 40% 60% 60% 40% / 60% 30% 70% 40%; overflow: hidden; }
+        .img4 { bottom: 5%; left: 8%; width: 180px; height: 180px; transform: perspective(20px) rotateX(5deg); overflow: hidden; }
+        .img5 { bottom: 15%; left: 35%; width: 150px; height: 160px; border-radius: 10px; overflow: hidden; }
+        .img6 { bottom: 20%; right: 25%; width: 180px; height: 160px; border-radius: 40% 60% 60% 40% / 60% 30% 70% 40%; overflow: hidden; }
+        .img7 { top: 74%; right: 10%; width: 180px; height: 180px; border-radius: 10px; overflow: hidden; }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Falling Poster Card */
+        .falling-poster-card {
+            position: absolute;
+            left: 56%;
+            top: 0px; /* Directly below navbar (80px high) */
+            transform: translateX(-50%);
+            width: 350px;
+            background: #181823;
+            border-radius: 22px;
+            box-shadow: 0 8px 32px rgba(59,130,246,0.19);
+            border: 2px solid transparent; /* Start transparent for border animation */
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            z-index: 101;
+            opacity: 0;
+            animation:
+                    fallDown 2s cubic-bezier(.7,1.5,.7,1) forwards,
+                    vibrate 10s ease-in-out forwards 2s,
+                    moveLeftRight 10s ease-in-out forwards 12s,
+                    borderAnim 4s linear infinite;
+        }
+
+        .poster-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 18px 18px 0 0;
+            display: block;
+        }
+
+        .poster-desc {
+            background: #fff;
+            border-radius: 0 0 18px 18px;
+            padding: 22px 24px 18px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .desc-text {
+            color: #222;
+            font-size: 1.08rem;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            font-family: inherit;
+        }
+
+        .desc-btns {
+            display: flex;
+            gap: 14px;
+        }
+
+        .desc-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: #fff;
+            font-size: 1.08rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 28px;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+            box-shadow: 0 2px 12px rgba(59,130,246,0.12);
+            cursor: pointer;
+        }
+
+        .desc-btn:hover {
+            background: #1e40af;
+            color: #ffe066;
+        }
+
+        .desc-btn.secondary {
+            background: #fff;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        .desc-btn.secondary:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        /* Border animation */
+        @keyframes borderAnim {
+            0% {
+                border-color: #2563eb; /* Blue at start */
+            }
+            50% {
+                border-color: #ffe066; /* Yellow at midpoint */
+            }
+            100% {
+                border-color: #2563eb; /* Back to blue at end */
+            }
+        }
+
+        /* Falling poster animations */
+        @keyframes fallDown {
+            0% {
+                transform: translateX(-50%) translateY(-180px) scale(1.35);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(-50%) translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes vibrate {
+            0%, 100% {
+                transform: translateX(calc(-50%)) translateY(0) scale(1);
+            }
+            10% {
+                transform: translateX(calc(-50% + 24px)) translateY(0) scale(1);
+            }
+            20% {
+                transform: translateX(calc(-50% - 24px)) translateY(0) scale(1);
+            }
+            30% {
+                transform: translateX(calc(-50% + 16px)) translateY(0) scale(1);
+            }
+            40% {
+                transform: translateX(calc(-50% - 16px)) translateY(0) scale(1);
+            }
+            50% {
+                transform: translateX(calc(-50% + 8px)) translateY(0) scale(1);
+            }
+            60% {
+                transform: translateX(calc(-50% - 8px)) translateY(0) scale(1);
+            }
+            70% {
+                transform: translateX(calc(-50% + 4px)) translateY(0) scale(1);
+            }
+            80% {
+                transform: translateX(calc(-50% - 4px)) translateY(0) scale(1);
+            }
+            90% {
+                transform: translateX(calc(-50% + 2px)) translateY(0) scale(1);
+            }
+        }
+
+        @keyframes moveLeftRight {
+            0%, 100% {
+                transform: translateX(calc(-50%)) translateY(0) scale(1);
+            }
+            25% {
+                transform: translateX(calc(-50% + 20px)) translateY(0) scale(1);
+            }
+            50% {
+                transform: translateX(calc(-50%)) translateY(0) scale(1);
+            }
+            75% {
+                transform: translateX(calc(-50% - 20px)) translateY(0) scale(1);
+            }
+        }
+
+        /* Simple Announcement */
+        .simple-announcement1 {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            background: #ffffff;
+            color: #222;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+            padding: 18px 28px 14px 24px;
+            min-width: 280px;
+            font-family: 'Creepster', cursive;
+            z-index: 200;
+            font-size: 1.2rem;
+            border: 2px solid #2563eb;
+            transition: transform 0.1s ease;
+        }
+
+        .shake {
+            animation: shake 0.2s;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            25% { transform: translate(-2px, -1px) rotate(-1deg); }
+            50% { transform: translate(2px, 2px) rotate(1deg); }
+            75% { transform: translate(-1px, 1px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .header-text {
+            color: #000;
+            font-size: 1.7rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .simple-announcement1 h1 {
+            color: crimson;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+            visibility: hidden;
+        }
+
+        .text-section {
+            margin-bottom: 15px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .text-content {
+            color: #000;
+        }
+
+        /* Mobile Home Section */
+        .mobile-home-section {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            /* Hide desktop homepage */
+            #home {
+                display: none;
+            }
+
+            /* Show mobile homepage */
+            .mobile-home-section {
+                display: block;
+                position: relative;
+                height: 100vh;
+                width: 100%;
+                overflow: hidden;
+                text-align: center;
+            }
+
+            .background-video {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                z-index: 1;
+            }
+
+            .mobile-center-text {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 2;
+                color: #fff;
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            }
+
+            .mobile-center-text h2 {
+                font-size: 1.5rem;
+                font-weight: 400;
+                margin-bottom: 0.5rem;
+            }
+
+            .mobile-center-text h1 {
+                font-size: 2.5rem;
+                font-weight: 800;
+                margin: 0;
+                line-height: 1.2;
+            }
+
+            .mobile-center-text p {
+                font-size: 1rem;
+                margin-top: 0.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .mobile-cta-btn {
+                display: inline-block;
+                background: #a41034;
+                color: #fff;
+                font-size: 1rem;
+                font-weight: 600;
+                padding: 10px 20px;
+                border-radius: 8px;
+                text-decoration: none;
+                transition: background 0.3s ease;
+            }
+
+            .mobile-cta-btn:hover {
+                background: #7f0d27;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-home-section {
+                display: none; /* Ensure mobile homepage is hidden on desktop */
+            }
+            #home {
+                display: block; /* Ensure desktop homepage is visible */
+            }
+        }
+
+        @media (max-width: 900px) {
+            .simple-announcement1 {
+                min-width: 200px;
+                font-size: 1rem;
+                top: 30px;
+                right: 40px;
+                padding: 12px 20px 10px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Home Section (Desktop) -->
+<section id="home" class="content-section">
+    <div class="header">
+        <div class="logo-container">
+            <img src="logo.png" alt="Tech Club Logo" class="logo-img" />
+            <div class="logo-text">
+                <h1>Tech Club</h1>
+                <p>A Green Club at<br />Haldia Institute Of Technology</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="center-text">
+            <h2>Haldia Institute Of Technology</h2>
+            <h1>TaruGuardians</h1>
+            <p>Turn Passion Into Purpose</p>
+        </div>
+        <!-- Falling Special Poster -->
+        <div class="falling-poster-card">
+            <div class="poster-desc">
+                <div class="desc-text">
+                    All upcoming event posters, details, and registration forms will be shared here.
+                    Students can directly register for events through TaruGuardians website.
+                </div>
+                <div class="desc-btns">
+                    <a class="desc-btn" href="#">View details</a>
+                    <a class="desc-btn secondary" href="#">Register now</a>
+                </div>
+            </div>
+        </div>
+        <!-- Simple Announcement -->
+        <div class="simple-announcement1" id="announcementBox">
+            <h1>Announcement</h1>
+            <div class="header-text" id="headerText"></div>
+            <div class="text-section"><div class="text-content" id="text1"></div></div>
+            <div class="text-section"><div class="text-content" id="text2"></div></div>
+            <div class="text-section"><div class="text-content" id="text3"></div></div>
+        </div>
+
+        <div class="image-container img1">
+            <img src="Figma.jpg" alt="TARUGUARDIANS" />
+        </div>
+        <div class="image-container img2">
+            <img src="WhatsApp%20Image%202025-04-23%20at%2023.49.50_7f61f1fc.jpg" alt="TARUGUARDIANS" />
+        </div>
+        <div class="image-container img3">
+            <img src="Gate.jpg" alt="Students socializing" />
+        </div>
+        <div class="image-container img4">
+            <img src="WhatsApp%20Image%202025-04-24%20at%2021.55.56_9271fbb2.jpg" alt="TARUGUARDIANS" />
+        </div>
+        <div class="image-container img8">
+            <img src="WhatsApp%20Image%202025-04-23%20at%2023.49.50_7f61f1fc.jpg" alt="TARUGUARDIANS" />
+        </div>
+        <div class="image-container img5">
+            <img src="tree.png" alt="" />
+        </div>
+        <div class="image-container img6">
+            <img src="WhatsApp%20Image%202025-04-24%20at%2013.46.47_b5ec5eec.jpg" alt="TARUGUARDIANS" />
+        </div>
+        <div class="image-container img7">
+            <img src="WhatsApp%20Image%202025-04-24%20at%2022.01.56_9218a631.jpg" alt="TARUGUARDIANS" />
+        </div>
+    </div>
+</section>
+
+<!-- Mobile Home Section -->
+<section id="mobile-home" class="mobile-home-section">
+    <video autoplay muted loop playsinline class="background-video">
+        <source src="background-video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="mobile-center-text">
+        <h2>Haldia Institute Of Technology</h2>
+        <h1>TaruGuardians</h1>
+        <p>Turn Passion Into Purpose</p>
+        <a href="#events" class="mobile-cta-btn">Explore Now</a>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- Announcement Box Setup ---
+        const announcementBox = document.getElementById('announcementBox');
+        const headerEl = document.getElementById('headerText');
+        const headerStatic = document.querySelector('.simple-announcement1 h1');
+        const textEls = [
+            document.getElementById('text1'),
+            document.getElementById('text2'),
+            document.getElementById('text3')
+        ];
+
+        if (!announcementBox || !headerEl || !headerStatic || textEls.some(el => !el)) {
+            console.error('Announcement Box: Missing DOM elements', {
+                announcementBox: !!announcementBox,
+                headerEl: !!headerEl,
+                headerStatic: !!headerStatic,
+                textEls: textEls.map(el => !!el)
+            });
+        } else {
+            console.log('Announcement Box: All DOM elements found');
+        }
+
+        const headerText = "Announcement";
+        const texts = {
+            text1: [
+                "Taruguardians New Event Coming Soon",
+                "TaruGuardians Summer Workshop",
+                "Figma Craft Challenge 2025",
+                "TaruGuardians Community Meet",
+                "New TaruGuardians Merch",
+                "TaruGuardians Online Class"
+            ],
+            text2: [
+                "TaruGuardians 2025 Recruitment Result",
+                "TaruGuardians Annual Report",
+                "Figma Craft 2.0 Winner",
+                "TaruGuardians Team Update",
+                "TaruGuardians Webinar Series",
+                "TaruGuardians Membership Drive"
+            ],
+            text3: [
+                "Figma Craft 2.0 Winner Announcement",
+                "TaruGuardians Hackathon 2025",
+                "TaruGuardians Charity Event",
+                "Figma Craft Workshop",
+                "TaruGuardians Tech Talk",
+                "TaruGuardians Art Contest"
+            ]
+        };
+
+        function typeMonsterText(el, texts, speed = 100, deleteSpeed = 50) {
+            if (!el) return;
+            let i = 0, charIndex = 0, isDeleting = false, current = "";
+
+            function type() {
+                const full = texts[i];
+                if (isDeleting) {
+                    current = full.substring(0, --charIndex);
+                } else {
+                    current = full.substring(0, ++charIndex);
+                }
+
+                el.textContent = current;
+                announcementBox.classList.add('shake');
+                setTimeout(() => announcementBox.classList.remove('shake'), 100);
+
+                if (!isDeleting && charIndex === full.length) {
+                    isDeleting = true;
+                    setTimeout(type, 1200);
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    i = (i + 1) % texts.length;
+                    setTimeout(type, 600);
+                } else {
+                    setTimeout(type, isDeleting ? deleteSpeed : speed);
+                }
+            }
+
+            console.log(`Announcement Box: Starting typewriter for element ${el.id}`);
+            type();
+        }
+
+        if (headerEl) typeMonsterText(headerEl, [headerText], 100, 50);
+        if (textEls[0]) typeMonsterText(textEls[0], texts.text1, 100, 50);
+        if (textEls[1]) typeMonsterText(textEls[1], texts.text2, 100, 50);
+        if (textEls[2]) typeMonsterText(textEls[2], texts.text3, 100, 50);
+
+        if (headerStatic) {
+            setTimeout(() => {
+                headerStatic.style.visibility = 'visible';
+                console.log('Announcement Box: Static header revealed');
+            }, headerText.length * 100 + 1000);
+        }
+
+        function adjustAnnouncementBoxForScreenSize() {
+            if (announcementBox) {
+                if (window.innerWidth < 900) {
+                    announcementBox.style.minWidth = '200px';
+                    announcementBox.style.fontSize = '1rem';
+                    announcementBox.style.top = '30px';
+                    announcementBox.style.right = '40px';
+                    announcementBox.style.padding = '12px 20px 10px 16px';
+                } else {
+                    announcementBox.style.minWidth = '280px';
+                    announcementBox.style.fontSize = '1.2rem';
+                    announcementBox.style.top = '30px';
+                    announcementBox.style.right = '40px';
+                    announcementBox.style.padding = '18px 28px 14px 24px';
+                }
+            }
+        }
+
+        window.addEventListener('resize', adjustAnnouncementBoxForScreenSize);
+        adjustAnnouncementBoxForScreenSize();
+    });
+</script>
+</body>
+</html>

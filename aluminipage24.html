@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TaruGuardians Alumni Page</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .video-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+        }
+        .nav-blur {
+            background: #002147;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+        }
+        .announcement-bar {
+            background: #ffd600;
+            color: #002147;
+            font-weight: 600;
+            padding: 0.4rem 0;
+            font-size: 1rem;
+            letter-spacing: 0.01em;
+            text-align: center;
+        }
+        .custom-banner {
+            background: rgba(0, 33, 71, 0.97);
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+            padding: 2.5rem 2rem;
+            max-width: 780px;
+            margin-top: 2.5rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            gap: 0;
+        }
+        .banner-left {
+            flex: 1.3;
+            padding: 1rem 1.5rem 1rem 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .banner-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 33, 71, 0.97);
+            border-radius: 0 1rem 1rem 0;
+            padding: 1rem;
+            overflow: hidden;
+        }
+        .banner-img {
+            width: 100%;
+            height: 100%;
+            max-height: 185px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 4px solid #ffd600;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+        @media (max-width: 900px) {
+            .custom-banner {
+                flex-direction: column;
+                align-items: center;
+                padding: 1.5rem 0.5rem;
+            }
+            .banner-left, .banner-right {
+                padding: 0.5rem 0;
+            }
+            .banner-right {
+                border-radius: 0 0 1rem 1rem;
+            }
+            .banner-img {
+                max-height: 150px;
+            }
+        }
+        header.modern-navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0;
+            background: linear-gradient(
+                    270deg,
+                    rgba(255, 255, 255, 0.15),
+                    rgba(255, 255, 255, 0.05),
+                    rgba(255, 255, 255, 0.15)
+            );
+            background-size: 600% 600%;
+            animation: waterFlow 15s ease infinite;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            font-family: 'Inter', sans-serif;
+            color: #222;
+        }
+        @keyframes waterFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .navbar-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 40px;
+        }
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .logo-arrow {
+            font-size: 38px;
+            font-weight: bold;
+            color: #3b82f6;
+            margin: 0 10px;
+            user-select: none;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+        }
+        .logo-arrow.left {
+            animation: arrowUpDownA 2.2s ease-in-out infinite;
+        }
+        .logo-arrow.right {
+            animation: arrowUpDownB 2.2s ease-in-out infinite;
+        }
+        @keyframes arrowUpDownA {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-12px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(12px); }
+            100% { transform: translateY(0); }
+        }
+        @keyframes arrowUpDownB {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(12px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+        .navbar-logo img {
+            height: 40px;
+            margin: 0 12px;
+            animation: upDownLogo 2.2s ease-in-out infinite;
+        }
+        @keyframes upDownLogo {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-8px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(8px); }
+            100% { transform: translateY(0); }
+        }
+        .navbar-logo span {
+            font-size: 20px;
+            font-weight: 600;
+            color: #222;
+            margin-left: 8px;
+        }
+        .navbar-center {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 30px;
+        }
+        .navbar-links a {
+            color: #222;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .navbar-links a.active,
+        .navbar-links a:hover {
+            background-color: #a41034;
+            color: #fff;
+        }
+        .blog-section {
+            background: #393f46;
+            padding: 28px 0 32px 0;
+            text-align: center;
+        }
+        .blog-title {
+            color: #fff;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+        @media (max-width: 900px) {
+            .taru-navbar {
+                padding: 1rem;
+            }
+            .taru-menu {
+                gap: 1rem;
+                margin: 0 1rem;
+            }
+            .taru-title {
+                font-size: 1.1rem;
+            }
+            .taru-blog-btn {
+                padding: 0.3rem 1rem;
+                font-size: 0.99rem;
+            }
+        }
+        @media (max-width: 700px) {
+            .taru-navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 0.5rem;
+                height: auto;
+            }
+            .taru-menu {
+                flex-wrap: wrap;
+                gap: 0.8rem;
+                margin: 0.5rem 0;
+            }
+            .taru-blog-btn {
+                margin-top: 0.5rem;
+            }
+        }
+        .admission-enquiry {
+            position: fixed;
+            top: 40%;
+            right: 0;
+            z-index: 20;
+            background: #ffd600;
+            color: #002147;
+            font-weight: bold;
+            padding: 0.7rem 1rem;
+            border-radius: 8px 0 0 8px;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: background 0.2s;
+        }
+        .admission-enquiry:hover {
+            background: #ffe066;
+        }
+        .admissions-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .admissions-container {
+            background: #eaf3fb;
+            border-radius: 2rem;
+            box-shadow: 0 8px 32px rgba(28,69,135,0.09);
+            padding: 3.5rem 3rem 3.5rem 3rem;
+            max-width: 1300px;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            gap: 3.5rem;
+        }
+        .admissions-images {
+            flex: 1.1;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            align-items: center;
+            justify-content: center;
+        }
+        .admissions-img-group {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-end;
+        }
+        .admissions-img-main {
+            border-radius: 2.2rem;
+            border: 7px solid #fff;
+            box-shadow: 0 6px 24px rgba(28,69,135,0.13);
+            width: 330px;
+            height: 230px;
+            object-fit: cover;
+            background: #fff;
+            transform: rotate(-6deg);
+        }
+        .admissions-img-side {
+            border-radius: 1.5rem;
+            border: 5px solid #fff;
+            box-shadow: 0 4px 18px rgba(28,69,135,0.10);
+            width: 160px;
+            height: 110px;
+            object-fit: cover;
+            background: #fff;
+            transform: rotate(8deg);
+        }
+        .admissions-img-bottom {
+            border-radius: 1.5rem;
+            border: 5px solid #fff;
+            box-shadow: 0 4px 18px rgba(28,69,135,0.10);
+            width: 200px;
+            height: 120px;
+            object-fit: cover;
+            background: #fff;
+            margin-left: 120px;
+            margin-top: -40px;
+            transform: rotate(-4deg);
+        }
+        .admissions-content {
+            flex: 1.3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #002147;
+        }
+        .admissions-content h3 {
+            color: #1c4587;
+            font-weight: 600;
+            font-size: 1.18rem;
+        }
+        .admissions-content h2 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            margin-top: 0.2em;
+            margin-bottom: 0.8em;
+            color: #002147;
+        }
+        .admissions-content p {
+            font-size: 1.08rem;
+            margin-bottom: 1.1em;
+            color: #22223b;
+        }
+        .admissions-options {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2.1em;
+        }
+        .admissions-options button {
+            background: #fff;
+            color: #002147;
+            border: 1.5px solid #002147;
+            border-radius: 999px;
+            font-size: 1.13rem;
+            font-weight: 600;
+            padding: 0.7em 2.2em;
+            box-shadow: 0 2px 8px rgba(28,69,135,0.08);
+            transition: all 0.18s;
+        }
+        .admissions-options button:hover {
+            background: #002147;
+            color: #fff;
+        }
+        .admissions-content .explore-btn {
+            background: #002147;
+            color: #fff;
+            font-size: 1.13rem;
+            font-weight: 600;
+            padding: 0.8em 2.6em;
+            border-radius: 0.7em;
+            margin-top: 0.7em;
+            box-shadow: 0 2px 12px rgba(28,69,135,0.09);
+            border: none;
+            transition: background 0.17s;
+            display: flex;
+            align-items: center;
+            gap: 0.7em;
+            width: fit-content;
+        }
+        .admissions-content .explore-btn:hover {
+            background: #1c4587;
+        }
+        @media (max-width: 1200px) {
+            .admissions-container {
+                flex-direction: column;
+                align-items: center;
+                padding: 2.2rem 0.7rem;
+                gap: 2.2rem;
+            }
+            .admissions-images, .admissions-content {
+                width: 100%;
+                align-items: center;
+            }
+            .admissions-img-bottom {
+                margin-left: 50px;
+            }
+        }
+        @media (max-width: 700px) {
+            .admissions-container {
+                padding: 1rem 0.1rem;
+                gap: 1.5rem;
+            }
+            .admissions-content h2 {
+                font-size: 2rem;
+            }
+            .admissions-img-main {
+                width: 210px; height: 120px;
+            }
+            .admissions-img-side {
+                width: 100px; height: 65px;
+            }
+            .admissions-img-bottom {
+                width: 110px; height: 60px; margin-left: 20px;
+            }
+            .admissions-options button, .admissions-content .explore-btn {
+                font-size: 0.97rem;
+                padding: 0.6em 1.1em;
+            }
+        }
+        .alumni-section {
+            min-height: 140vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: visible;
+            padding: 2rem;
+        }
+        .alumni-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 1200px;
+            height: 130vh;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+        .alumni-box {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        .alumni-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .alumni-box img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            z-index: 2;
+        }
+        .alumni-overlay {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1;
+        }
+        .open-circle {
+            background: #28a745;
+            color: #fff;
+            border-radius: 50%;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .alumni-name {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            text-align: center;
+            width: 80%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            white-space: nowrap;
+        }
+        .alumni-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #fff;
+            padding: 2rem;
+        }
+        .alumni-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        .alumni-content h1 span {
+            font-size: 4.5rem;
+            font-weight: 900;
+            display: block;
+        }
+        .alumni-content p {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        .alumni-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        .alumni-buttons a {
+            background: #fff;
+            color: #8c1515;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.2s, color 0.2s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        .alumni-buttons a:hover {
+            background: #8c1515;
+            color: #fff;
+        }
+        .alumni-buttons a svg {
+            width: 20px;
+            height: 20px;
+        }
+        .taru-blog-btn {
+            background: linear-gradient(90deg, #23326a 70%, #183c7e 100%);
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.07rem;
+            border-radius: 1.7rem;
+            padding: 0.4rem 1.3rem;
+            border: none;
+            transition: background 0.18s;
+            box-shadow: 0 2px 7px rgba(24,60,126,0.08);
+            text-decoration: none; /* Remove underline */
+        }
+        .taru-blog-btn:hover {
+            background: #1e90ff; /* Blue background on hover */
+            color: #fff;
+        }
+        @media (max-width: 992px) {
+            .alumni-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(8, 1fr);
+                height: 130vh;
+            }
+            .alumni-content h1 {
+                font-size: 2.5rem;
+            }
+            .alumni-content h1 span {
+                font-size: 3.5rem;
+            }
+            .alumni-content p {
+                font-size: 1rem;
+            }
+            .alumni-buttons a {
+                font-size: 1rem;
+                padding: 0.6rem 1.5rem;
+            }
+        }
+        @media (max-width: 576px) {
+            .alumni-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(16, 1fr);
+                height: 130vh;
+            }
+            .alumni-content h1 {
+                font-size: 1.8rem;
+            }
+            .alumni-content h1 span {
+                font-size: 2.5rem;
+            }
+            .alumni-content p {
+                font-size: 0.9rem;
+            }
+            .alumni-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .alumni-buttons a {
+                font-size: 0.9rem;
+                padding: 0.5rem 1.2rem;
+            }
+        }
+        .main-content {
+            margin-top: 96px; /* 1 inch = 96px to push content below navbar */
+        }
+    </style>
+</head>
+<body>
+<!-- Background Video -->
+<video class="video-bg" autoplay muted loop playsinline>
+    <source src="hithaldia.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+<!-- TaruGuardians Style Navbar -->
+<header class="modern-navbar">
+    <div class="navbar-container">
+        <div class="navbar-logo">
+            <span class="logo-arrow left"><</span>
+            <img src="tarulogo.png" alt="Tech Club Logo" />
+            <span>TaruGuardians</span>
+            <span class="logo-arrow right">></span>
+        </div>
+        <div class="navbar-center">
+            <nav class="navbar-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">Event</a>
+                <a href="#activities">Tech Tool</a>
+                <a href="#team">Software Engineering</a>
+                <a href="#team">Placement Guide</a>
+                <a href="#">Team</a>
+            </nav>
+        </div>
+        <a id="nonTechBtn" class="taru-blog-btn" href="#">Our Blog</a>
+    </div>
+</header>
+
+<!-- Main Content Container -->
+<div class="main-content">
+    <!-- Admission Enquiry Button -->
+
+    <!-- Main Banner Section (Carousel) -->
+    <div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+        <div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000" data-bs-wrap="true">
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="tarulogo.png" alt="Taru Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Membership Head  @ TaruGuadians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Electrical Engineering</div>
+                            <div class="text-white mb-1" style="font-size: 1rem;">Placed At</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                Birla Soft
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Position: Apprentice</div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                Khushi Kumari(Batch Of 2020-2024)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="Khushi%20Kumari.png" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="tarulogo.png" alt="taru Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">President @ TaruGuardians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">CSE(DATA SCIENCE)</div>
+                            <div class="text-white mb-1" style="font-size: 1rem;">Placed At</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                BlueStock
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Position: SDE</div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                Rohan Kumar Singh(Batch Of 2021-2025)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="presidentrohan.jpg" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="Taru.png" alt="Taru Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Program Head @ TaruGuardians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Electrical Engineering</div>
+                            <div class="text-white mb-1" style="font-size: 1rem;">Placed At</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                Amazon
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Position: SDE</div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                Aryan Raj(Batch Of 2021-2025)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="aryan.jpg" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 4 -->
+                <div class="carousel-item">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="tarulogo.png" alt="Taru Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Vice President @ TaruGuardians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">CSE(main)</div>
+                            <div class="text-white mb-1" style="font-size: 1rem;">Internship At</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                Oasis Infobyte
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Position: Web Developer </div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                Anand Kumar Jha(Batch Of 2021-2025)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="vicepresident.jpg" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 5 -->
+                <div class="carousel-item">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="Taru.png" alt="TARU Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">PR Head @ TaruGuardians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">CSE(Data Science)</div>
+                            <div class="text-white mb-1" style="font-size: 1rem;">Internship At</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                TDS Avenue
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Position: Web Developer</div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                Utsav Raj(Batch Of 2021-2025)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="utsav%20raj.png" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 6 -->
+                <div class="carousel-item">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="Taru.png" alt="TARU Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Adminstrative Head @ TaruGuardians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Information Technology</div>
+                            <div class="text-white mb-1" style="font-size: 1rem;"> Forward Program At</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                MCKinsey & Company
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Position: Forward Program </div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                Mohit Kumar Singh(Batch Of 2021-2025)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="Mohit.jpg" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 7 -->
+                <div class="carousel-item">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="Taru.png" alt="TARU Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Js Non Tech @ TaruGuardians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Cyber Security</div>
+                            <div class="text-white mb-1" style="font-size: 1rem;">Campus Representative  At</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                GeeksForGeeks
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Position: Campus Ambassdor</div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                Adarsh Ranjan(Batch Of 2021-2025)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="adarsh%20ranjan.jpg" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 8 -->
+                <div class="carousel-item">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="Taru.png" alt="TARU Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Treasurer @ TaruGuardians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">E.C.E</div>
+                            <div class="text-white mb-1" style="font-size: 1rem;">TalentNext Trainee AT</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                Wipro
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Position: Trainee</div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                Bishnu Chatterjee(Batch Of 2021-2025)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="Bishnu.jpg" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 9 -->
+                <div class="carousel-item">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="Taru.png" alt="TARU Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">JS Tech @ TaruGuardians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Electrical Engineering </div>
+                            <div class="text-white mb-1" style="font-size: 1rem;">Campus Ambassdor At</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                IIT Kharagpur
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Postion: Campus Ambassdor</div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                Harshita Sinha(Batch Of 2021-2025)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="harshita%20sinha.jpg" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 10 -->
+                <div class="carousel-item">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="Taru.png" alt="taru Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Management Head @ TaruGuardians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Civil Engineering</div>
+                            <div class="text-white mb-1" style="font-size: 1rem;">Internship At</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                Bureau Of Indian Standards
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Position: Web Content Writer</div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                Bhumika Singh(Batch Of 2021-2025)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="Bhimika%20singh.jpg" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 11 -->
+                <div class="carousel-item">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="Taru.png" alt="taru Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Tech Head @ TaruGuardians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">CSE(AIML)</div>
+                            <div class="text-white mb-1" style="font-size: 1rem;">Cracked Gate</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                AIR: 456, country Topper(CSE),NPTEL
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Position: Gate Topper</div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                ADI NATH BHAWANI(Batch Of 2021-2025)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="GateTopper.png" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 12 -->
+                <div class="carousel-item">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="Taru.png" alt="taru Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Management Head @ TaruGuardians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Chemical Engineering</div>
+                            <div class="text-white mb-1" style="font-size: 1rem;">Placed At</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                Integri Robotics & Automation
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Position: Sales and Application Engineer</div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                Prasoon Kumar(Batch Of 2021-2025)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="Prasoon%20Kumar.jpg" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 13 -->
+                <div class="carousel-item">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="Taru.png" alt="taru Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Media Head @ TaruGuardians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">CSE(main)</div>
+                            <div class="text-white mb-1" style="font-size: 1rem;">Placed At</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                XYZ Comapany
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Position: None</div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                Supreeta Roy(Batch Of 2021-2025)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="mediA3.jpg" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 14 -->
+                <div class="carousel-item">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="Taru.png" alt="taru Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Media Head @ TaruGuardians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">E.C.E</div>
+                            <div class="text-white mb-1" style="font-size: 1rem;">Internship At</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                BCCl
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Position: Telecommunication Engineer</div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                Sandeep Jha(Batch Of 2021-2025)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="media24.jpg" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 15 -->
+                <div class="carousel-item">
+                    <div class="custom-banner">
+                        <div class="banner-left">
+                            <div class="mb-2">
+                                <img src="Taru.png" alt="taru Logo" style="height: 32px;">
+                            </div>
+                            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">PR Head @ TaruGuardians</h2>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Not Known</div>
+                            <div class="text-white mb-1" style="font-size: 1rem;">Placed At</div>
+                            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+                                XYZ Company
+                            </div>
+                            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Position: None</div>
+                            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" >
+                                Ashna Thakur(Batch Of 2021-2025)
+                            </button>
+                        </div>
+                        <div class="banner-right">
+                            <img src="ashnatahkurreal.png" alt="Student" class="banner-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admission Enquiry Button (Repeated) -->
+
+    <!-- Main Admissions Section -->
+    <div class="admissions-section">
+        <div class="admissions-container">
+            <!-- Left Images -->
+            <div class="admissions-images">
+                <div class="admissions-img-group">
+                    <img src="rohanbhaiyaiit.png" alt="students" class="admissions-img-main" />
+                    <img src="rohanbhaiyaiit2.jpeg" alt="students" class="admissions-img-side" />
+                </div>
+                <img src="rohanbhaiyaiit3.jpeg" alt="students" class="admissions-img-bottom" />
+            </div>
+            <!-- Right Content -->
+            <div class="admissions-content">
+                <h3><span style="font-size:1.5em;vertical-align:middle;"></span>TaruGuardians Alumni: Pioneering Legends of Haldia Institute of Technology</h3>
+                <h2> pride of the TaruGuardians </h2>
+                <p>
+                    TaruGuardians, the only club from Haldia Institute of Technology (HIT) to shine at IIT Bombay, secured a Top 7 startup rank in India and became NEC finalists.
+                    <!--                    <span style="color:#1c4587;font-weight:600;">71 Undergraduate</span>,-->
+                    <!--                    <span style="color:#1c4587;font-weight:600;">58 Postgraduate</span>, 15 Integrated,-->
+                    <!--                    <a href="#" style="color:#1c4587;font-weight:600;text-decoration:underline;">2 Research programmes</a> and 2 M.Tech Industrial Programmes.-->
+                </p>
+                <p>
+                    Our Proud Alumni
+
+                    From the batch of 2021–2025, four exceptional individuals from TaruGuardians represented HIT at IIT Bombay with their innovative startup:
+
+                    <!--                    Rohan Bhaiya-->
+
+                    <!--                    Aryan Bhaiya-->
+
+                    <!--                    Bishnu Chatterjee Bhaiya-->
+
+                    <!--                    Mohit Kumar Singh Bhaiya-->
+
+                    <!--                    These alumni have not only brought pride to HIT but also set a benchmark for future generations. No other club from HIT has achieved such a feat at IIT Bombay, making TaruGuardians a singular force of excellence.-->
+                </p>
+                <div class="admissions-options">
+                    <button>Rohan Kumar Singh</button>
+                    <button>Aryan Raj</button>
+                    <button>Mohit Kumar Singh</button>
+                    <button>Bishnu Chatterjee</button>
+                    <!--                    <button>Bishnu Chatterjee</button>-->
+                </div>
+
+                <div>
+                    <div style="color:#22223b; font-size:1.02rem; margin-bottom:1.2em;">
+<!--                        The students of HIT stand in awe of our TaruGuardians alumni, whose groundbreaking achievements fuel our dreams and ignite our ambitions. Their journey is a testament to what passion and perseverance can achieve.-->
+
+                        <br>
+                        <br>
+<!--                        "With unwavering pride and heartfelt admiration, we salute Rohan Bhaiya, Aryan Bhaiya, Bishnu Chatterjee Bhaiya, and Mohit Kumar Singh Bhaiya, wishing them boundless success in their future conquests!"-->
+                    </div>
+                    <button class="explore-btn">
+                        #NEC finalists IIT Bomabay  <span style="font-size:1.3em;"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alumni Section -->
+    <div class="alumni-section">
+        <!-- Image Grid -->
+        <div class="alumni-grid">
+            <div class="alumni-box">
+                <img src="presidentrohan.jpg" alt="Alumni 1">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#President</div>
+                </div>
+                <div class="alumni-name">Rohan Kumar Singh<br>SDE, BlueStcok<br>Batch of 2021-2025</div>
+            </div>
+            <div class="alumni-box">
+                <img src="programhead2.jpg" alt="Alumni 2">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#Program Head</div>
+                </div>
+                <div class="alumni-name">Aryan Raj<br>SDE, Amazon<br>Batch of 2021-2025</div>
+            </div>
+            <div class="alumni-box">
+                <img src="Khushi Kumari.png" alt="Alumni 16">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#Membership Head</div>
+                </div>
+                <div class="alumni-name">Khushi Kumari<br>Apprentice, Birla Soft<br>Batch of 2020-2024</div>
+            </div>
+            <div class="alumni-box">
+                <img src="anand%20kumar%20jha.jpg" alt="Alumni 3">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#Vice President</div>
+                </div>
+                <div class="alumni-name">Anand Kumar Jha<br>Placed, XYZ Compnay<br>Batch of 2021-2025</div>
+            </div>
+            <div class="alumni-box">
+                <img src="Mohit.jpg" alt="Alumni 4">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#Adminstrative Head</div>
+                </div>
+                <div class="alumni-name">MOHIT KUMAR SINGH<br>NEC finalist, IIT Bombay<br>Batch of 2021-2025</div>
+            </div>
+            <div class="alumni-box">
+                <img src="harshita%20sinha.jpg" alt="Alumni 5">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#JS TECH</div>
+                </div>
+                <div class="alumni-name">HARSHITA SINHA<br>Placed , XYZ Compnay<br>Batch of 2021-2025</div>
+            </div>
+            <div class="alumni-box">
+                <img src="GateTopper.png" alt="Alumni 6">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#TECH HEAD</div>
+                </div>
+                <div class="alumni-name">ADI NATH BHAWANI<br>Country Topper,NPTEL(CSE),<br>Gate: AIR 456 <br>Batch of 2021-2025</div>
+            </div>
+            <div class="alumni-box">
+                <img src="utsav%20raj.png" alt="Alumni 7">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#PR HEAD</div>
+                </div>
+                <div class="alumni-name">UTSAV RAJ<br>Placed, XYZ Company<br>Batch of 2021-2025</div>
+            </div>
+            <div class="alumni-box">
+                <img src="adarsh%20ranjan.jpg" alt="Alumni 8">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#JS Non TECH</div>
+                </div>
+                <div class="alumni-name">ADARSH RANJAN<br>Placed, XYZ Company<br>Batch of 2021-2025</div>
+            </div>
+            <div class="alumni-box">
+                <img src="Treas.jpg" alt="Alumni 9">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#TREASURER</div>
+                </div>
+                <div class="alumni-name">BISHNU CHATTERJEE<br>NEC Finalist, IIT Bombay<br>Batch of 2021-2025</div>
+            </div>
+            <div class="alumni-box">
+                <img src="Prasoon%20Kumar.jpg" alt="Alumni 10">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#Management Head</div>
+                </div>
+                <div class="alumni-name">PRASOON KUMAR<br>Placed,Integri Robotics & Automation<br>Batch of 2021-2025</div>
+            </div>
+            <div class="alumni-box">
+                <img src="member.jpg" alt="Alumni 11">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#Membership Head</div>
+                </div>
+                <div class="alumni-name">Ashish Kumar<br>Placed, XYZ Company<br>Batch of 2021-2025</div>
+            </div>
+            <div class="alumni-box">
+                <img src="sandeep.jpg" alt="Alumni 12">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#Media Head</div>
+                </div>
+                <div class="alumni-name">Sandeep Jha<br>Placed,XYZ Compnay<br>Batch of 2021-2025</div>
+            </div>
+            <div class="alumni-box">
+                <img src="Bhimika%20singh.jpg" alt="Alumni 13">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#Management Head</div>
+                </div>
+                <div class="alumni-name">Bhumika Singh<br>Placed, XYZ Company<br>Batch of 2021-2025</div>
+            </div>
+            <div class="alumni-box">
+                <img src="mediA3.jpg" alt="Alumni 14">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#Media Head</div>
+                </div>
+                <div class="alumni-name">Supreeta Roy<br>Placed, XYZ Company<br>Batch of 2021-2025</div>
+            </div>
+            <div class="alumni-box">
+                <img src="ashnatahkurreal.png" alt="Alumni 15">
+                <div class="alumni-overlay">
+                    <div class="open-circle">#PR Head</div>
+                </div>
+                <div class="alumni-name">Ashna Thakur<br>Placed, XYZ Company<br>Batch of 2021-2025</div>
+            </div>
+            <!--            <div class="alumni-box">-->
+            <!--                <img src="image40.jpg" alt="Alumni 16">-->
+            <!--                <div class="alumni-overlay">-->
+            <!--                    <div class="open-circle">#Membership Head</div>-->
+            <!--                </div>-->
+            <!--                <div class="alumni-name">Khushi Kumari<br>Data Scientist, Amazon<br>Batch of 2020-2024</div>-->
+            <!--            </div>-->
+        </div>
+        <!-- Content -->
+    </div>
+
+    <!-- Footer -->
+    <footer style="
+    font-family: Arial, sans-serif;
+    color: white;
+    margin: 0;
+    padding: 0;
+">
+        <!-- Background Image Section -->
+        <div style="
+        position: relative;
+        width: 100%;
+        height: 90vh;
+        background-image: url('aluminifooter.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    ">
+            <!-- Overlay for readability -->
+            <div style="
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+        "></div>
+
+            <!-- Stanford Alumni Header -->
+            <div style="
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            font-size: 48px;
+            font-weight: bold;
+            z-index: 1;
+        ">TaruGuardians  <span style='font-style: italic;'>Alumni Page</span></div>
+
+            <!-- Footer Content Overlaid on Background -->
+            <div style="
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 100px 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        ">
+                <!-- Contact Info Section -->
+                <div style="
+                flex: 1;
+                min-width: 250px;
+                margin-bottom: 20px;
+            ">
+                    <h2 style="
+                    font-size: 18px;
+                    font-weight: bold;
+                    margin-bottom: 10px;
+                ">Batch of 2021–2025</h2>
+                    <p style="
+                    margin: 5px 0;
+                "></p>
+                    <p style="
+                    margin: 5px 0;
+                "><a href="aluminipage23.html">Explore Taruguardians Alumni Page</a></p>
+                    <p style="
+                    margin: 5px 0;
+                "></p>
+                    <a href="#" style="
+                    color: #8C1515;
+                    text-decoration: none;
+                    font-weight: bold;
+                " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'"></a>
+                </div>
+
+                <!-- Links Columns -->
+                <div style="
+                display: flex;
+                flex-wrap: wrap;
+                flex: 3;
+                gap: 40px;
+            ">
+                    <!-- Column 1 -->
+                    <div style="
+                    min-width: 150px;
+                ">
+                        <h3 style="
+                        font-size: 14px;
+                        font-weight: bold;
+                        margin-bottom: 10px;
+                        text-transform: uppercase;
+                    ">Notable Alumni Achievements
+                        </h3>
+                        <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Aryan Raj<br>
+                            " Software Development Engineer (SDE) at Amazon"
+
+                        </a></p>
+                        <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Rohan Kumar Singh<br>
+                            "Software Development Engineer (SDE) at Bluestock"
+                        </a></p>
+                        <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Utsav Raj<br>
+                            "CSE Branch Topper"
+                        </a></p>
+                    </div>
+                    <!-- Column 2 -->
+                    <div style="
+                    min-width: 150px;
+                ">
+                        <h3 style="
+                        font-size: 14px;
+                        font-weight: bold;
+                        margin-bottom: 10px;
+                        text-transform: uppercase;
+                    "></h3>
+                        <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Anand Kumar Jha<br>
+                            "Distinguished Sportsperson & Topper in Sports"
+                        </a></p>
+                        <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Mohit Kumar Singh<br>
+                            " NEC Finalist at IIT Bombay"
+                        </a></p>
+                        <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">
+                            Harshita Sinha<br>
+                            "Basketball Player & Placed at XYZ Company"
+                        </a></p>
+                    </div>
+                    <!-- Column 3 -->
+                    <div style="
+                    min-width: 150px;
+                ">
+                        <h3 style="
+                        font-size: 14px;
+                        font-weight: bold;
+                        margin-bottom: 10px;
+                        text-transform: uppercase;
+                    "></h3>
+                        <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'"></a></p>
+                        <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'"></a></p>
+                        <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'"></a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media Icons -->
+            <div style="
+            position: relative;
+            z-index: 1;
+            padding: 0 40px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        ">
+                <a href="#" style="
+                margin-right: 20px;
+                text-decoration: none;
+                color: white;
+                font-size: 20px;
+            ">f</a>
+                <a href="#" style="
+                margin-right: 20px;
+                text-decoration: none;
+                color: white;
+                font-size: 20px;
+            "></a>
+                <a href="#" style="
+                margin-right: 20px;
+                text-decoration: none;
+                color: white;
+                font-size: 20px;
+            "></a>
+                <a href="#" style="
+                text-decoration: none;
+                color: white;
+                font-size: 20px;
+            "></a>
+            </div>
+        </div>
+
+        <!-- Red Section -->
+        <footer style="background-color: #000; color: #fff; padding: 40px 20px; font-family: Arial, sans-serif; position: relative; text-align: center;">
+            <!-- Font Awesome CDN for social media icons -->
+            <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+            <!-- Logo and Tagline -->
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="circlelogotaru.png" alt="TaruGuardians Logo" style="width: 100px; height: 100px; border-radius: 50%; display: block; margin: 0 auto 5px;">
+                <h3 style="font-size: 18px; color: #fff; margin: 0;">(TURN PASSION INTO PURPOSE)</h3>
+            </div>
+
+            <!-- Footer Content -->
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; max-width: 1200px; margin: 0 auto;">
+                <!-- Description Section -->
+                <div style="margin: 20px; min-width: 200px;">
+                    <h2 style="font-size: 24px; margin-bottom: 15px;">TaruGuardians</h2>
+                    <p style="font-size: 14px; color: #ccc; line-height: 1.6; max-width: 300px;">
+                        Just as trees grow with deep roots, we grow with deep tech. From seeds of code to canopies of change — building a greener, smarter future.
+                    </p>
+                    <p style="font-size: 12px; color: #ccc; margin-top: 10px;">(ROOTED IN NATURE, DRIVEN BY TECH)</p>
+                </div>
+
+                <!-- Blog Button Section -->
+                <div style="margin: 20px; min-width: 200px; display: flex; align-items: center; justify-content: center;">
+                    <a href="#" style="background-color: #1e90ff; color: #fff; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-size: 16px;">Our Blog</a>
+                </div>
+
+                <!-- Contact Section -->
+                <div style="margin: 20px; min-width: 200px;">
+                    <h3 style="font-size: 18px; margin-bottom: 15px;">Contact</h3>
+                    <p style="font-size: 14px; color: #ccc;">Taru.Guardians@gmail.com</p>
+                </div>
+
+                <!-- Follow Us Section -->
+                <div style="margin: 20px; min-width: 200px;">
+                    <h3 style="font-size: 18px; margin-bottom: 15px;">Follow Us</h3>
+                    <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 10px;">
+                        <a href="#" style="color: #ff69b4; font-size: 20px;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: #1e90ff; font-size: 20px;"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" style="color: #3b5998; font-size: 20px;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: #ff0000; font-size: 20px;"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p style="font-size: 12px; color: #ccc; font-style: italic;">Stay updated with our latest posts, events, and workshops</p>
+                </div>
+            </div>
+
+            <!-- Copyright Notice -->
+            <div style="text-align: center; margin-top: 20px; font-size: 12px; color: #ccc;">
+                © 2025 TaruGuardians. All rights reserved.
+            </div>
+        </footer>
+    </footer>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

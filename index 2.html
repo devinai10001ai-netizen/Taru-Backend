@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaruGuardians</title>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Exo+2:wght@300;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0A3D0A; /* Deep forest green */
+      font-family: 'Exo 2', sans-serif;
+      overflow: hidden;
+    }
+    .loader-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #1E4D2B 0%, #0A3D0A 80%); /* Earthy green gradient */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      transition: opacity 3s cubic-bezier(0.77, 0, 0.175, 1), transform 2.5s;
+      transform: perspective(1200px) translateZ(0);
+    }
+    .loader-container.hidden {
+      opacity: 0;
+      transform: perspective(1200px) translateZ(-600px);
+      pointer-events: none;
+    }
+    #scene-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .progress-holo {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      z-index: 2;
+      filter: drop-shadow(0 0 30px rgba(0, 255, 0, 0.7)); /* Green glow */
+    }
+    .progress-holo__ring {
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      stroke: url(#natureGradient);
+      stroke-linecap: round;
+      stroke-width: 10;
+      animation: pulseGlow 2s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { filter: url(#glow) brightness(1); }
+      50% { filter: url(#glow) brightness(1.5); }
+    }
+    .progress-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #00FF00; /* Vibrant green */
+      font-size: 2.5rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      letter-spacing: 5px;
+      text-shadow: 0 0 20px rgba(0, 255, 0, 0.9), 0 0 40px rgba(0, 255, 0, 0.6);
+      z-index: 2;
+    }
+    .loader-text {
+      position: absolute;
+      bottom: 10%;
+      color: transparent;
+      font-size: 3rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #228B22, #00FF00, #FFD700, #228B22); /* Nature-inspired greens and gold */
+      background-size: 400%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: natureShimmer 6s linear infinite;
+      z-index: 2;
+    }
+    @keyframes natureShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 400% 50%; }
+    }
+    .content {
+      text-align: center;
+      color: #fff;
+      opacity: 0;
+      transition: opacity 3s cubic-bezier(0.77, 0, 0.175, 1), transform 2.5s;
+      transform: perspective(1200px) translateZ(-150px);
+    }
+    .content.visible {
+      opacity: 1;
+      transform: perspective(1200px) translateZ(0);
+    }
+    .content h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 4.5rem;
+      letter-spacing: 6px;
+      background: linear-gradient(45deg, #228B22, #00FF00); /* Green gradient */
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 25px rgba(0, 255, 0, 0.6);
+    }
+    .content p {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+    }
+    svg.filters {
+      position: absolute;
+      width: 0;
+      height: 0;
+    }
+    .fallback-loader {
+      display: none;
+      font-size: 2.5rem;
+      color: #00FF00; /* Green */
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      animation: pulse 1.5s infinite;
+    }
+    .fallback-loader.active {
+      display: block;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+<div class="loader-container" id="loader" aria-busy="true">
+  <div id="scene-container"></div>
+  <svg class="filters">
+    <defs>
+      <filter id="glow">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9" result="glow" />
+        <feBlend in="SourceGraphic" in2="glow" mode="normal" />
+      </filter>
+    </defs>
+  </svg>
+  <svg class="progress-holo" viewBox="0 0 260 260">
+    <defs>
+      <linearGradient id="natureGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#228B22;stop-opacity:1" /> <!-- Forest green -->
+        <stop offset="20%" style="stop-color:#00FF00;stop-opacity:1" /> <!-- Lime green -->
+        <stop offset="40%" style="stop-color:#FFD700;stop-opacity:1" /> <!-- Gold for earth -->
+        <stop offset="60%" style="stop-color:#00FF00;stop-opacity:1" />
+        <stop offset="80%" style="stop-color:#228B22;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#FFD700;stop-opacity:1" />
+      </linearGradient>
+    </defs>
+    <circle class="progress-holo__ring" stroke-width="10" fill="transparent" r="120" cx="130" cy="130" />
+  </svg>
+  <div class="progress-text" id="progress-text">0%</div>
+  <div class="loader-text" id="loader-text">Initializing Sustainable Guardians...</div>
+  <div class="fallback-loader" id="fallback-loader">Loading...</div>
+</div>
+<div class="content" id="content">
+  <h1>Nature's Guardians Awakened</h1>
+  <p>Embark on a journey of sustainable harmony and ecological innovation.</p>
+</div>
+<script>
+  // Device Detection
+  function detectDevice() {
+    const isMobile = window.innerWidth <= 1024;
+    return isMobile ? 'responsive part mobile.html' : 'TARUGUARDIANS FIRST PAGE.html';
+  }
+
+  // WebGL Compatibility Check
+  function isWebGLSupported() {
+    const canvas = document.createElement('canvas');
+    return !!(canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
+  }
+
+  // Fallback Loader
+  function showFallbackLoader(redirectUrl) {
+    console.warn('Switching to fallback loader');
+    document.getElementById('scene-container').style.display = 'none';
+    document.getElementById('progress-holo').style.display = 'none';
+    document.getElementById('progress-text').style.display = 'none';
+    document.getElementById('loader-text').style.display = 'none';
+    document.getElementById('fallback-loader').classList.add('active');
+    let fallbackProgress = 0;
+    const fallbackInterval = setInterval(() => {
+      fallbackProgress += 2;
+      document.getElementById('fallback-loader').textContent = `Loading... ${Math.round(fallbackProgress)}%`;
+      if (fallbackProgress >= 100) {
+        clearInterval(fallbackInterval);
+        setTimeout(() => {
+          document.getElementById('loader').classList.add('hidden');
+          window.location.href = redirectUrl;
+        }, 1000);
+      }
+    }, 50);
+  }
+
+  // Initialize Loader
+  const redirectUrl = detectDevice();
+  if (!isWebGLSupported()) {
+    console.warn('WebGL not supported, using fallback loader');
+    showFallbackLoader(redirectUrl);
+  } else {
+    try {
+      // Three.js Scene Setup
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      document.getElementById('scene-container').appendChild(renderer.domElement);
+
+      // Ancient Tree Core (Sustainable Growth Symbol)
+      const coreGeometry = new THREE.CylinderGeometry(0.5, 1.5, 4, 32, 1, true); // Tree trunk shape
+      const coreMaterial = new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uGlow: { value: 0.8 },
+          uColor1: { value: new THREE.Color(0x228B22) }, // Forest green
+          uColor2: { value: new THREE.Color(0x00FF00) } // Lime green
+        },
+        vertexShader: `
+                    varying vec3 vPosition;
+                    uniform float uTime;
+                    void main() {
+                        vPosition = position;
+                        vec3 pos = position;
+                        pos += sin(uTime + position.y * 2.0) * 0.08; // Gentle sway like wind
+                        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+                    }
+                `,
+        fragmentShader: `
+                    uniform float uTime;
+                    uniform float uGlow;
+                    uniform vec3 uColor1;
+                    uniform vec3 uColor2;
+                    varying vec3 vPosition;
+                    void main() {
+                        float pulse = sin(uTime * 2.5 + vPosition.y) * 0.5 + 0.5;
+                        vec3 color = mix(uColor1, uColor2, pulse);
+                        float rim = 1.0 - abs(dot(normalize(vPosition), vec3(0, 0, 1)));
+                        gl_FragColor = vec4(color * rim, uGlow * (0.6 + 0.4 * pulse));
+                    }
+                `,
+        transparent: true,
+        side: THREE.DoubleSide,
+        wireframe: true
+      });
+      const core = new THREE.Mesh(coreGeometry, coreMaterial);
+      scene.add(core);
+
+      // Foliage and Ecosystem Particles (Leaves, Butterflies, Water Droplets)
+      const particleCount = 6000; // More particles for richer ecosystem
+      const particlesGeometry = new THREE.BufferGeometry();
+      const posArray = new Float32Array(particleCount * 3);
+      const velocities = new Float32Array(particleCount * 3);
+      const colors = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount * 3; i += 3) {
+        const theta = Math.random() * Math.PI * 2;
+        const r = Math.random() * 12 + 6; // Larger radius for expansive nature feel
+        posArray[i] = r * Math.cos(theta);
+        posArray[i + 1] = (Math.random() - 0.5) * 6;
+        posArray[i + 2] = r * Math.sin(theta);
+        velocities[i] = (Math.random() - 0.5) * 0.01; // Slower for natural flow
+        velocities[i + 1] = (Math.random() - 0.5) * 0.01 + 0.005; // Slight upward bias for growth
+        velocities[i + 2] = (Math.random() - 0.5) * 0.01;
+        const hue = Math.random() > 0.4 ? [0.13, 0.8, 0.3] : Math.random() > 0.7 ? [0, 1, 0] : [0.11, 0.5, 0.9]; // Greens, yellows, blues for nature
+        colors[i] = hue[0];
+        colors[i + 1] = hue[1];
+        colors[i + 2] = hue[2];
+      }
+      particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+      particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      const particleMaterial = new THREE.PointsMaterial({
+        size: 0.12, // Slightly larger for leaf-like appearance
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.92,
+        blending: THREE.AdditiveBlending
+      });
+      const particles = new THREE.Points(particlesGeometry, particleMaterial);
+      scene.add(particles);
+
+      // Eco-Friendly Lighting (Sunlight simulation)
+      const ambientLight = new THREE.AmbientLight(0x404040, 0.8); // Softer ambient
+      scene.add(ambientLight);
+      const pointLight = new THREE.PointLight(0xFFD700, 2.5, 15); // Golden sunlight
+      pointLight.position.set(6, 8, 6);
+      scene.add(pointLight);
+      const pointLight2 = new THREE.PointLight(0x00FF00, 1.8, 12); // Green canopy light
+      pointLight2.position.set(-6, -4, -6);
+      scene.add(pointLight2);
+      camera.position.set(0, 3, 8);
+      camera.lookAt(0, 0, 0);
+
+      // Mouse/Touch Interaction (Wind-like disturbance)
+      let mouseX = 0, mouseY = 0;
+      document.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      });
+      document.addEventListener('touchmove', (e) => {
+        const touch = e.touches[0];
+        mouseX = (touch.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(touch.clientY / window.innerHeight) * 2 + 1;
+      });
+
+      // Enhanced Audio for Nature Sounds
+      let audioCtx;
+      function initAudio() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        return audioCtx.state === 'running' ? Promise.resolve() : audioCtx.resume();
+      }
+      function playSound(freq, type = 'triangle', duration = 0.4, volume = 0.15) { // Triangle for softer, natural tones
+        initAudio().then(() => {
+          const oscillator = audioCtx.createOscillator();
+          const gainNode = audioCtx.createGain();
+          oscillator.type = type;
+          oscillator.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gainNode.gain.setValueAtTime(volume, audioCtx.currentTime);
+          oscillator.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+          oscillator.start();
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+          oscillator.stop(audioCtx.currentTime + duration);
+        }).catch(err => console.warn('AudioContext error:', err));
+      }
+
+      // Advanced Particle Animation (Growth and Flow)
+      function animateParticles() {
+        const time = performance.now() * 0.0008; // Slower time for organic feel
+        const positions = particlesGeometry.attributes.position.array;
+        for (let i = 0; i < particleCount * 3; i += 3) {
+          positions[i] += velocities[i];
+          positions[i + 1] += velocities[i + 1];
+          positions[i + 2] += velocities[i + 2];
+          const theta = Math.atan2(positions[i + 2], positions[i]) + 0.008; // Gentle rotation
+          const r = Math.sqrt(positions[i] * positions[i] + positions[i + 2] * positions[i + 2]);
+          positions[i] = r * Math.cos(theta);
+          positions[i + 2] = r * Math.sin(theta);
+          const dx = core.position.x - positions[i];
+          const dy = core.position.y - positions[i + 1];
+          const dz = core.position.z - positions[i + 2];
+          const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          if (distance < 5) { // Larger attraction radius
+            velocities[i] += dx * 0.0008; // Softer attraction
+            velocities[i + 1] += dy * 0.0008;
+            velocities[i + 2] += dz * 0.0008;
+          }
+          const mx = mouseX * 12 - positions[i]; // Stronger interaction
+          const my = mouseY * 12 - positions[i + 1];
+          const mDistance = Math.sqrt(mx * mx + my * my);
+          if (mDistance < 6) {
+            velocities[i] += mx * 0.005;
+            velocities[i + 1] += my * 0.005;
+          }
+          if (r > 18) { // Larger boundary
+            const scale = 6 / r;
+            positions[i] *= scale;
+            positions[i + 2] *= scale;
+            velocities[i] *= -0.6; // Softer bounce
+            velocities[i + 2] *= -0.6;
+          }
+        }
+        particlesGeometry.attributes.position.needsUpdate = true;
+        core.rotation.x += 0.006; // Slower rotation
+        core.rotation.y += 0.009;
+        coreMaterial.uniforms.uTime.value = time;
+        coreMaterial.uniforms.uGlow.value = 0.7 + Math.sin(time * 1.5) * 0.3; // Softer pulse
+      }
+
+      // Progress Ring with Nature Theme
+      const circle = document.querySelector('.progress-holo__ring');
+      const radius = circle.r.baseVal.value;
+      const circumference = 2 * Math.PI * radius;
+      circle.style.strokeDasharray = `${circumference} ${circumference}`;
+      circle.style.strokeDashoffset = circumference;
+      function setProgress(percent) {
+        const offset = circumference - (percent / 100) * circumference;
+        circle.style.strokeDashoffset = offset;
+        document.getElementById('progress-text').textContent = `${Math.round(percent)}%`;
+      }
+
+      // Multi-Phase Loading with Sustainable Themes
+      let progress = 0;
+      const phases = [
+        { max: 20, speed: 1.8, text: 'Planting Seeds of Sustainability...' },
+        { max: 40, speed: 1.4, text: 'Nurturing Eco-Growth...' },
+        { max: 60, speed: 1.1, text: 'Harmonizing Nature...' },
+        { max: 80, speed: 0.9, text: 'Loading Website...' },
+        { max: 100, speed: 0.7, text: 'Loaded...' }
+      ];
+      let currentPhase = 0;
+      console.log('Starting progress interval');
+      const progressInterval = setInterval(() => {
+        try {
+          console.log('Progress:', progress);
+          progress += phases[currentPhase].speed;
+          setProgress(progress);
+          document.getElementById('loader-text').textContent = phases[currentPhase].text;
+          if (progress >= phases[currentPhase].max) {
+            currentPhase++;
+            if (currentPhase < phases.length) {
+              playSound(180 + currentPhase * 80, 'triangle', 0.5, 0.18); // Softer tones
+            }
+            if (currentPhase >= phases.length) {
+              clearInterval(progressInterval);
+              setTimeout(() => {
+                playSound(120, 'triangle', 1.0, 0.25);
+                document.getElementById('loader').classList.add('hidden');
+                window.location.href = redirectUrl;
+              }, 2000);
+            }
+          }
+        } catch (err) {
+          console.error('Progress interval error:', err);
+          clearInterval(progressInterval);
+          showFallbackLoader(redirectUrl);
+        }
+      }, 50);
+
+      // Fallback Timeout
+      setTimeout(() => {
+        if (progress === 0) {
+          console.warn('Progress stuck at 0%, switching to fallback');
+          clearInterval(progressInterval);
+          showFallbackLoader(redirectUrl);
+        }
+      }, 3000);
+
+      // Animation Loop
+      function animate() {
+        try {
+          requestAnimationFrame(animate);
+          animateParticles();
+          renderer.render(scene, camera);
+        } catch (err) {
+          console.error('Animation loop error:', err);
+          showFallbackLoader(redirectUrl);
+        }
+      }
+      animate();
+
+      // Resize Handler
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // Initialize Audio on User Interaction
+      document.addEventListener('click', () => {
+        initAudio().then(() => {
+          playSound(100, 'triangle', 0.6, 0.18);
+        });
+      }, { once: true });
+    } catch (err) {
+      console.error('Initialization error:', err);
+      showFallbackLoader(redirectUrl);
+    }
+  }
+</script>
+</body>
+</html>

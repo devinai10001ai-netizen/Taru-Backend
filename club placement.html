@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Elite Club Placements: The ultimate tech-driven platform showcasing top-tier placements in global tech giants with unmatched professionalism.">
+    <meta name="keywords" content="elite placements, tech placements, Google, Microsoft, Amazon, premium careers">
+    <meta name="author" content="xAI Grok">
+    <title>Club Placements - Cosmic Tech Elite</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌌</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <style>
+        /* Reset and Base Styles - Production Optimized */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background: #000000; /* Pure black for premium tech vibe */
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+            min-height: 100vh;
+        }
+        /* Accessibility Enhancements */
+        :focus {
+            outline: 2px solid #00FFFF;
+            outline-offset: 2px;
+        }
+        /* Main Section Styles - Galaxy Background */
+        #main-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1465101162946-4377e578a42a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center/cover fixed;
+            overflow: hidden;
+            padding: 100px 20px;
+            z-index: 1;
+        }
+        #main-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.75)); /* Dark overlay for clarity */
+            z-index: -1;
+        }
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .content-wrapper h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5.5rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #00FFFF; /* Neon cyan for tech elite */
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+        .content-wrapper p {
+            font-size: 1.8rem;
+            max-width: 900px;
+            margin: 0 auto 60px;
+            color: #D0D0D0;
+            animation: fadeInUp 1s ease-out;
+        }
+        /* Placement Grid - Ultra Professional Cards */
+        .placement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .placement-card {
+            background: rgba(10, 10, 10, 0.95); /* Deep black, minimal transparency */
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        .placement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 255, 255, 0.2);
+        }
+        .placement-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: filter 0.3s ease;
+            loading: lazy;
+        }
+        .placement-card:hover img {
+            filter: brightness(1.1);
+        }
+        .card-content {
+            padding: 20px;
+            text-align: center;
+            background: #0A0A0A;
+        }
+        .card-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            color: #00FFFF;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .card-content p {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #D0D0D0;
+            animation: none;
+        }
+        .card-content p strong {
+            color: #00FFFF;
+        }
+        /* CTA Button - Clean and Premium with 1% Nature Hint */
+        .cta-button {
+            display: inline-block;
+            padding: 15px 50px;
+            background: linear-gradient(135deg, #00FFFF, #00FF00); /* Subtle green as 1% nature */
+            color: #000000;
+            font-size: 1.2rem;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 50px;
+            transition: background 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 255, 255, 0.3);
+        }
+        .cta-button:hover {
+            background: linear-gradient(135deg, #00FF00, #00FFFF);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 255, 255, 0.4);
+        }
+        /* Modal - Clean and Professional */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: #0A0A0A;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 255, 255, 0.3);
+            animation: fadeInUp 0.3s ease-out;
+        }
+        .modal-content h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00FFFF;
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+        .modal-content p {
+            color: #D0D0D0;
+            font-size: 1.1rem;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            color: #00FFFF;
+            cursor: pointer;
+        }
+        /* Footer - Minimal and Elite */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: #000000;
+            font-size: 1.2rem;
+            color: #A0A0A0;
+            border-top: 2px solid rgba(0, 255, 255, 0.3);
+        }
+        /* Animations - Subtle for Professionalism */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Particles - Minimal Cosmic Effect */
+        #particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* Responsive Design - Mobile-First */
+        @media (max-width: 1024px) {
+            .content-wrapper h1 { font-size: 4rem; }
+            .content-wrapper p { font-size: 1.5rem; }
+            .placement-card img { height: 180px; }
+        }
+        @media (max-width: 768px) {
+            .content-wrapper h1 { font-size: 3rem; }
+            .content-wrapper p { font-size: 1.2rem; }
+            .placement-card img { height: 160px; }
+            .placement-grid { grid-template-columns: 1fr; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+<section id="main-section">
+    <div id="particles"></div>
+    <div class="content-wrapper">
+        <h1>Club Placements</h1>
+        <p>Unleash your potential in a cosmic ecosystem of innovation, where elite talent secures top-tier placements at the world’s most prestigious tech giants with unmatched precision and excellence.</p>
+        <div class="placement-grid">
+            <!-- Card 1 -->
+            <div class="placement-card">
+                <img src="https://via.placeholder.com/300x200/00FFFF/000?text=Elite+Tech+1" alt="Elite Member 1 - Google Placement" loading="lazy">
+                <div class="card-content">
+                    <h3>Elite Member 1</h3>
+                    <p><strong>Company:</strong> Google</p>
+                    <p><strong>Batch:</strong> 2023</p>
+                    <p><strong>Role:</strong> Software Engineer</p>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="placement-card">
+                <img src="https://via.placeholder.com/300x200/00FFFF/000?text=Elite+Tech+2" alt="Elite Member 2 - Microsoft Placement" loading="lazy">
+                <div class="card-content">
+                    <h3>Elite Member 2</h3>
+                    <p><strong>Company:</strong> Microsoft</p>
+                    <p><strong>Batch:</strong> 2023</p>
+                    <p><strong>Role:</strong> Systems Architect</p>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="placement-card">
+                <img src="https://via.placeholder.com/300x200/00FFFF/000?text=Elite+Tech+3" alt="Elite Member 3 - Amazon Placement" loading="lazy">
+                <div class="card-content">
+                    <h3>Elite Member 3</h3>
+                    <p><strong>Company:</strong> Amazon</p>
+                    <p><strong>Batch:</strong> 2023</p>
+                    <p><strong>Role:</strong> Data Scientist</p>
+                </div>
+            </div>
+        </div>
+        <a href="#main-section" class="cta-button" aria-label="Explore Elite Placements">Explore Elite Placements</a>
+    </div>
+</section>
+<!-- Modal -->
+<div class="modal" id="placement-modal">
+    <div class="modal-content">
+        <span class="close-modal" aria-label="Close Modal">&times;</span>
+        <h2 id="modal-title"></h2>
+        <p id="modal-details"></p>
+    </div>
+</div>
+<footer>
+    &copy; 2025 Elite Tech Club. All rights reserved. Engineered for global dominance in the digital cosmos.
+</footer>
+<script>
+    // Three.js for Subtle Cosmic Particles
+    function initParticles() {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('particles').appendChild(renderer.domElement);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particleCount = 200; // Minimal for performance
+        const posArray = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+
+        for (let i = 0; i < particleCount * 3; i += 3) {
+            posArray[i] = (Math.random() - 0.5) * 10;
+            posArray[i + 1] = (Math.random() - 0.5) * 10;
+            posArray[i + 2] = (Math.random() - 0.5) * 10;
+            colors[i] = 0;
+            colors[i + 1] = 1;
+            colors[i + 2] = 1; // Cyan for cosmic vibe
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const material = new THREE.PointsMaterial({
+            size: 0.02,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.5
+        });
+
+        const particles = new THREE.Points(particlesGeometry, material);
+        scene.add(particles);
+        camera.position.z = 5;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.y += 0.001; // Subtle rotation
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    }
+
+    // Modal Functionality - Clean and Efficient
+    const modal = document.getElementById('placement-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDetails = document.getElementById('modal-details');
+    const closeModal = document.querySelector('.close-modal');
+    const grid = document.querySelector('.placement-grid');
+
+    grid.addEventListener('click', (e) => {
+        const card = e.target.closest('.placement-card');
+        if (card) {
+            const title = card.querySelector('h3').textContent;
+            const details = card.querySelector('.card-content').innerHTML;
+            modalTitle.textContent = title;
+            modalDetails.innerHTML = details;
+            modal.style.display = 'flex';
+        }
+    });
+
+    closeModal.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+
+    // Scroll-Triggered Animations - Minimal and Smooth
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = 1;
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.placement-card').forEach(card => {
+        card.style.opacity = 0;
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
+        observer.observe(card);
+    });
+
+    // Initialize Particles
+    initParticles();
+</script>
+</body>
+</html>

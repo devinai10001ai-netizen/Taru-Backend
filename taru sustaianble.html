@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover our elite tech club's top members, their roles, and groundbreaking achievements in the tech universe.">
+    <meta name="keywords" content="tech club, elite members, tech achievements, placements">
+    <meta name="author" content="Tech Club Innovators">
+    <title>Tech Club Elite</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --primary: #00FFFF;
+            --secondary: #00FF00;
+            --background: #0A0A0A;
+            --card-bg: rgba(20, 20, 20, 0.95);
+            --text-light: #E0E0E0;
+            --shadow: 0 8px 32px rgba(0, 255, 255, 0.15);
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Accessibility */
+        :focus {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        header input[type="text"] {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: var(--card-bg);
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        header input[type="text"]:focus {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        header .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        header .theme-toggle:hover {
+            transform: rotate(20deg);
+        }
+
+        /* Main Section */
+        #main-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1465101162946-4377e578a42a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center/cover fixed;
+            overflow: hidden;
+            padding: 100px 20px;
+            z-index: 1;
+        }
+
+        #main-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.75));
+            z-index: -1;
+        }
+
+        .content-wrapper {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-wrapper h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 6rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .content-wrapper p {
+            font-size: 1.8rem;
+            max-width: 1000px;
+            margin: 0 auto 60px;
+            color: var(--text-light);
+        }
+
+        /* Placement Grid */
+        .placement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .placement-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .placement-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0, 255, 255, 0.3);
+        }
+
+        .placement-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            transition: transform 0.4s ease;
+            loading: lazy;
+        }
+
+        .placement-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 25px;
+            text-align: center;
+            background: var(--card-bg);
+        }
+
+        .card-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.7rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .card-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 15px 50px;
+            background: var(--gradient);
+            color: #000;
+            font-size: 1.2rem;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 50px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        .modal-content h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        .modal-content p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-content video {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--primary);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--background);
+            font-size: 1.1rem;
+            color: #A0A0A0;
+            border-top: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        /* Particles */
+        #particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Animations */
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .content-wrapper h1 { font-size: 4rem; }
+            .content-wrapper p { font-size: 1.5rem; }
+            .placement-card img { height: 240px; }
+        }
+
+        @media (max-width: 768px) {
+            .content-wrapper h1 { font-size: 2.8rem; }
+            .content-wrapper p { font-size: 1.2rem; }
+            .placement-card img { height: 200px; }
+            .placement-grid { grid-template-columns: 1fr; gap: 20px; }
+            header { padding: 15px 20px; }
+            header .logo { font-size: 1.5rem; }
+        }
+
+        /* Light Mode */
+        body.light-mode {
+            --background: #F5F5F5;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-light: #333333;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .placement-card {
+            border: 1px solid rgba(0, 255, 255, 0.5);
+        }
+
+        body.light-mode .cta-button {
+            color: #FFF;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">Tech Club Elite</div>
+    <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search Members..." aria-label="Search Members">
+        <button class="theme-toggle" aria-label="Toggle Theme">🌙</button>
+    </div>
+</header>
+<section id="main-section">
+    <div id="particles"></div>
+    <div class="content-wrapper">
+        <h1>Our Tech Pioneers</h1>
+        <p>Meet the visionaries of our club, driving innovation and shaping the future of technology.</p>
+        <div class="placement-grid" id="placement-grid"></div>
+        <a href="#main-section" class="cta-button" aria-label="Explore More Members">Explore More</a>
+    </div>
+</section>
+<div class="modal" id="placement-modal">
+    <div class="modal-content">
+        <span class="close-modal" aria-label="Close Modal">&times;</span>
+        <h2 id="modal-title"></h2>
+        <p id="modal-details"></p>
+        <video id="modal-video" controls poster="https://images.unsplash.com/photo-1516321310762-6d6f738e84a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+<footer>
+    &copy; 2025 Tech Club Elite. Crafted with passion by tech innovators.
+</footer>
+<script>
+    // Mock API Data
+    const members = [
+        {
+            name: "John Doe",
+            post: "President",
+            dept: "Computer Science",
+            img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80&format=webp",
+            details: "Leading with vision, John has spearheaded AI-driven projects and secured placements at top tech firms."
+        },
+        {
+            name: "Jane Smith",
+            post: "Vice President",
+            dept: "Electronics",
+            img: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80&format=webp",
+            details: "Jane's expertise in IoT and hardware design has revolutionized our club's projects."
+        },
+        {
+            name: "Alex Johnson",
+            post: "Secretary",
+            dept: "Mechanical Engineering",
+            img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80&format=webp",
+            details: "Alex's organizational skills and robotics passion keep our club running smoothly."
+        }
+    ];
+
+    // Dynamic Card Rendering
+    function renderCards(data) {
+        const grid = document.getElementById('placement-grid');
+        grid.innerHTML = '';
+        data.forEach(member => {
+            const card = document.createElement('div');
+            card.classList.add('placement-card');
+            card.innerHTML = `
+                    <img src="${member.img}" alt="${member.name} - Club Member" loading="lazy">
+                    <div class="card-content">
+                        <h3>${member.name}</h3>
+                        <p>Club Post: ${member.post}</p>
+                        <p>Department: ${member.dept}</p>
+                    </div>
+                `;
+            card.dataset.details = member.details;
+            grid.appendChild(card);
+        });
+    }
+
+    // Search Functionality
+    document.getElementById('search-input').addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const filtered = members.filter(member =>
+            member.name.toLowerCase().includes(query) ||
+            member.post.toLowerCase().includes(query) ||
+            member.dept.toLowerCase().includes(query)
+        );
+        renderCards(filtered);
+    });
+
+    // Theme Toggle
+    document.querySelector('.theme-toggle').addEventListener('click', () => {
+        document.body.classList.toggle('light-mode');
+        document.querySelector('.theme-toggle').textContent = document.body.classList.contains('light-mode') ? '🌞' : '🌙';
+    });
+
+    // Enhanced Particles
+    function initParticles() {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('particles').appendChild(renderer.domElement);
+
+        const particleCount = 200;
+        const particlesGeometry = new THREE.BufferGeometry();
+        const posArray = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+        const velocities = new Float32Array(particleCount * 3);
+
+        for (let i = 0; i < particleCount * 3; i += 3) {
+            posArray[i] = (Math.random() - 0.5) * 12;
+            posArray[i + 1] = (Math.random() - 0.5) * 12;
+            posArray[i + 2] = (Math.random() - 0.5) * 12;
+            colors[i] = Math.random();
+            colors[i + 1] = 1;
+            colors[i + 2] = 1;
+            velocities[i] = (Math.random() - 0.5) * 0.01;
+            velocities[i + 1] = (Math.random() - 0.5) * 0.01;
+            velocities[i + 2] = (Math.random() - 0.5) * 0.01;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const material = new THREE.PointsMaterial({
+            size: 0.02,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.5,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particles = new THREE.Points(particlesGeometry, material);
+        scene.add(particles);
+        camera.position.z = 6;
+
+        // Interactivity
+        let mouseX = 0, mouseY = 0;
+        window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.y += 0.001;
+            const positions = particlesGeometry.attributes.position.array;
+            for (let i = 0; i < particleCount * 3; i += 3) {
+                positions[i] += velocities[i] + mouseX * 0.002;
+                positions[i + 1] += velocities[i + 1] + mouseY * 0.002;
+                positions[i + 2] += velocities[i + 2];
+                if (Math.abs(positions[i]) > 6) velocities[i] *= -1;
+                if (Math.abs(positions[i + 1]) > 6) velocities[i + 1] *= -1;
+                if (Math.abs(positions[i + 2]) > 6) velocities[i + 2] *= -1;
+            }
+            particlesGeometry.attributes.position.needsUpdate = true;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    }
+
+    // Modal Logic
+    const modal = document.getElementById('placement-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDetails = document.getElementById('modal-details');
+    const closeModal = document.querySelector('.close-modal');
+
+    document.getElementById('placement-grid').addEventListener('click', (e) => {
+        const card = e.target.closest('.placement-card');
+        if (card) {
+            modalTitle.textContent = card.querySelector('h3').textContent;
+            modalDetails.innerHTML = card.querySelector('.card-content').innerHTML + `<p>${card.dataset.details}</p>`;
+            modal.style.display = 'flex';
+            gsap.fromTo('.modal-content', { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'power2.out' });
+        }
+    });
+
+    closeModal.addEventListener('click', () => {
+        gsap.to('.modal-content', { scale: 0.8, opacity: 0, duration: 0.3, ease: 'power2.in', onComplete: () => {
+                modal.style.display = 'none';
+            }});
+    });
+
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            gsap.to('.modal-content', { scale: 0.8, opacity: 0, duration: 0.3, ease: 'power2.in', onComplete: () => {
+                    modal.style.display = 'none';
+                }});
+        }
+    });
+
+    // GSAP Animations
+    gsap.from('.content-wrapper h1', { y: -50, opacity: 0, duration: 1, ease: 'power3.out' });
+    gsap.from('.content-wrapper p', { y: 50, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.2 });
+    gsap.from('.cta-button', { scale: 0.8, opacity: 0, duration: 1, ease: 'elastic.out(1, 0.3)', delay: 0.4 });
+
+    gsap.utils.toArray('.placement-card').forEach((card, i) => {
+        gsap.from(card, {
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 80%',
+                toggleActions: 'play none none reverse'
+            },
+            y: 100,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            delay: i * 0.1
+        });
+    });
+
+    // Initialize
+    renderCards(members);
+    initParticles();
+</script>
+</body>
+</html>

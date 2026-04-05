@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taru Website</title>
+    <!-- Google Fonts for Inter and Creepster -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Creepster&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 60px 0 0 0; /* Space for navbar */
+            font-family: 'Inter', Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* === Simple Navbar === */
+        header.modern-navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 10px 20px;
+            background: linear-gradient(
+                    270deg,
+                    rgba(255, 255, 255, 0.15),
+                    rgba(255, 255, 255, 0.05),
+                    rgba(255, 255, 255, 0.15)
+            );
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            font-family: 'Inter', sans-serif;
+            color: #222;
+        }
+
+        .navbar-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-arrow {
+            font-size: 20px;
+            font-weight: bold;
+            color: #3b82f6;
+            margin: 0 4px;
+            user-select: none;
+        }
+
+        .navbar-logo img {
+            height: 24px;
+            margin: 0 8px;
+        }
+
+        .navbar-logo span {
+            font-size: 14px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar-links a {
+            color: #222;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .navbar-links a.active,
+        .navbar-links a:hover {
+            background-color: #a41034;
+            color: #fff;
+        }
+
+        .navbar-blog-btn {
+            background: linear-gradient(90deg, #0a1b4c 0%, #1e2761 60%, #162d6e 100%);
+            color: #fff !important;
+            font-weight: 600;
+            border: none;
+            border-radius: 28px;
+            padding: 8px 16px;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .navbar-blog-btn:hover {
+            background: linear-gradient(90deg, #1e2761 0%, #3b82f6 100%);
+            color: #fff !important;
+        }
+
+        /* Announcement Box */
+        .announcement-box {
+            margin: 2rem auto 0;
+            width: fit-content;
+            min-width: 300px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+            padding: 15px 20px;
+            font-family: 'Creepster', cursive;
+            z-index: 101;
+            border: 2px solid #2563eb;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .announcement-box.glow {
+            box-shadow: 0 0 20px 8px #2563eb, 0 0 48px 16px rgba(59,130,246,0.3);
+        }
+
+        .text-container {
+            animation: monsterMove 5s infinite ease-in-out;
+        }
+
+        .poster-image {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 10px;
+        }
+
+        .announcement-header {
+            color: crimson;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+            text-align: center;
+        }
+
+        .announcement-text {
+            color: #000;
+            font-size: 1rem;
+            line-height: 1.5;
+            white-space: normal;
+            animation: shake 0.2s infinite;
+            position: relative;
+        }
+
+        .announcement-buttons {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            position: absolute;
+            bottom: -50px;
+            left: 20px;
+            right: 20px;
+            background: transparent;
+            padding: 10px 0;
+        }
+
+        .announcement-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+            box-shadow: 0 2px 12px rgba(59,130,246,0.12);
+            cursor: pointer;
+            min-height: 44px;
+        }
+
+        .announcement-btn:hover {
+            background: #1e40af;
+            color: #ffe066;
+        }
+
+        .announcement-btn.secondary {
+            background: #fff;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        .announcement-btn.secondary:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        @keyframes shake {
+            0%   { transform: translate(1px, 1px) rotate(0deg); }
+            25%  { transform: translate(-2px, -1px) rotate(-1deg); }
+            50%  { transform: translate(2px, 2px) rotate(1deg); }
+            75%  { transform: translate(-1px, 1px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        @keyframes deleteRightToLeft {
+            from { width: 100%; }
+            to { width: 0; }
+        }
+
+        @keyframes monsterMove {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(20px, -10px) scale(1.05);
+            }
+            50% {
+                transform: translate(-20px, 10px) scale(0.95);
+            }
+            75% {
+                transform: translate(10px, -15px) scale(1.1);
+            }
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            header.modern-navbar {
+                padding: 8px 15px;
+            }
+
+            .navbar-links a {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            .navbar-blog-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .announcement-box {
+                margin: 1.5rem auto 0;
+                min-width: 250px;
+                padding: 12px 15px;
+            }
+
+            .poster-image {
+                max-height: 250px;
+            }
+
+            .announcement-header {
+                font-size: 1.5rem;
+            }
+
+            .announcement-text {
+                font-size: 0.9rem;
+            }
+
+            .announcement-btn {
+                font-size: 0.9rem;
+                padding: 8px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header.modern-navbar {
+                padding: 6px 10px;
+            }
+
+            .navbar-links a {
+                font-size: 10px;
+                padding: 4px 8px;
+            }
+
+            .navbar-blog-btn {
+                padding: 4px 8px;
+                font-size: 10px;
+            }
+
+            .announcement-box {
+                margin: 1rem auto 0;
+                min-width: 200px;
+                padding: 10px 12px;
+            }
+
+            .poster-image {
+                max-height: 200px;
+            }
+
+            .announcement-header {
+                font-size: 1.3rem;
+            }
+
+            .announcement-text {
+                font-size: 0.8rem;
+            }
+
+            .announcement-btn {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Navbar -->
+<header class="modern-navbar">
+    <div class="navbar-container">
+        <div class="navbar-logo">
+            <span class="logo-arrow left"><</span>
+            <img src="tarulogo.png" alt="Tech Club Logo" />
+            <span>TaruGuardians</span>
+            <span class="logo-arrow right">></span>
+        </div>
+        <div class="navbar-center">
+            <nav class="navbar-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#events">Event</a>
+                <a href="#tech-wheel">Tech Tool</a>
+                <a href="#roadmaps">Software Engineering</a>
+                <a href="#projects">Placement Guide</a>
+                <a href="#team">Team</a>
+            </nav>
+            <a id="nonTechBtn" class="navbar-blog-btn" href="#">Our Blog</a>
+        </div>
+    </div>
+</header>
+
+<!-- Home Section -->
+<section id="home" class="content-section">
+    <!-- Announcement Box -->
+    <div class="announcement-box">
+        <img src="hackathon.jpg" alt="Event Poster" class="poster-image" />
+        <div class="announcement-header">Announcement</div>
+        <div class="text-container">
+            <div class="announcement-text" id="announcementText"></div>
+        </div>
+        <div class="announcement-buttons">
+            <a href="#" class="announcement-btn">View Details</a>
+            <a href="#" class="announcement-btn secondary">Register Now</a>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const announcementText = document.getElementById('announcementText');
+        const announcementBox = document.querySelector('.announcement-box');
+        const textContainer = document.querySelector('.text-container');
+
+        // Text lines to animate
+        const texts = [
+            "TaruGuardians New Event Coming Soon",
+            "TaruGuardians 2025 Recruitment Result",
+            "Figma Craft 2.0 Winner Announcement",
+            "TaruGuardians Annual Tech Fest 2025",
+            "TaruGuardians Summer Workshop",
+            "TaruGuardians Community Meet",
+            "TaruGuardians Hackathon 2025",
+            "TaruGuardians Charity Event"
+        ];
+
+        function getRandomTexts() {
+            // Shuffle texts and select 6 or 7 randomly
+            const shuffled = texts.sort(() => Math.random() - 0.5);
+            const count = Math.random() > 0.5 ? 6 : 7;
+            return shuffled.slice(0, count);
+        }
+
+        function typeMonsterText(el, container, allTexts, speed = 100, deleteSpeed = 50, pause = 1000) {
+            if (!el || !container) return;
+            let currentTexts = getRandomTexts();
+            let indices = Array(currentTexts.length).fill(0);
+            let isDeleting = false;
+
+            function type() {
+                let allComplete = true;
+                let currentText = '';
+                for (let i = 0; i < currentTexts.length; i++) {
+                    if (indices[i] < currentTexts[i].length) allComplete = false;
+                }
+
+                if (!isDeleting) {
+                    for (let i = 0; i < currentTexts.length; i++) {
+                        if (indices[i] < currentTexts[i].length) {
+                            currentText += currentTexts[i].substring(0, indices[i]) + '<br>';
+                            indices[i]++;
+                        } else {
+                            currentText += currentTexts[i] + '<br>';
+                        }
+                    }
+                    if (allComplete) {
+                        isDeleting = true;
+                        indices = currentTexts.map(t => t.length);
+                        setTimeout(type, pause); // Pause before deleting
+                        return;
+                    }
+                } else {
+                    for (let i = 0; i < currentTexts.length; i++) {
+                        if (indices[i] > 0) {
+                            const span = document.createElement('span');
+                            span.textContent = currentTexts[i].substring(0, indices[i]);
+                            span.style.overflow = 'hidden';
+                            span.style.display = 'inline-block';
+                            span.style.animation = 'deleteRightToLeft 0.5s forwards';
+                            if (i > 0) currentText += '<br>';
+                            currentText += span.outerHTML;
+                            indices[i]--;
+                        } else {
+                            currentText += '<br>';
+                        }
+                    }
+                    if (indices.every(i => i === 0)) {
+                        isDeleting = false;
+                        currentTexts = getRandomTexts(); // Get new random texts
+                        indices = Array(currentTexts.length).fill(0);
+                        setTimeout(type, 500); // Short pause before next cycle
+                        return;
+                    }
+                }
+
+                el.innerHTML = currentText.trim();
+                el.parentElement.parentElement.classList.add('glow');
+
+                // Adjust container height based on text content
+                el.style.height = 'auto';
+                container.style.height = el.scrollHeight + 'px';
+
+                setTimeout(type, isDeleting ? deleteSpeed : speed);
+            }
+
+            // Start the animation
+            console.group('Announcement');
+            console.log(`Starting typewriter for element ${el.id}`);
+            console.log('Initial texts:', allTexts);
+            console.groupEnd();
+            type();
+        }
+
+        if (announcementText && textContainer) typeMonsterText(announcementText, textContainer, texts, 100, 50, 1000);
+
+        console.log('Page initialization complete');
+    });
+</script>
+</body>
+</html>

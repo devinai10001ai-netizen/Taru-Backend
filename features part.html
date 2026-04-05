@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Tags for SEO and Responsiveness -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore roadmaps by TaruGuardians for tech enthusiasts to master various skills." />
+    <meta name="keywords" content="TaruGuardians, roadmaps, tech learning, programming" />
+    <meta name="author" content="TaruGuardians Team" />
+    <title>Taru Roadmap Page</title>
+    <!-- External Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <style>
+        /* === Global Styles === */
+        /* Ensure body takes full viewport height and prevents horizontal overflow */
+        body {
+            margin: 0;
+            padding: 60px 0 0 0; /* Space for fixed navbar */
+            font-family: 'Inter', Arial, sans-serif;
+            background: #18191a; /* Dark theme background */
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* === Navbar Styles === */
+        /* Fixed navbar with dark gradient and blur effect */
+        header.modern-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0;
+            background: linear-gradient(270deg, rgba(10, 10, 10, 0.9), rgba(20, 20, 20, 0.85), rgba(10, 10, 10, 0.9));
+            background-size: 600% 600%;
+            animation: waterFlow 15s ease infinite;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            font-family: 'Inter', sans-serif;
+        }
+        /* Animation for navbar background gradient */
+        @keyframes waterFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* Navbar container for layout */
+        .navbar-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            flex-wrap: nowrap;
+            min-height: 60px;
+        }
+        /* Logo section with animated arrows */
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            position: relative;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        .logo-arrow {
+            font-size: 32px;
+            font-weight: bold;
+            color: #3b82f6;
+            margin: 0 8px;
+            user-select: none;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+        }
+        .logo-arrow.left {
+            animation: arrowUpDownA 2.2s ease-in-out infinite;
+        }
+        .logo-arrow.right {
+            animation: arrowUpDownB 2.2s ease-in-out infinite;
+        }
+        @keyframes arrowUpDownA {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-10px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(10px); }
+            100% { transform: translateY(0); }
+        }
+        @keyframes arrowUpDownB {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(10px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        .navbar-logo img {
+            height: 36px;
+            margin: 0 10px;
+            animation: upDownLogo 2.2s ease-in-out infinite;
+        }
+        @keyframes upDownLogo {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-6px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(6px); }
+            100% { transform: translateY(0); }
+        }
+        .navbar-logo span {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            margin-left: 6px;
+        }
+        /* Center navigation links */
+        .navbar-center {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+            min-width: 0;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 16px;
+            white-space: nowrap;
+        }
+        .navbar-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 16px;
+            border-radius: 20px;
+            transition: background 0.3s, color 0.3s;
+            white-space: nowrap;
+        }
+        .navbar-links a.active, .navbar-links a:hover {
+            background: linear-gradient(135deg, #D4AF37, #FFD700, #B8860B);
+            color: #fff;
+        }
+        /* Gold-colored blog button */
+        .navbar-blog-btn {
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(135deg, #D4AF37, #FFD700, #B8860B);
+            color: #000 !important;
+            font-weight: 600;
+            border: none;
+            border-radius: 28px;
+            padding: 10px 28px;
+            font-size: 15px;
+            margin-left: 16px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+            outline: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .navbar-blog-btn:hover {
+            background: linear-gradient(135deg, #B8860B, #D4AF37);
+            color: #000 !important;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            transform: translateY(-1px);
+        }
+        /* Hamburger menu for mobile */
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #fff;
+            padding: 8px;
+            font-family: 'Arial', sans-serif;
+            transition: color 0.3s ease;
+        }
+        .hamburger:hover {
+            color: #D4AF37;
+        }
+        /* Mobile menu styles */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            flex-direction: column;
+            align-items: center;
+            padding: 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .mobile-menu.active {
+            display: flex;
+            max-height: 500px;
+            padding: 20px 0;
+        }
+        .mobile-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 12px 20px;
+            width: 100%;
+            text-align: center;
+            transition: background 0.3s, color 0.3s;
+        }
+        .mobile-menu a:hover {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #000;
+        }
+
+        /* === Hero Section === */
+        /* Hero section with animated background */
+        .hero-section {
+            background: linear-gradient(45deg, #1e3a8a, #3b82f6, #1e3a8a);
+            background-size: 400%;
+            animation: heroAnimation 10s ease infinite;
+            padding: 60px 20px;
+            text-align: center;
+            color: #fff;
+        }
+        @keyframes heroAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .hero-section h1 {
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .hero-section p {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        .hero-section .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #D4AF37, #FFD700, #B8860B);
+            color: #000;
+            font-weight: 600;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .hero-section .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* === Filter Bar === */
+        /* Filter bar for roadmap categories */
+        .filter-bar {
+            max-width: 1300px;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 10px 20px;
+        }
+        .filter-btn {
+            padding: 8px 20px;
+            background: #23202a;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(135deg, #D4AF37, #FFD700, #B8860B);
+            color: #000;
+        }
+
+        /* === Roadmap Section === */
+        /* Main container for roadmap content */
+        .container {
+            text-align: center;
+            padding: 50px 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .roadmaps-title {
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+        /* Grid for roadmap cards */
+        .roadmap-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 3rem;
+        }
+        .roadmap-card {
+            background: #23202a;
+            border-radius: 25px;
+            box-shadow: 0 0 25px rgba(212,175,55,0.35);
+            transition: box-shadow 0.3s cubic-bezier(.4,2,.6,1), transform 0.3s cubic-bezier(.4,2,.6,1), background-color 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            padding: 2rem;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+        /* Fade-in animation for cards */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .roadmap-card img {
+            width: 100%;
+            border-radius: 20px;
+            object-fit: cover;
+            height: 75%;
+            margin-bottom: 1.5rem;
+        }
+        .roadmap-card h2 {
+            margin: 0;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            font-weight: 600;
+        }
+        .roadmap-card:hover {
+            box-shadow: 0 0 30px rgba(212,175,55,0.5);
+            transform: scale(1.05) translateY(-15px);
+            background: linear-gradient(135deg, #D4AF37, #FFD700, #B8860B);
+        }
+        /* Hidden class for filtering */
+        .roadmap-card.hidden {
+            display: none;
+        }
+
+        /* === Testimonial Section === */
+        /* Testimonial carousel */
+        .testimonial-section {
+            background: #23202a;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .testimonial-title {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        .testimonial-carousel {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        .testimonial-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .testimonial-slide p {
+            font-size: clamp(0.875rem, 2.5vw, 1rem);
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .testimonial-slide h3 {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            color: #D4AF37;
+        }
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            background: #ccc;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .carousel-dot.active {
+            background: #D4AF37;
+        }
+
+        /* === Back-to-Top Button === */
+        /* Floating back-to-top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #D4AF37, #FFD700, #B8860B);
+            color: #000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 1000;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+        }
+        .back-to-top:hover {
+            transform: scale(1.1);
+        }
+
+        /* === Loading Spinner === */
+        /* Spinner for page load */
+        .loading-spinner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            transition: opacity 0.5s ease;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #D4AF37;
+            border-top: 5px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* === Footer Styles === */
+        /* Enhanced footer with additional links */
+        .footer {
+            background-color: #000;
+            padding: 60px 20px;
+            text-align: center;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+        .footer-logo-container {
+            margin-bottom: 30px;
+        }
+        .footer img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto;
+        }
+        .footer h2, .footer h3 {
+            font-size: clamp(16px, 4vw, 18px);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .footer-columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-column {
+            min-width: 200px;
+            max-width: 300px;
+            padding: 15px;
+        }
+        .footer-column p {
+            font-size: clamp(12px, 3vw, 14px);
+            color: #ccc;
+            line-height: 1.6;
+        }
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: clamp(12px, 3vw, 14px);
+            transition: color 0.3s;
+        }
+        .footer-column ul li a:hover {
+            color: #D4AF37;
+        }
+        .footer .blog-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #D4AF37, #FFD700, #B8860B);
+            color: #000;
+            font-size: clamp(14px, 3vw, 16px);
+            border-radius: 25px;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .footer .blog-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+        .footer .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .footer .social-icons img {
+            width: 28px;
+            height: 28px;
+            transition: transform 0.3s ease;
+        }
+        .footer .social-icons img:hover {
+            transform: scale(1.2);
+        }
+        .footer small {
+            font-size: clamp(12px, 3vw, 14px);
+            color: #bbb;
+            display: block;
+            margin-top: 20px;
+        }
+        .footer em {
+            font-size: clamp(12px, 3vw, 14px);
+            color: #ccc;
+            font-style: italic;
+        }
+
+        /* === Responsive Adjustments === */
+        /* Styles for tablets and smaller desktops */
+        @media (max-width: 1024px) {
+            .navbar-container {
+                padding: 12px 16px;
+            }
+            .navbar-links {
+                gap: 12px;
+            }
+            .navbar-links a {
+                font-size: 13px;
+                padding: 6px 14px;
+            }
+            .navbar-blog-btn {
+                padding: 8px 20px;
+                font-size: 14px;
+                margin-left: 12px;
+            }
+            .hero-section {
+                padding: 40px 15px;
+            }
+            .hero-section h1 {
+                font-size: clamp(1.75rem, 5vw, 2.5rem);
+            }
+            .filter-bar {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .roadmap-grid {
+                gap: 2rem;
+            }
+            .roadmaps-title {
+                font-size: clamp(1.5rem, 4vw, 2rem);
+            }
+            .testimonial-carousel {
+                max-width: 600px;
+            }
+        }
+        /* Styles for mobile devices */
+        @media (max-width: 768px) {
+            .navbar-container {
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 16px;
+            }
+            .navbar-center {
+                display: none;
+            }
+            .navbar-blog-btn {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .mobile-menu {
+                top: 60px;
+            }
+            .hero-section {
+                padding: 30px 10px;
+            }
+            .hero-section h1 {
+                font-size: clamp(1.5rem, 4vw, 2rem);
+            }
+            .filter-bar {
+                padding: 10px;
+            }
+            .filter-btn {
+                font-size: 12px;
+                padding: 6px 15px;
+            }
+            .roadmap-grid {
+                gap: 1.5rem;
+                padding: 1rem;
+            }
+            .roadmap-card {
+                max-width: 300px;
+                padding: 1.5rem;
+            }
+            .testimonial-carousel {
+                max-width: 100%;
+            }
+            .footer-columns {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+        /* Styles for small mobile devices */
+        @media (max-width: 480px) {
+            .navbar-logo span {
+                font-size: 16px;
+            }
+            .logo-arrow {
+                font-size: 24px;
+                margin: 0 6px;
+            }
+            .navbar-logo img {
+                height: 28px;
+                margin: 0 8px;
+            }
+            .hamburger {
+                font-size: 20px;
+                padding: 6px;
+            }
+            .mobile-menu a {
+                font-size: 14px;
+                padding: 10px 15px;
+            }
+            .hero-section h1 {
+                font-size: clamp(1.25rem, 3vw, 1.75rem);
+            }
+            .hero-section p {
+                font-size: clamp(0.875rem, 2.5vw, 1rem);
+            }
+            .filter-btn {
+                font-size: 11px;
+                padding: 5px 12px;
+            }
+            .roadmaps-title {
+                font-size: clamp(1.25rem, 3vw, 1.75rem);
+            }
+            .roadmap-card {
+                max-width: 100%;
+                padding: 1rem;
+            }
+            .roadmap-card img {
+                height: 70%;
+            }
+            .roadmap-card h2 {
+                font-size: clamp(0.875rem, 2.5vw, 1.25rem);
+            }
+            .testimonial-slide p {
+                font-size: clamp(0.75rem, 2vw, 0.875rem);
+            }
+            .footer-column {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Loading Spinner -->
+<div class="loading-spinner">
+    <div class="spinner"></div>
+</div>
+
+<!-- Navbar -->
+<header class="modern-navbar">
+    <div class="navbar-container">
+        <div class="navbar-logo">
+            <span class="logo-arrow left">&lt;</span>
+            <img src="tarulogo.png" alt="TaruGuardians Logo" />
+            <span>TaruGuardians</span>
+            <span class="logo-arrow right">&gt;</span>
+        </div>
+        <nav class="navbar-center">
+            <div class="navbar-links">
+                <a href="TARUGUARDIANS FIRST PAGE.html#home" class="active">Home</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#events">Event</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#tech-wheel">TARU WINGS</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#roadmaps">Roadmap</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#projects">Placement Guide</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#team">Team</a>
+            </div>
+        </nav>
+        <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" class="navbar-blog-btn">Our Blog</a>
+        <div class="hamburger">≡</div>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="TARUGUARDIANS FIRST PAGE.html#home" class="active">Home</a>
+        <a href="TARUGUARDIANS FIRST PAGE.html#events">Event</a>
+        <a href="TARUGUARDIANS FIRST PAGE.html#tech-wheel">TARU WINGS</a>
+        <a href="TARUGUARDIANS FIRST PAGE.html#roadmaps">Roadmap</a>
+        <a href="TARUGUARDIANS FIRST PAGE.html#projects">Placement Guide</a>
+        <a href="TARUGUARDIANS FIRST PAGE.html#team">Team</a>
+        <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" class="navbar-blog-btn">Our Blog</a>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <h1>Welcome to TaruGuardians Roadmaps</h1>
+    <p>Explore our curated learning paths to master tech skills and turn your passion into purpose. Start your journey today!</p>
+    <a href="#roadmaps" class="cta-button">Explore Roadmaps</a>
+</section>
+
+<!-- Filter Bar -->
+<div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="beginner">Beginner</button>
+    <button class="filter-btn" data-filter="intermediate">Intermediate</button>
+    <button class="filter-btn" data-filter="advanced">Advanced</button>
+</div>
+
+<!-- Roadmap Section -->
+<div class="container" id="roadmaps">
+    <h1 class="roadmaps-title">Roadmaps By TaruGuardians Team</h1>
+    <div class="roadmap-grid">
+        <a href="https://roadmap.sh/full-stack" target="_blank" style="text-decoration: none;">
+            <div class="roadmap-card" data-category="intermediate">
+                <img src="web5.jpg" alt="Web Development Roadmap">
+                <h2>Web Development Roadmap</h2>
+            </div>
+        </a>
+        <a href="https://roadmap.sh/devops" target="_blank" style="text-decoration: none;">
+            <div class="roadmap-card" data-category="advanced">
+                <img src="cp2.jpg" alt="Competitive Programming Roadmap">
+                <h2>Competitive Programming Roadmap</h2>
+            </div>
+        </a>
+        <a href="https://roadmap.sh/ios" target="_blank" style="text-decoration: none;">
+            <div class="roadmap-card" data-category="intermediate">
+                <img src="ios.jpg" alt="iOS Development Roadmap">
+                <h2>iOS Development Roadmap</h2>
+            </div>
+        </a>
+        <a href="https://roadmap.sh/game-developer" target="_blank" style="text-decoration: none;">
+            <div class="roadmap-card" data-category="advanced">
+                <img src="gamedeveloper2.jpg" alt="Game Development Roadmap">
+                <h2>Game Development Roadmap</h2>
+            </div>
+        </a>
+        <a href="https://roadmap.sh/android" target="_blank" style="text-decoration: none;">
+            <div class="roadmap-card" data-category="intermediate">
+                <img src="app.jpg" alt="Android Development Roadmap">
+                <h2>Android Development Roadmap</h2>
+            </div>
+        </a>
+        <a href="https://roadmap.sh/blockchain" target="_blank" style="text-decoration: none;">
+            <div class="roadmap-card" data-category="advanced">
+                <img src="blockchasin.jpg" alt="Blockchain Developer Roadmap">
+                <h2>Blockchain Developer Roadmap</h2>
+            </div>
+        </a>
+        <a href="https://roadmap.sh/cyber-security" target="_blank" style="text-decoration: none;">
+            <div class="roadmap-card" data-category="beginner">
+                <img src="cp.jpg" alt="DSA Roadmap">
+                <h2>DSA Roadmap</h2>
+            </div>
+        </a>
+        <a href="https://roadmap.sh/software-architect" target="_blank" style="text-decoration: none;">
+            <div class="roadmap-card" data-category="advanced">
+                <img src="architect.jpg" alt="Software Architect Roadmap">
+                <h2>Software Architect Roadmap</h2>
+            </div>
+        </a>
+        <a href="https://roadmap.sh/cyber-security" target="_blank" style="text-decoration: none;">
+            <div class="roadmap-card" data-category="intermediate">
+                <img src="cyber%20security.jpg" alt="Cyber Security Roadmap">
+                <h2>Cyber Security Roadmap</h2>
+            </div>
+        </a>
+        <a href="https://roadmap.sh/data-analyst" target="_blank" style="text-decoration: none;">
+            <div class="roadmap-card" data-category="beginner">
+                <img src="data%20analyst.jpg" alt="Data Analyst Roadmap">
+                <h2>Data Analyst Roadmap</h2>
+            </div>
+        </a>
+        <!-- Additional Roadmap Cards -->
+        <a href="https://roadmap.sh/ai-data-scientist" target="_blank" style="text-decoration: none;">
+            <div class="roadmap-card" data-category="advanced">
+                <img src="ai_ml.jpg" alt="AI/ML Roadmap">
+                <h2>AI/ML Roadmap</h2>
+            </div>
+        </a>
+        <a href="https://roadmap.sh/cloud-engineer" target="_blank" style="text-decoration: none;">
+            <div class="roadmap-card" data-category="intermediate">
+                <img src="cloud.jpg" alt="Cloud Computing Roadmap">
+                <h2>Cloud Computing Roadmap</h2>
+            </div>
+        </a>
+        <a href="https://roadmap.sh/frontend" target="_blank" style="text-decoration: none;">
+            <div class="roadmap-card" data-category="beginner">
+                <img src="frontend.jpg" alt="Frontend Development Roadmap">
+                <h2>Frontend Development Roadmap</h2>
+            </div>
+        </a>
+        <a href="https://roadmap.sh/backend" target="_blank" style="text-decoration: none;">
+            <div class="roadmap-card" data-category="intermediate">
+                <img src="backend.jpg" alt="Backend Development Roadmap">
+                <h2>Backend Development Roadmap</h2>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Testimonial Section -->
+<section class="testimonial-section">
+    <h2 class="testimonial-title">What Our Community Says</h2>
+    <div class="testimonial-carousel">
+        <div class="testimonial-slides">
+            <div class="testimonial-slide">
+                <p>"TaruGuardians' roadmaps helped me transition from a beginner to landing my first tech job. The clear steps and resources were a game-changer!"</p>
+                <h3>Anita Sharma, Web Developer</h3>
+            </div>
+            <div class="testimonial-slide">
+                <p>"The DSA roadmap was incredibly detailed and easy to follow. It gave me the confidence to tackle competitive programming challenges."</p>
+                <h3>Rahul Verma, Competitive Programmer</h3>
+            </div>
+            <div class="testimonial-slide">
+                <p>"I love how TaruGuardians combines tech with a purpose. Their roadmaps are practical and inspiring!"</p>
+                <h3>Priya Singh, Data Analyst</h3>
+            </div>
+        </div>
+        <div class="carousel-nav">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Back-to-Top Button -->
+<div class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-logo-container">
+        <img src="circlelogotaru.png" alt="TaruGuardians Logo" />
+        <h3>(Turn Passion Into Purpose)</h3>
+    </div>
+    <div class="footer-columns">
+        <div class="footer-column">
+            <h2>TaruGuardians</h2>
+            <p>Just as trees grow with deep roots, we grow with deep tech. From seeds of code to canopies of change — building a greener, smarter future.</p>
+            <p>(ROOTED IN NATURE, DRIVEN BY TECH)</p>
+        </div>
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="TARUGUARDIANS FIRST PAGE.html#home">Home</a></li>
+                <li><a href="TARUGUARDIANS FIRST PAGE.html#events">Events</a></li>
+                <li><a href="TARUGUARDIANS FIRST PAGE.html#roadmaps">Roadmaps</a></li>
+                <li><a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about">Blog</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Contact</h3>
+            <p>Email: Taru.Guardians@gmail.com</p>
+            <p>Phone: +91 123-456-7890</p>
+            <p>Address: HIT Haldia, West Bengal, India</p>
+        </div>
+        <div class="footer-column">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#"><img src="instag.png" alt="Instagram" /></a>
+                <a href="#"><img src="linkden.png" alt="LinkedIn" /></a>
+                <a href="#"><img src="facebook.png" alt="Facebook" /></a>
+                <a href="#"><img src="youtube.webp" alt="YouTube" /></a>
+                <a href="#"><img src="twitter.png" alt="Twitter" /></a>
+            </div>
+            <em>Stay updated with our latest posts, events, and workshops</em>
+        </div>
+    </div>
+    <small>© 2025 TaruGuardians. All rights reserved.</small>
+</footer>
+
+<script>
+    // === JavaScript for Interactive Features ===
+    document.addEventListener('DOMContentLoaded', function() {
+        // Hamburger Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelectorAll('.navbar-links a, .mobile-menu a, .navbar-blog-btn');
+
+        hamburger.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+            hamburger.textContent = mobileMenu.classList.contains('active') ? '×' : '≡';
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (this.classList.contains('navbar-blog-btn')) {
+                    window.open('https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about', '_blank');
+                    return;
+                }
+                window.location.href = href;
+                mobileMenu.classList.remove('active');
+                hamburger.textContent = '≡';
+            });
+        });
+
+        // Roadmap Filter Functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const roadmapCards = document.querySelectorAll('.roadmap-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.getAttribute('data-filter');
+                roadmapCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Testimonial Carousel
+        const slides = document.querySelector('.testimonial-slides');
+        const slideElements = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.style.transform = `translateX(-${index * 100}%)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[index].classList.add('active');
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+
+        // Auto-rotate carousel
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slideElements.length;
+            showSlide(currentSlide);
+        }, 5000);
+
+        // Back-to-Top Button
+        const backToTop = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Loading Spinner
+        const spinner = document.querySelector('.loading-spinner');
+        setTimeout(() => {
+            spinner.style.opacity = '0';
+            setTimeout(() => {
+                spinner.style.display = 'none';
+            }, 500);
+        }, 1000);
+
+        // Add fade-in animation delay for roadmap cards
+        roadmapCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+    });
+</script>
+</body>
+</html>

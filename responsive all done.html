@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>TaruGuardians - Premium Tech Club</title>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Cinzel:ital,wght@0,400..900;1,400..900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400..900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP for Fast Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    <!-- AOS for On-Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <style>
+        /* Global Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #000000;
+            color: #D4AF37;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        :root {
+            --premium-gold: #D4AF37;
+            --premium-gold-light: #E5C158;
+            --premium-gold-dark: #B8962E;
+            --premium-black: #000000;
+            --premium-dark-gray: #0A0A0A;
+            --premium-light-gray: #1A1A1A;
+            --premium-white: #FFFFFF;
+            --premium-shadow: rgba(212, 175, 55, 0.2);
+            --premium-glow: rgba(212, 175, 55, 0.5);
+            --premium-glow-strong: rgba(212, 175, 55, 0.8);
+            --premium-accent: #B8962E;
+            --premium-gradient: linear-gradient(135deg, #D4AF37, #B8962E);
+            --premium-gradient-gold: linear-gradient(135deg, #D4AF37, #F4D03F, #D4AF37);
+            --premium-gradient-dark: linear-gradient(135deg, #000000, #0A0A0A, #000000);
+            --premium-neon-glow: 0 0 5px var(--premium-gold), 0 0 10px var(--premium-gold), 0 0 15px var(--premium-gold), 0 0 20px var(--premium-gold);
+            --premium-text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+        }
+
+        /* SUPER ULTRA ADVANCED PREMIUM PRO MAX CODING RAIN BACKGROUND */
+        .premium-coding-rain-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+            background: var(--premium-gradient-dark);
+        }
+
+        .binary-matrix-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.7;
+        }
+
+        .binary-column {
+            position: absolute;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+        }
+
+        .binary-digit {
+            color: var(--premium-gold);
+            font-size: 14px;
+            opacity: 0;
+            text-shadow: 0 0 8px var(--premium-gold), 0 0 16px var(--premium-gold);
+            animation: binaryMatrixFall linear infinite;
+            margin: 2px 0;
+        }
+
+        .binary-digit.highlight {
+            color: var(--premium-white);
+            text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff, 0 0 30px var(--premium-gold);
+            font-weight: 900;
+        }
+
+        @keyframes binaryMatrixFall {
+            0% {
+                transform: translateY(-100px) rotateX(0deg);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.9;
+            }
+            95% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(100vh) rotateX(360deg);
+                opacity: 0;
+            }
+        }
+
+        .tech-grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                    linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+                    linear-gradient(180deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: gridMove 30s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(40px, 40px); }
+        }
+
+        /* ULTRA PREMIUM RAIN EFFECT - SUPER ADVANCED */
+        .rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .rain-drop {
+            position: absolute;
+            width: 1px;
+            height: 30px;
+            background: linear-gradient(to bottom, transparent, var(--premium-gold));
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0;
+            filter: blur(0.5px);
+            box-shadow: 0 0 10px var(--premium-glow);
+            transform-origin: top;
+        }
+
+        .rain-drop::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--premium-gold), transparent);
+            border-radius: inherit;
+        }
+
+        .rain-drop::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 6px;
+            background: radial-gradient(ellipse at center, var(--premium-gold) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+
+        .rain-splash {
+            position: absolute;
+            width: 12px;
+            height: 6px;
+            background: radial-gradient(ellipse at center, var(--premium-gold) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            filter: blur(1px);
+            transform-origin: center;
+        }
+
+        .rain-streak {
+            position: absolute;
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, transparent, var(--premium-gold), transparent);
+            opacity: 0;
+            filter: blur(0.5px);
+            transform-origin: top;
+        }
+
+        /* Ultra Premium Homepage Animation */
+        .hero-scene {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #000000 0%, #0A0A0A 50%, #000000 100%);
+        }
+
+        .floating-tech-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .tech-element {
+            position: absolute;
+            background: var(--premium-gradient);
+            border-radius: 50%;
+            opacity: 0.7;
+            filter: blur(10px);
+            animation: floatElement 6s ease-in-out infinite;
+        }
+
+        @keyframes floatElement {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        .binary-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 3;
+        }
+
+        .binary-digit-rain {
+            position: absolute;
+            color: var(--premium-gold);
+            font-family: monospace;
+            font-size: 12px;
+            opacity: 0.7;
+            animation: fallDown 8s linear infinite;
+            text-shadow: 0 0 5px var(--premium-glow);
+        }
+
+        @keyframes fallDown {
+            0% { transform: translateY(-100px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        .holographic-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            text-align: center;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .holographic-title {
+            font-size: clamp(2rem, 10vw, 3.5rem);
+            font-weight: 900;
+            color: transparent;
+            background: linear-gradient(45deg, var(--premium-gold), #fff, var(--premium-gold));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: hologramShine 3s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            word-wrap: break-word;
+        }
+
+        @keyframes hologramShine {
+            0%, 100% {
+                background-position: 0% 50%;
+                filter: drop-shadow(0 0 10px var(--premium-glow));
+            }
+            50% {
+                background-position: 100% 50%;
+                filter: drop-shadow(0 0 30px var(--premium-glow));
+            }
+        }
+
+        .holographic-subtitle {
+            font-size: clamp(0.9rem, 4vw, 1.2rem);
+            color: var(--premium-white);
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            line-height: 1.4;
+        }
+
+        .tech-orb {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, var(--premium-gold), transparent 70%);
+            filter: blur(40px);
+            opacity: 0.3;
+            animation: orbPulse 4s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes orbPulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+        }
+
+        /* NEW: Premium Circular Elements */
+        .premium-circular-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+        }
+
+        .circular-element {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid var(--premium-gold);
+            box-shadow: 0 0 20px var(--premium-glow);
+            animation: rotateElement 20s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.7;
+        }
+
+        .circular-element::before {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            border-radius: 50%;
+            border: 1px solid var(--premium-gold-light);
+            box-shadow: 0 0 15px var(--premium-glow);
+        }
+
+        .circular-element:nth-child(1) {
+            width: 250px;
+            height: 250px;
+            top: 10%;
+            left: 5%;
+            animation-duration: 25s;
+        }
+
+        .circular-element:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            left: 80%;
+            animation-duration: 20s;
+            animation-direction: reverse;
+        }
+
+        .circular-element:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            top: 80%;
+            left: 15%;
+            animation-duration: 15s;
+        }
+
+        .circular-element:nth-child(4) {
+            width: 180px;
+            height: 180px;
+            top: 20%;
+            left: 75%;
+            animation-duration: 18s;
+            animation-direction: reverse;
+        }
+
+        @keyframes rotateElement {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-cta {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* NEW: Static Circular Gallery on Homepage - MOVED TO HERO SECTION */
+        .hero-circular-container {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 1rem;
+            z-index: 5;
+        }
+
+        .static-circular-gallery {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 0 40px var(--premium-glow);
+            border: 3px solid var(--premium-gold);
+        }
+
+        .static-circular-gallery img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease;
+            border-radius: 50%;
+        }
+
+        .static-circular-gallery img.active {
+            opacity: 1;
+        }
+
+        .gallery-controls {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 10;
+        }
+
+        .gallery-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--premium-gold);
+            opacity: 0.5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-dot.active {
+            opacity: 1;
+            transform: scale(1.2);
+            box-shadow: 0 0 10px var(--premium-glow);
+        }
+
+        /* Optimized Layout */
+        .content-section {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+            position: relative;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--premium-gradient);
+        }
+
+        /* Grid Layouts - Optimized for Mobile */
+        .responsive-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        /* Cards - Optimized for Visibility */
+        .premium-card {
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid var(--premium-shadow);
+            border-radius: 15px;
+            padding: 1.2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--premium-glow), transparent);
+            transition: left 0.5s;
+        }
+
+        .premium-card:hover::before {
+            left: 100%;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--premium-shadow);
+        }
+
+        .card-image-container {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .premium-card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--premium-gold);
+        }
+
+        .card-content {
+            font-size: 0.9rem;
+            color: var(--premium-white);
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        /* Buttons */
+        .premium-btn {
+            background: var(--premium-gradient);
+            color: var(--premium-black);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .premium-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px var(--premium-shadow);
+        }
+
+        .premium-btn-outline {
+            background: transparent;
+            color: var(--premium-gold);
+            border: 2px solid var(--premium-gold);
+            padding: 10px 23px;
+        }
+
+        .premium-btn-outline:hover {
+            background: var(--premium-gold);
+            color: var(--premium-black);
+        }
+
+        /* Navbar */
+        .modern-navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--premium-shadow);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-logo img {
+            height: 35px;
+            margin-right: 10px;
+        }
+
+        .navbar-logo span {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--premium-white);
+        }
+
+        .navbar-links {
+            display: none;
+        }
+
+        .hamburger {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--premium-gold);
+            cursor: pointer;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            flex-direction: column;
+            padding: 1rem;
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--premium-white);
+            text-decoration: none;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--premium-black);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-top: 1px solid var(--premium-shadow);
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo img {
+            height: 70px;
+            border-radius: 50%;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-icons a {
+            color: var(--premium-white);
+            font-size: 1.3rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--premium-gold);
+        }
+
+        .footer-text {
+            color: var(--premium-white);
+            opacity: 0.7;
+            font-size: 0.85rem;
+        }
+
+        /* Alumni Section Styles */
+        .alumni-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        .alumni-card {
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid var(--premium-shadow);
+            border-radius: 15px;
+            padding: 1.2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            position: relative;
+            text-align: center;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .alumni-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--premium-glow), transparent);
+            transition: left 0.5s;
+        }
+
+        .alumni-card:hover::before {
+            left: 100%;
+        }
+
+        .alumni-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--premium-shadow);
+        }
+
+        .alumni-image-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--premium-gold);
+            box-shadow: 0 0 20px var(--premium-glow);
+        }
+
+        .alumni-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .alumni-card:hover .alumni-image {
+            transform: scale(1.1);
+        }
+
+        .alumni-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--premium-gold);
+        }
+
+        .alumni-role {
+            font-size: 0.95rem;
+            color: var(--premium-white);
+            margin-bottom: 0.5rem;
+        }
+
+        .alumni-batch {
+            font-size: 0.85rem;
+            color: var(--premium-gold);
+            font-style: italic;
+        }
+
+        /* Loading Animation */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--premium-black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--premium-gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Advanced Content Loading Animation */
+        .content-fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ultra Premium Falling Poster Animation */
+        .falling-poster {
+            position: fixed;
+            top: -200px;
+            width: 120px;
+            height: 160px;
+            background: linear-gradient(135deg, var(--premium-gold), var(--premium-accent));
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 20;
+            opacity: 0;
+            transform-origin: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--premium-black);
+            font-weight: bold;
+            text-align: center;
+            padding: 8px;
+            overflow: hidden;
+            font-size: 0.8rem;
+        }
+
+        .falling-poster::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+            animation: posterShine 3s infinite;
+        }
+
+        @keyframes posterShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* SUPER ULTRA ADVANCED 3D TILT EFFECTS */
+        .super-3d-tilt {
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateX(0) rotateY(0);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            will-change: transform;
+        }
+
+        .super-3d-tilt:hover {
+            transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateZ(20px);
+        }
+
+        .super-3d-tilt-section {
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateX(0) rotateY(0) translateZ(0);
+            transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1);
+            will-change: transform;
+        }
+
+        /* NEW: SUPER ULTRA ADVANCED 3D TILT EFFECTS ON SCROLL */
+        .super-ultra-advanced-3d-tilt {
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateX(0) rotateY(0) translateZ(0);
+            transition: transform 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+            will-change: transform;
+        }
+
+        .super-ultra-advanced-3d-tilt.active {
+            transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(50px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 30px var(--premium-glow);
+        }
+
+        /* NEW: SCROLL-BASED 3D TILT EFFECT */
+        .scroll-tilt-active {
+            transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(50px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 30px var(--premium-glow);
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .scroll-tilt-inactive {
+            transform: perspective(1000px) rotateX(0) rotateY(0) translateZ(0);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* 3D Tilt Effect for Mobile */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            will-change: transform;
+        }
+
+        /* Performance Optimizations */
+        .will-change {
+            will-change: transform, opacity;
+        }
+
+        /* Reduced Motion for Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Mobile-specific styles for better visibility */
+        @media (max-width: 768px) {
+            .card-image-container {
+                height: 150px;
+            }
+
+            .premium-card, .alumni-card {
+                padding: 1rem;
+            }
+
+            .card-title {
+                font-size: 1.1rem;
+            }
+
+            .card-content {
+                font-size: 0.85rem;
+            }
+
+            .circular-element {
+                display: none;
+            }
+
+            /* Mobile responsive circular gallery */
+            .static-circular-gallery {
+                width: 200px;
+                height: 200px;
+            }
+
+            .hero-circular-container {
+                bottom: 30px;
+            }
+
+            /* NEW: Improved mobile display for TARUGUARDIANS */
+            .holographic-title {
+                font-size: clamp(2rem, 9vw, 3rem);
+                padding: 0 0.5rem;
+                word-break: break-word;
+                line-height: 1.2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .static-circular-gallery {
+                width: 180px;
+                height: 180px;
+            }
+
+            /* NEW: Further improved mobile display for TARUGUARDIANS */
+            .holographic-title {
+                font-size: clamp(1.8rem, 8vw, 2.8rem);
+                letter-spacing: 2px;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .premium-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+
+        /* Tablet Styles */
+        @media (min-width: 601px) and (max-width: 1024px) {
+            .responsive-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .alumni-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .static-circular-gallery {
+                width: 280px;
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Loading Screen -->
+
+
+<!-- SUPER ULTRA ADVANCED PREMIUM PRO MAX CODING RAIN BACKGROUND -->
+<div class="premium-coding-rain-bg">
+    <div class="binary-matrix-rain" id="binaryMatrixRain"></div>
+    <div class="tech-grid-overlay"></div>
+</div>
+
+<!-- Ultra Premium Rain Effect -->
+<div class="rain-container" id="rainContainer"></div>
+
+<!-- Premium Navbar -->
+<header class="modern-navbar">
+    <div class="navbar-container">
+        <div class="navbar-logo">
+            <div style="width: 35px; height: 35px; border-radius: 50%; margin-right: 10px; display: flex; align-items: center; justify-content: center; background: var(--premium-dark-gray); color: var(--premium-gold); font-weight: bold;">TG</div>
+            <span>TaruGuardians</span>
+        </div>
+        <nav class="navbar-links" aria-label="Main Navigation">
+            <a href="#home">Home</a>
+            <a href="#instagram">Instagram</a>
+            <a href="#events">Events</a>
+            <a href="#roadmap">Tech Roadmap</a>
+            <a href="#team">Team</a>
+            <a href="#alumni">Alumni</a>
+        </nav>
+        <div class="hamburger" aria-label="Toggle Menu">☰</div>
+    </div>
+    <div class="mobile-menu">
+        <a href="#home">Home</a>
+        <a href="#instagram">Instagram</a>
+        <a href="#events">Events</a>
+        <a href="#roadmap">Tech Roadmap</a>
+        <a href="#team">Team</a>
+        <a href="#alumni">Alumni</a>
+    </div>
+</header>
+
+<!-- Ultra Premium Homepage -->
+<section class="hero-scene" id="home">
+    <div class="floating-tech-elements">
+        <div class="tech-element" style="width: 80px; height: 80px; top: 20%; left: 10%; animation-delay: 0s;"></div>
+        <div class="tech-element" style="width: 100px; height: 100px; top: 60%; left: 80%; animation-delay: 1s;"></div>
+        <div class="tech-element" style="width: 70px; height: 70px; top: 80%; left: 20%; animation-delay: 2s;"></div>
+        <div class="tech-element" style="width: 90px; height: 90px; top: 30%; left: 70%; animation-delay: 3s;"></div>
+    </div>
+
+    <!-- NEW: Premium Circular Elements -->
+    <div class="premium-circular-elements">
+        <div class="circular-element"></div>
+        <div class="circular-element"></div>
+        <div class="circular-element"></div>
+        <div class="circular-element"></div>
+    </div>
+
+    <div class="binary-rain" id="binaryRain"></div>
+
+    <div class="tech-orb" style="top: 20%; left: 20%;"></div>
+    <div class="tech-orb" style="top: 70%; left: 70%;"></div>
+
+    <div class="holographic-logo">
+        <h1 class="holographic-title">TARUGUARDIANS</h1>
+        <p class="holographic-subtitle">Where Code Meets Creativity</p>
+        <p class="holographic-subtitle">The Fusion of 95% Tech, 5% Non-Tech</p>
+        <div class="hero-cta">
+            <a href="#events" class="premium-btn">Explore Events</a>
+            <!-- NEW: Register Now Button -->
+            <a href="#" class="premium-btn-outline">Register Now</a>
+        </div>
+    </div>
+
+    <!-- NEW: Static Circular Gallery on Homepage - MOVED TO HERO SECTION -->
+    <div class="hero-circular-container">
+        <div class="static-circular-gallery" id="staticCircularGallery">
+            <img src="Event%201.png" alt="TaruGuardians Event" >
+            <img src="Event%203.png" alt="TaruGuardians Event" >
+            <img src="Event%204.png" alt="TaruGuardians Event" >
+            <img src="Event%205.png" alt="TaruGuardians Event" >
+            <img src="Event%206.png" alt="TaruGuardians Event" >
+            <img src="Event%207.png" alt="TaruGuardians Event" >
+            <img src="Event%208.png" alt="TaruGuardians Event" >
+            <img src="Event%209.png" alt="TaruGuardians Event" >
+            <img src="Event%2010.png" alt="TaruGuardians Event" >
+        </div>
+        <div class="gallery-controls" id="staticGalleryControls">
+            <!-- Dots will be generated by JavaScript -->
+        </div>
+    </div>
+</section>
+
+<!-- Instagram Section -->
+<section class="content-section super-ultra-advanced-3d-tilt" id="instagram">
+    <h2 class="section-title">Our Instagram</h2>
+    <div class="responsive-grid">
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="r7.png" alt="From circuits to saplings" class="card-image">
+                </div>
+                <h3 class="card-title">From circuits to saplings</h3>
+                <p class="card-content">Join TaruGuardians and start your journey of coding, creating, and conserving.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="r6.png" alt="Touching Skies with Unwavering Glory" class="card-image">
+                </div>
+                <h3 class="card-title">Touching Skies with Unwavering Glory</h3>
+                <p class="card-content">Team TaruGuardians extends its heartfelt gratitude to the heroes of the Indian Air Force.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="r5.png" alt="धर्मो जयति नाधर्मः" class="card-image">
+                </div>
+                <h3 class="card-title">धर्मो जयति नाधर्मः</h3>
+                <p class="card-content">Team TaruGuardians wishes everyone a Happy Dussehra.</p>
+            </div>
+            <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            </a>
+            <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+                <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                    <div class="card-image-container">
+                        <img src="r4.png" alt="Gandhi Jayanti" class="card-image">
+                    </div>
+                    <h3 class="card-title">Gandhi Jayanti</h3>
+                    <p class="card-content">Reminds us that truth and non-violence are timeless strengths.</p>
+                </div>
+
+            </a>
+    </div>
+</section>
+
+<!-- Events Section -->
+<section class="content-section super-ultra-advanced-3d-tilt" id="events">
+    <h2 class="section-title">Events</h2>
+    <div class="responsive-grid">
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="Event%202.png" alt="Abhivyakti(hindi diwas)  2025" class="card-image">
+                </div>
+                <h3 class="card-title">Abhivyakti 2025</h3>
+                <p class="card-content">TaruGuardians bringing an offline non-technical event about communication and fun.</p>
+                <p class="card-content" style="color: var(--premium-gold); margin-top: 0.5rem;">Date: September 13, 2025</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="Event%201.png" alt="Python Workshop 2025" class="card-image">
+                </div>
+                <h3 class="card-title">Python Workshop</h3>
+                <p class="card-content">Step into the world where ideas turn into code!</p>
+                <p class="card-content" style="color: var(--premium-gold); margin-top: 0.5rem;">Date: August 17, 2025</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="Gate.jpg" alt="GATE & Placement Talk 2025" class="card-image">
+                </div>
+                <h3 class="card-title">GATE & Placement Talk</h3>
+                <p class="card-content">Crack GATE & Placements with Chandan Jha (AVP, GFG).</p>
+                <p class="card-content" style="color: var(--premium-gold); margin-top: 0.5rem;">Date: March 23, 2025</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="FIFMAIMAGE.jpg" alt="FIGMA CRAFT 2.0 event 2025" class="card-image">
+                </div>
+                <h3 class="card-title">FIGMA CRAFT 2.0</h3>
+                <p class="card-content">Design, Collaborate, Create by TaruGuardians.</p>
+                <p class="card-content" style="color: var(--premium-gold); margin-top: 0.5rem;">Date: March 1st & 2nd, 2025</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- Tech Roadmap Section -->
+<section class="content-section super-ultra-advanced-3d-tilt" id="roadmap">
+    <h2 class="section-title">Tech Roadmap</h2>
+    <div class="responsive-grid">
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="cp2.jpg" alt="Competitive Programming" class="card-image">
+                </div>
+                <h3 class="card-title">Competitive Programming</h3>
+                <p class="card-content">Roadmap By TaruGuardians team for Competitive Programming. Master algorithms, data structures, and problem-solving techniques.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="cp.jpg" alt="Web Development" class="card-image">
+                </div>
+                <h3 class="card-title">Web Development</h3>
+                <p class="card-content">Roadmap for cracking tech placements in Web Development. From HTML/CSS to advanced frameworks and deployment.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="ios.jpg" alt="iOS Development" class="card-image">
+                </div>
+                <h3 class="card-title">iOS Development</h3>
+                <p class="card-content">Roadmap By TaruGuardians team for iOS Development. Learn Swift, UIKit, SwiftUI and build amazing iOS applications.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="code.jpg" alt="Blockchain Development" class="card-image">
+                </div>
+                <h3 class="card-title">Blockchain Development</h3>
+                <p class="card-content">Roadmap By TaruGuardians team for Blockchain Development. Explore smart contracts, DApps, and decentralized technologies.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="gamedeveloper2.jpg" alt="Game Development" class="card-image">
+                </div>
+                <h3 class="card-title">Game Development</h3>
+                <p class="card-content">Roadmap By TaruGuardians team for Game Development. Create immersive gaming experiences with Unity, Unreal Engine, and more.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="cyber%20security.jpg" alt="Cybersecurity" class="card-image">
+                </div>
+                <h3 class="card-title">Cybersecurity</h3>
+                <p class="card-content">Roadmap By TaruGuardians team for Cybersecurity. Learn ethical hacking, network security, and protection strategies.</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- Team Section - MOVED BEFORE ALUMNI -->
+<section class="content-section super-ultra-advanced-3d-tilt" id="team">
+    <h2 class="section-title">Team Members</h2>
+    <div class="responsive-grid">
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="new1president.png" alt="Prakash Kumar" class="card-image">
+                </div>
+                <h3 class="card-title">Prakash Kumar</h3>
+                <p class="card-content">President</p>
+                <p class="card-content">Leading TaruGuardians with a vision to bridge the gap between technology and nature. Passionate about creating impactful tech communities.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="new2vicepresident.png" alt="Mukul Anand" class="card-image">
+                </div>
+                <h3 class="card-title">Mukul Anand</h3>
+                <p class="card-content">Vice President</p>
+                <p class="card-content">Driving club initiatives and ensuring smooth operations. Specializes in AI and machine learning with multiple project experiences.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="treasurer.png" alt="Pushkar Aditya" class="card-image">
+                </div>
+                <h3 class="card-title">Pushkar Aditya</h3>
+                <p class="card-content">Treasurer</p>
+                <p class="card-content">Managing club finances and resources efficiently. Background in economics with a passion for fintech and blockchain technology.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="premium-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="card-image-container">
+                    <img src="techhead.png" alt="Aashish Kishore" class="card-image">
+                </div>
+                <h3 class="card-title">Aashish Kishore</h3>
+                <p class="card-content">Tech Head</p>
+                <p class="card-content">Overseeing all technical projects and workshops. Full-stack developer with expertise in web technologies and cloud computing.</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- Alumni Section - MOVED AFTER TEAM -->
+<section class="content-section super-ultra-advanced-3d-tilt" id="alumni">
+    <h2 class="section-title">Our Distinguished Alumni</h2>
+    <div class="alumni-grid">
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="alumni-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="alumni-image-container">
+                    <img src="rohan%20kumar%20singh.jpg" alt="Rohan Kumar Singh" class="alumni-image">
+                </div>
+                <h3 class="alumni-name">Rohan Kumar Singh</h3>
+                <p class="alumni-role">President</p>
+                <p class="alumni-batch">Batch of 2025</p>
+                <p class="alumni-batch">Led the club to new heights with innovative events and expanded our tech community reach across campus.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="alumni-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="alumni-image-container">
+                    <img src="anand%20kumar%20jha.jpg" alt="Anand Kumar Jha" class="alumni-image">
+                </div>
+                <h3 class="alumni-name">Anand Kumar Jha</h3>
+                <p class="alumni-role">Vice President</p>
+                <p class="alumni-batch">Batch of 2025</p>
+                <p class="alumni-batch">Instrumental in organizing major tech events and workshops that benefited hundreds of students.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="alumni-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="alumni-image-container">
+                    <img src="utsav%20raj.png" alt="Utsav Raj" class="alumni-image">
+                </div>
+                <h3 class="alumni-name">Utsav Raj</h3>
+                <p class="alumni-role">PR Head</p>
+                <p class="alumni-batch">Batch of 2025</p>
+                <p class="alumni-batch">Expanded our network with industry partners and increased club visibility through strategic partnerships.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="alumni-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="alumni-image-container">
+                    <img src="alumni-placeholder.jpg" alt="Priya Sharma" class="alumni-image">
+                </div>
+                <h3 class="alumni-name">Priya Sharma</h3>
+                <p class="alumni-role">Tech Lead</p>
+                <p class="alumni-batch">Batch of 2024</p>
+                <p class="alumni-batch">Currently working as a Software Engineer at Google. Specialized in machine learning and AI applications.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="alumni-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="alumni-image-container">
+                    <img src="alumni-placeholder.jpg" alt="Amit Patel" class="alumni-image">
+                </div>
+                <h3 class="alumni-name">Amit Patel</h3>
+                <p class="alumni-role">Event Coordinator</p>
+                <p class="alumni-batch">Batch of 2024</p>
+                <p class="alumni-batch">Now a Product Manager at Microsoft. Known for organizing the most successful hackathons in club history.</p>
+            </div>
+        </a>
+        <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+            <div class="alumni-card content-fade-in super-ultra-advanced-3d-tilt">
+                <div class="alumni-image-container">
+                    <img src="alumni-placeholder.jpg" alt="Neha Gupta" class="alumni-image">
+                </div>
+                <h3 class="alumni-name">Neha Gupta</h3>
+                <p class="alumni-role">Content Head</p>
+                <p class="alumni-batch">Batch of 2023</p>
+                <p class="alumni-batch">Currently a UX Designer at Apple. Created the visual identity and content strategy that defined TaruGuardians.</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <div style="width: 70px; height: 70px; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; background: var(--premium-dark-gray); color: var(--premium-gold); font-weight: bold;">TG</div>
+        </div>
+        <p class="footer-text">(ROOTED IN NATURE, DRIVEN BY TECH)</p>
+        <div class="social-icons">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p class="footer-text">Taru.Guardians@gmail.com</p>
+        <p class="footer-text">© 2025 TaruGuardians. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // IMPROVED: Device Detection and Redirection
+    function checkDeviceAndRedirect() {
+        const screenWidth = window.innerWidth;
+        const currentPage = window.location.pathname.split('/').pop();
+
+        console.log("Current Page:", currentPage);
+        console.log("Screen Width:", screenWidth);
+
+        // If screen width is > 600px and we're on mobile.html, redirect to laptop.html
+        if (screenWidth > 600 && currentPage === '') {
+            console.log("Redirecting to laptop version");
+            window.location.href = 'TARUGUARDIANS FIRST PAGE.html';
+        }
+        // If screen width is <= 600px and we're on laptop.html, redirect to mobile.html
+        else if (screenWidth <= 600 && currentPage === 'TARUGUARDIANS FIRST PAGE.html') {
+            console.log("Redirecting to mobile version");
+            window.location.href = 'responsive part mobile.html';
+        }
+        // If we're on index.html or root, redirect based on screen size
+        else if (currentPage === '' || currentPage === 'index.html' || currentPage === 'TARUGUARDIANS FIRST PAGE.html') {
+            if (screenWidth <= 600) {
+                console.log("On index page, redirecting to mobile version");
+                window.location.href = 'responsive part mobile.html';
+            } else {
+                console.log("On index page, redirecting to laptop version");
+                window.location.href = 'TARUGUARDIANS FIRST PAGE.html';
+            }
+        }
+    }
+
+    // Check device on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log("Page loaded, checking device...");
+        checkDeviceAndRedirect();
+    });
+
+    // Check device on window resize with debouncing
+    let resizeTimeout;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(function() {
+            console.log("Window resized, checking device...");
+            checkDeviceAndRedirect();
+        }, 250); // Wait 250ms after resize stops
+    });
+
+    // Rest of your JavaScript code remains the same...
+    // NEW: Scroll-based 3D Tilt Effect
+    let scrollTimeout;
+    let isScrolling = false;
+
+    function initScrollBased3DTilt() {
+        const tiltElements = document.querySelectorAll('.super-ultra-advanced-3d-tilt');
+
+        // Function to apply tilt effect
+        function applyTiltEffect() {
+            isScrolling = true;
+
+            tiltElements.forEach(element => {
+                if (isElementInViewport(element)) {
+                    const rect = element.getBoundingClientRect();
+                    const centerY = rect.top + rect.height / 2;
+                    const centerX = rect.left + rect.width / 2;
+                    const viewportCenterY = window.innerHeight / 2;
+                    const viewportCenterX = window.innerWidth / 2;
+
+                    // Calculate tilt based on position relative to viewport center
+                    const yOffset = (centerY - viewportCenterY) / viewportCenterY;
+                    const xOffset = (centerX - viewportCenterX) / viewportCenterX;
+
+                    const tiltX = -yOffset * 10;
+                    const tiltY = xOffset * 8;
+
+                    element.style.setProperty('--tilt-x', `${tiltX}deg`);
+                    element.style.setProperty('--tilt-y', `${tiltY}deg`);
+                    element.classList.add('scroll-tilt-active');
+                    element.classList.remove('scroll-tilt-inactive');
+                }
+            });
+
+            // Clear previous timeout
+            clearTimeout(scrollTimeout);
+
+            // Set timeout to remove tilt effect after scrolling stops
+            scrollTimeout = setTimeout(() => {
+                isScrolling = false;
+                tiltElements.forEach(element => {
+                    element.classList.remove('scroll-tilt-active');
+                    element.classList.add('scroll-tilt-inactive');
+                });
+            }, 100);
+        }
+
+        // Check if element is in viewport
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.bottom >= 0 &&
+                rect.left <= (window.innerWidth || document.documentElement.clientWidth) &&
+                rect.right >= 0
+            );
+        }
+
+        // Apply tilt effect on scroll
+        window.addEventListener('scroll', applyTiltEffect, { passive: true });
+
+        // Apply tilt effect on page load for elements in viewport
+        window.addEventListener('load', applyTiltEffect);
+    }
+
+    // Initialize AOS
+    AOS.init({
+        duration: 800,
+        easing: 'ease-in-out',
+        once: true
+    });
+
+    // Mobile Menu Toggle
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+
+    if (hamburger && mobileMenu) {
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            hamburger.textContent = mobileMenu.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                hamburger.textContent = '☰';
+            });
+        });
+    }
+
+    // Binary Rain Effect
+    function createBinaryRain() {
+        const binaryRain = document.getElementById('binaryRain');
+        if (!binaryRain) return;
+
+        const digits = ['0', '1'];
+
+        for (let i = 0; i < 30; i++) {
+            const digit = document.createElement('div');
+            digit.className = 'binary-digit-rain';
+            digit.textContent = digits[Math.floor(Math.random() * digits.length)];
+            digit.style.left = Math.random() * 100 + '%';
+            digit.style.animationDelay = Math.random() * 8 + 's';
+            digit.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            binaryRain.appendChild(digit);
+        }
+    }
+
+    // Advanced Binary Matrix Rain
+    function createBinaryMatrixRain() {
+        const binaryMatrixRain = document.getElementById('binaryMatrixRain');
+        if (!binaryMatrixRain) return;
+
+        const digits = ['0', '1'];
+        const columns = Math.floor(window.innerWidth / 20);
+
+        for (let i = 0; i < columns; i++) {
+            const column = document.createElement('div');
+            column.className = 'binary-column';
+            column.style.left = (i * 20) + 'px';
+
+            // Create multiple digits in each column
+            const digitCount = Math.floor(window.innerHeight / 20);
+            for (let j = 0; j < digitCount; j++) {
+                const digit = document.createElement('div');
+                digit.className = 'binary-digit';
+                digit.textContent = digits[Math.floor(Math.random() * digits.length)];
+
+                // Random properties for each digit
+                const delay = Math.random() * 15;
+                const duration = 8 + Math.random() * 12;
+                const opacity = 0.3 + Math.random() * 0.6;
+
+                digit.style.animationDelay = delay + 's';
+                digit.style.animationDuration = duration + 's';
+                digit.style.opacity = opacity;
+
+                // Occasionally highlight a digit
+                if (Math.random() < 0.15) {
+                    digit.classList.add('highlight');
+                }
+
+                column.appendChild(digit);
+            }
+
+            binaryMatrixRain.appendChild(column);
+        }
+    }
+
+    // ULTRA PREMIUM RAIN EFFECT - SUPER ADVANCED
+    function createUltraPremiumRain() {
+        const rainContainer = document.getElementById('rainContainer');
+        if (!rainContainer) return;
+
+        const rainDrops = [];
+        const rainSplashes = [];
+        const rainStreaks = [];
+
+        // Create rain drops
+        for (let i = 0; i < 100; i++) {
+            const drop = document.createElement('div');
+            drop.className = 'rain-drop';
+            drop.style.left = Math.random() * 100 + '%';
+            drop.style.top = Math.random() * -100 + 'px';
+            drop.style.animationDelay = Math.random() * 5 + 's';
+            drop.style.opacity = Math.random() * 0.7 + 0.3;
+            rainContainer.appendChild(drop);
+            rainDrops.push(drop);
+
+            // Create splash for each drop
+            const splash = document.createElement('div');
+            splash.className = 'rain-splash';
+            splash.style.left = drop.style.left;
+            splash.style.top = 'calc(100vh - 20px)';
+            splash.style.opacity = '0';
+            rainContainer.appendChild(splash);
+            rainSplashes.push(splash);
+
+            // Create streaks for some drops
+            if (i % 3 === 0) {
+                const streak = document.createElement('div');
+                streak.className = 'rain-streak';
+                streak.style.left = drop.style.left;
+                streak.style.top = Math.random() * -100 + 'px';
+                streak.style.animationDelay = Math.random() * 3 + 's';
+                streak.style.opacity = Math.random() * 0.5 + 0.2;
+                rainContainer.appendChild(streak);
+                rainStreaks.push(streak);
+            }
+        }
+
+        rainDrops.forEach((drop, index) => {
+            const duration = Math.random() * 2 + 1;
+            const delay = Math.random() * 5;
+
+            gsap.to(drop, {
+                y: '100vh',
+                duration: duration,
+                delay: delay,
+                ease: 'power1.in',
+                repeat: -1,
+                onRepeat: function() {
+                    // Reset position and create splash
+                    gsap.set(drop, { y: '-100px', x: Math.random() * 100 + '%' });
+
+                    // Create splash effect
+                    const splash = rainSplashes[index];
+                    gsap.set(splash, {
+                        x: drop.style.left,
+                        opacity: 0.8,
+                        scale: 0
+                    });
+
+                    gsap.to(splash, {
+                        scale: 1,
+                        duration: 0.3,
+                        ease: 'power2.out',
+                        onComplete: function() {
+                            gsap.to(splash, {
+                                opacity: 0,
+                                duration: 0.5,
+                                ease: 'power2.in'
+                            });
+                        }
+                    });
+                }
+            });
+        });
+
+        // Animate rain streaks
+        rainStreaks.forEach(streak => {
+            const duration = Math.random() * 1.5 + 0.5;
+            const delay = Math.random() * 3;
+
+            gsap.to(streak, {
+                y: '100vh',
+                duration: duration,
+                delay: delay,
+                ease: 'power1.in',
+                repeat: -1,
+                onRepeat: function() {
+                    gsap.set(streak, {
+                        y: '-100px',
+                        x: Math.random() * 100 + '%',
+                        opacity: Math.random() * 0.5 + 0.2
+                    });
+                }
+            });
+        });
+    }
+
+    // NEW: Static Circular Gallery Functionality - FIXED
+    function initStaticCircularGallery() {
+        const gallery = document.getElementById('staticCircularGallery');
+        if (!gallery) return;
+
+        const images = gallery.querySelectorAll('img');
+        const controlsContainer = document.getElementById('staticGalleryControls');
+        let currentIndex = 0;
+
+        // Clear existing controls
+        if (controlsContainer) {
+            controlsContainer.innerHTML = '';
+
+            // Create control dots
+            images.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.className = 'gallery-dot';
+                if (index === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => {
+                    showImage(index);
+                });
+                controlsContainer.appendChild(dot);
+            });
+        }
+
+        // Function to show specific image
+        function showImage(index) {
+            // Hide all images
+            images.forEach(img => img.classList.remove('active'));
+
+            // Show selected image
+            images[index].classList.add('active');
+
+            // Update active dot
+            if (controlsContainer) {
+                document.querySelectorAll('#staticGalleryControls .gallery-dot').forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+            }
+
+            currentIndex = index;
+        }
+
+        // Auto-rotate images - FIXED
+        let galleryInterval = setInterval(() => {
+            currentIndex = (currentIndex + 1) % images.length;
+            showImage(currentIndex);
+        }, 2000); // Change image every 2 seconds for faster rotation
+
+        // Clear interval when page is not visible (for performance)
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                clearInterval(galleryInterval);
+            } else {
+                galleryInterval = setInterval(() => {
+                    currentIndex = (currentIndex + 1) % images.length;
+                    showImage(currentIndex);
+                }, 2000);
+            }
+        });
+    }
+
+    // Advanced Content Loading Animation
+    function initContentFadeIn() {
+        const contentElements = document.querySelectorAll('.content-fade-in');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        contentElements.forEach(el => {
+            observer.observe(el);
+        });
+    }
+
+    // Ultra Premium Falling Poster Animation
+    function createFallingPoster() {
+        const poster = document.createElement('div');
+        poster.className = 'falling-poster';
+        poster.textContent = 'TaruGuardians\nTech Club';
+        poster.style.left = Math.random() * 80 + 10 + '%';
+
+        document.body.appendChild(poster);
+
+        // Animate falling with rotation
+        gsap.to(poster, {
+            y: '100vh',
+            rotation: Math.random() * 360,
+            opacity: 0.8,
+            duration: 8,
+            ease: 'power1.in',
+            onComplete: function() {
+                document.body.removeChild(poster);
+                // Create next poster after random delay
+                setTimeout(createFallingPoster, Math.random() * 10000 + 5000);
+            }
+        });
+    }
+
+    // Initialize all effects after page load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize scroll-based 3D tilt effect
+        initScrollBased3DTilt();
+
+        createBinaryRain();
+        createBinaryMatrixRain();
+        createUltraPremiumRain();
+        initContentFadeIn();
+        initStaticCircularGallery();
+
+        // Start falling posters after page loads
+        // setTimeout(() => {
+        //     createFallingPoster();
+        // }, 3000);
+
+        // Hide loading screen after page loads
+        setTimeout(() => {
+            const loadingScreen = document.getElementById('loadingScreen');
+            if (loadingScreen) {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }
+        }, 1000);
+
+        // Fast card animations - FIXED to work in both scroll directions
+        gsap.utils.toArray('.premium-card, .alumni-card').forEach(card => {
+            gsap.fromTo(card, {
+                opacity: 0,
+                y: 50
+            }, {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                    end: "bottom 15%",
+                    toggleActions: "play none none reverse" // This makes it work in both directions
+                }
+            });
+        });
+
+        // Fast section title animations - FIXED to work in both scroll directions
+        gsap.utils.toArray('.section-title').forEach(title => {
+            gsap.fromTo(title, {
+                opacity: 0,
+                y: 30
+            }, {
+                opacity: 1,
+                y: 0,
+                duration: 0.7,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: title,
+                    start: "top 90%",
+                    end: "bottom 10%",
+                    toggleActions: "play none none reverse" // This makes it work in both directions
+                }
+            });
+        });
+    });
+
+    // Optimized scroll performance
+    let ticking = false;
+    window.addEventListener('scroll', function() {
+        if (!ticking) {
+            requestAnimationFrame(function() {
+                // Any scroll-based updates here
+                ticking = false;
+            });
+            ticking = true;
+        }
+    });
+
+    // Window resize handler
+    window.addEventListener('resize', function() {
+        // Recreate rain effects on resize for responsiveness
+        const binaryMatrixRain = document.getElementById('binaryMatrixRain');
+        if (binaryMatrixRain) {
+            binaryMatrixRain.innerHTML = '';
+            createBinaryMatrixRain();
+        }
+    });
+</script>
+</body>
+</html>

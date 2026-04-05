@@ -1,0 +1,3015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taru Website</title>
+    <!-- Google Fonts for Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 80px 0 0 0; /* space for sticky navbar */
+            font-family: 'Inter', Arial, sans-serif;
+            background-color: #ffffff;
+        }
+        .header {
+            height: 0 !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: none !important;
+            border: none !important;
+        }
+
+        /* === Modern Navbar with watery glass effect === */
+        header.modern-navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0;
+            background: linear-gradient(
+                    270deg,
+                    rgba(255, 255, 255, 0.15),
+                    rgba(255, 255, 255, 0.05),
+                    rgba(255, 255, 255, 0.15)
+            );
+            background-size: 600% 600%;
+            animation: waterFlow 15s ease infinite;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            font-family: 'Inter', sans-serif;
+            color: #222;
+        }
+        @keyframes waterFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .navbar-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 40px;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Arrow styles */
+        .logo-arrow {
+            font-size: 38px;
+            font-weight: bold;
+            color: #3b82f6;
+            margin: 0 10px;
+            user-select: none;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            /* Make sure arrows are vertically centered with logo */
+        }
+        .logo-arrow.left {
+            animation: arrowUpDownA 2.2s ease-in-out infinite;
+        }
+        .logo-arrow.right {
+            animation: arrowUpDownB 2.2s ease-in-out infinite;
+        }
+
+        /* Opposite up/down animation for arrows */
+        @keyframes arrowUpDownA {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-12px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(12px); }
+            100% { transform: translateY(0); }
+        }
+        @keyframes arrowUpDownB {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(12px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        .navbar-logo img {
+            height: 40px;
+            margin: 0 12px;
+            animation: upDownLogo 2.2s ease-in-out infinite;
+        }
+        @keyframes upDownLogo {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-8px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(8px); }
+            100% { transform: translateY(0); }
+        }
+        .navbar-logo span {
+            font-size: 20px;
+            font-weight: 600;
+            color: #222;
+            margin-left: 8px;
+        }
+
+        .navbar-center {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 30px;
+        }
+        .navbar-links a {
+            color: #222;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .navbar-links a.active,
+        .navbar-links a:hover {
+            background-color: #a41034;
+            color: #fff;
+        }
+        .blog-section {
+            background: #393f46;
+            padding: 28px 0 32px 0;
+            text-align: center;
+        }
+        /*.blog-section {*/
+        /*    background: transparent; !* or background: none; *!*/
+        /*    padding: 28px 0 32px 0;*/
+        /*    text-align: center;*/
+        /*}*/
+
+        .blog-title {
+            color: #fff;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .blog-cards {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .blog-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.11);
+            width: 270px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .blog-card:hover {
+            transform: translateY(-4px) scale(1.015);
+            box-shadow: 0 8px 28px rgba(59,130,246,0.13);
+        }
+        .blog-card img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            background: #e5e7eb;
+        }
+        .blog-card-content {
+            padding: 14px 12px 0 12px;
+            flex: 1;
+            text-align: left;
+        }
+        .blog-card-heading {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #111827;
+        }
+        .blog-card-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 6px;
+        }
+        .blog-card-desc {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+        .blog-card-footer {
+            border-top: 1px solid #e5e7eb;
+            padding: 8px 0 8px 12px;
+            background: #f9fafb;
+            text-align: left;
+        }
+        .blog-card-link {
+            display: inline-flex;
+            align-items: center;
+            color: #3b82f6;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+        .blog-card-link:hover {
+            color: #1e40af;
+        }
+        .blog-see-more {
+            margin-top: 0;
+        }
+        .blog-see-more-btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 9px 32px;
+            text-decoration: none;
+            transition: background 0.2s;
+            box-shadow: 0 2px 12px rgba(59,130,246,0.12);
+        }
+        .blog-see-more-btn:hover {
+            background: #1e40af;
+        }
+        @media (max-width: 900px) {
+            .blog-cards {
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .blog-title {
+                font-size: 24px;
+            }
+            .blog-card {
+                width: 98vw;
+                max-width: 320px;
+            }
+        }
+
+        /* --- Animated Glowing Blog Button --- */
+        .navbar-blog-btn {
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(90deg, #0a1b4c 0%, #1e2761 60%, #162d6e 100%);
+            color: #fff !important;
+            font-weight: 600;
+            border: none;
+            border-radius: 28px;
+            padding: 12px 34px;
+            font-size: 17px;
+            margin-left: 24px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 2px 8px rgba(59,130,246,0.08);
+            transition: background 0.2s, color 0.2s, box-shadow 0.3s;
+            outline: none;
+        }
+
+        .navbar-blog-btn::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 80%;
+            pointer-events: none;
+            transform: translateY(-50%);
+            background:
+                    radial-gradient(circle at var(--glow-x, 20%) 50%, rgba(59,130,246,0.38) 0%, rgba(59,130,246,0.18) 35%, transparent 70%);
+            opacity: 1;
+            filter: blur(2px);
+            z-index: -1;
+            transition: background 0.3s;
+            animation: blog-glow-move 3.5s linear infinite;
+        }
+
+        .navbar-blog-btn:hover, .navbar-blog-btn:focus {
+            background: linear-gradient(90deg, #1e2761 0%, #3b82f6 100%);
+            color: #fff !important;
+            box-shadow:
+                    0 0 20px 8px #2563eb,
+                    0 0 48px 16px rgba(59,130,246,0.3);
+        }
+        .navbar-blog-btn:hover::before, .navbar-blog-btn:focus::before {
+            background:
+                    radial-gradient(circle at var(--glow-x, 80%) 50%, rgba(59,130,246,0.7) 0%, rgba(59,130,246,0.35) 35%, transparent 70%);
+            animation: blog-glow-move-hover 1.2s linear infinite;
+            opacity: 1;
+            filter: blur(4px);
+        }
+        .glow-viewall-btn {
+            position: relative;
+            display: inline-block;
+            padding: 12px 38px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            background: #000;
+            border: none;
+            border-radius: 28px;
+            text-decoration: none;
+            overflow: hidden;
+            letter-spacing: 1.5px;
+            z-index: 1;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.13);
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .glow-viewall-btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 80%;
+            pointer-events: none;
+            transform: translateY(-50%);
+            background:
+                    radial-gradient(circle at var(--glow-x, 20%) 50%, #1a48ff 0%, rgba(26,72,255,0.2) 30%, transparent 70%);
+            opacity: 0.7;
+            filter: blur(6px);
+            z-index: -1;
+            animation: glow-move 2.5s linear infinite;
+        }
+
+        @keyframes glow-move {
+            0%   { --glow-x: 15%; }
+            20%  { --glow-x: 30%; }
+            40%  { --glow-x: 50%; }
+            60%  { --glow-x: 70%; }
+            80%  { --glow-x: 90%; }
+            100% { --glow-x: 15%; }
+        }
+
+        .glow-viewall-btn:hover, .glow-viewall-btn:focus {
+            background: #111;
+            color: #ffe066;
+            box-shadow: 0 0 20px 8px #2563eb, 0 0 48px 16px rgba(59,130,246,0.3);
+        }
+
+        @keyframes blog-glow-move {
+            0%   { --glow-x: 15%; }
+            20%  { --glow-x: 30%; }
+            40%  { --glow-x: 50%; }
+            60%  { --glow-x: 70%; }
+            80%  { --glow-x: 90%; }
+            100% { --glow-x: 15%; }
+        }
+        @keyframes blog-glow-move-hover {
+            0%   { --glow-x: 80%; }
+            50%  { --glow-x: 20%; }
+            100% { --glow-x: 80%; }
+        }
+        .overhyped-section {
+            background: #000;
+            padding: 48px 0 48px 0;
+            text-align: center;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+
+
+        .overhyped-title {
+            color: #ffe066;
+            font-size: 60px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 0px;
+            font-family: 'Inter', Arial, sans-serif;
+            text-shadow: 0 2px 16px #a41034, 0 0 2px #ffe066;
+        }
+
+        .events-title {
+            color: #fff;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .events-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .event-card {
+            background: #222;
+            background-size: cover;
+            background-position: center;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.23);
+            width: 340px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 28px 24px 24px 24px;
+            position: relative;
+            color: #fff;
+            transition: transform 0.18s, box-shadow 0.18s;
+            overflow: hidden;
+        }
+
+        .event-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,rgba(10,10,19,0.12) 0%,rgba(10,10,19,0.85) 80%);
+            z-index: 0;
+        }
+
+        .event-date {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffe066;
+            margin-bottom: 8px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .event-title {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            z-index: 1;
+            position: relative;
+            text-shadow: 0 2px 10px #111;
+        }
+
+        .event-desc {
+            font-size: 15px;
+            color: #e5e7eb;
+            z-index: 1;
+            position: relative;
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px) scale(1.025);
+            box-shadow: 0 8px 36px #ffe06644, 0 8px 32px rgba(59,130,246,0.13);
+        }
+
+        .events-viewall {
+            margin-top: 0;
+        }
+
+        .events-viewall-btn {
+            display: inline-block;
+            background: #ffe066;
+            color: #0a0a13;
+            font-size: 18px;
+            font-weight: 800;
+            border-radius: 10px;
+            padding: 12px 38px;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+            box-shadow: 0 2px 12px rgba(255,224,102,0.13);
+            letter-spacing: 1.5px;
+            margin-top: 8px;
+        }
+
+        .events-viewall-btn:hover {
+            background: #fff6cc;
+            color: #a41034;
+        }
+        /* --- TECH WHEEL SECTION --- */
+        .circle-mask-right {
+            width: 250px;   /* Half of the wheel's diameter */
+            height: 500px;  /* Full wheel diameter */
+            overflow: hidden;
+            position: relative;
+            border-radius: 0 250px 250px 0 / 0 500px 500px 0;
+            /* Show only the right half */
+            background: #181823;
+            border-right: 1.5px solid #393f46;
+            margin-right: 40px;
+        }
+
+        .tech-wheel {
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            border: 1.5px solid #393f46;
+            position: absolute;
+            top: 0;
+            left: -250px; /* Shift wheel left so only right half is visible */
+            background: transparent;
+            transition: transform 1s cubic-bezier(.4,2,.6,1);
+            cursor: pointer;
+        }
+
+        .tech-wheel.rotated {
+            transform: rotate(120deg);
+        }
+
+        .tech-label {
+            position: absolute;
+            color: #ffe066;
+            font-size: 18px;
+            font-weight: 500;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .label-blockchain { top: 20px; left: 300px; }
+        .label-foss { top: 90px; left: 420px; }
+        .label-competitive { top: 220px; left: 480px; }
+        .label-design { top: 350px; left: 420px; }
+        .label-webdev { top: 460px; left: 300px; }
+
+        .tech-text-content {
+            margin-left: 40px;
+            max-width: 400px;
+            color: #ffe066;
+        }
+
+        .tech-text-content h1 {
+            font-size: 60px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin: 0 0 40px 0;
+            color: #ffe066;
+        }
+
+        .tech-text-content b {
+            font-size: 20px;
+            color: #ffe066;
+        }
+
+        .tech-text-content p {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #fff;
+        }
+
+        .read-more {
+            color: #ffe066;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .events-grid {
+                flex-direction: column;
+                align-items: center;
+                gap: 18px;
+            }
+            .event-card {
+                width: 98vw;
+                max-width: 350px;
+            }
+            .overhyped-title {
+                font-size: 38px;
+            }
+            .events-title {
+                font-size: 21px;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .navbar-container {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 10px 10px;
+            }
+            .navbar-center {
+                justify-content: flex-start;
+                margin-top: 8px;
+            }
+            .navbar-links {
+                gap: 12px;
+            }
+            .navbar-blog-btn {
+                margin-left: 0;
+                margin-top: 8px;
+                align-self: flex-end;
+            }
+            .logo-arrow {
+                font-size: 28px;
+                margin: 0 4px;
+            }
+            .navbar-logo img {
+                height: 32px;
+                margin: 0 6px;
+            }
+            .navbar-logo span {
+                font-size: 16px;
+            }
+        }
+
+        /* --- Home Section and content styles --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        .logo-img {
+            width: 120px;
+            height: auto;
+        }
+        .logo-text {
+            margin-left: 10px;
+        }
+        .logo-text h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .logo-text p {
+            margin: 0;
+            font-size: 14px;
+            color: #555;
+        }
+        .content-section {
+            padding: 40px;
+            text-align: center;
+            min-height: 600px;
+        }
+        .main-content {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .center-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .center-text h2 {
+            color: #a41034;
+            font-size: 24px;
+            font-weight: normal;
+            margin-bottom: 0;
+        }
+        .center-text h1 {
+            color: #a41034;
+            font-size: 80px;
+            margin: 0;
+            line-height: 1;
+        }
+        .center-text p {
+            color: #a41034;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        .image-container {
+            position: absolute;
+        }
+        .img1 { top: 30%; left: 10%; width: 150px; height: 150px; border-radius: 50%; overflow: hidden; }
+        .img2 { top: 15%; left: 30%; width: 180px; height: 120px; border-radius: 10px; overflow: hidden; }
+        .img3 { top: 30%; right: 10%; width: 180px; height: 180px; border-radius: 50%; overflow: hidden; }
+        .img4 { bottom: 20%; left: 8%; width: 180px; height: 120px; transform: perspective(500px) rotateX(5deg); overflow: hidden; }
+        .img5 { bottom: 15%; left: 35%; width: 150px; height: 150px; border-radius: 10px; overflow: hidden; }
+        .img6 { bottom: 20%; right: 25%; width: 180px; height: 160px; border-radius: 40% 60% 60% 40% / 60% 30% 70% 40%; overflow: hidden; }
+        .img7 { top: 60%; right: 10%; width: 180px; height: 120px; border-radius: 10px; overflow: hidden; }
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .wings-section {
+            background: #181820;
+            min-height: 100vh;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .wing-title-big {
+            position: absolute;
+            top: 40px;
+            right: 60px;
+            font-size: 4rem;
+            font-weight: 900;
+            color: #ffe066;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.1;
+            z-index: 10;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .wings-flex {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+        }
+
+        .tech-wheel-container {
+            position: relative;
+            width: 700px;
+            height: 700px;
+            min-width: 350px;
+            min-height: 350px;
+            margin-left: 0;
+            margin-right: 0;
+            flex-shrink: 0;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tech-wheel {
+            position: relative;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            transition: transform 0.5s ease-out;
+        }
+
+        .tech-wheel-inner {
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            top: 5%;
+            left: 5%;
+        }
+
+        .tech-item {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 180px;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transform-origin: left center;
+        }
+
+        .tech-item span {
+            display: block;
+            font-size: 1.1em;
+            color: #fff;
+            white-space: nowrap;
+            transition: color 0.3s;
+            margin-left: 15px;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .tech-item:hover span {
+            color: #ffe066;
+        }
+
+        .tech-item .dot {
+            width: 9px;
+            height: 9px;
+            background-color: #ffe066;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 3rem 2rem 3rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: left;
+            flex-direction: column;
+            z-index: 3;
+            position: relative;
+        }
+
+        .web-dev-text {
+            max-width: 700px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #ffe066;
+            background: none;
+            font-family: 'Inter', Arial, sans-serif;
+            transition: all 0.5s ease;
+            text-align: left;
+        }
+
+        .web-dev-text strong {
+            color: #fff;
+            font-size: 1.25em;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.5em;
+        }
+
+        .read-more {
+            color: #ffe066;
+            font-weight: bold;
+            margin-top: 1rem;
+            display: inline-block;
+            text-decoration: none;
+            font-size: 1.1em;
+        }
+
+        .read-more:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 1100px) {
+            .tech-wheel-container,
+            .tech-wheel {
+                width: 400px;
+                height: 400px;
+            }
+            .content-area {
+                padding: 2rem 1rem 2rem 1rem;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .wings-flex {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .tech-wheel-container,
+            .tech-wheel {
+                width: 280px;
+                height: 280px;
+            }
+            .content-area {
+                padding: 1rem 0.5rem 1rem 0.5rem;
+                margin-left: 0;
+            }
+            .wing-title-big {
+                font-size: 2.2rem;
+                right: 20px;
+                top: 20px;
+            }
+        }
+        .roadmaps-section {
+            background: #000;
+            padding: 64px 0 100px 0;
+            text-align: center;
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+        }
+
+        .roadmaps-title {
+            font-size: 56px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 48px;
+            letter-spacing: 1.5px;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .roadmaps-cards {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 120px;
+            flex-wrap: nowrap;
+            position: relative;
+        }
+
+        .roadmap-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 410px;
+            min-height: 430px;
+            border-radius: 36px;
+            padding: 28px 18px 28px 18px;
+            text-decoration: none;
+            position: relative;
+            background: #231b2e;
+            box-shadow: 0 0 120px 20px #231b2ecc;
+            transition:
+                    box-shadow 0.4s cubic-bezier(.4,2,.3,1),
+                    background 0.4s cubic-bezier(.4,2,.3,1),
+                    transform 0.3s cubic-bezier(.4,2,.3,1),
+                    z-index 0.2s;
+            z-index: 1;
+        }
+
+        .roadmap-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            background: #e5e7eb;
+            box-shadow: 0 2px 14px #0007;
+        }
+
+        .roadmap-label {
+            color: #fff;
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 18px;
+            text-align: center;
+            font-family: 'Inter', Arial, sans-serif;
+            text-shadow: 0 2px 10px #000;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hover: glowing pink, comes in front, scales up */
+        .roadmap-card:hover, .roadmap-card:focus {
+            background: #ff69b4;
+            box-shadow: 0 0 180px 40px #ff69b4ee, 0 0 0 0 #0000;
+            z-index: 10;
+            transform: scale(1.04);
+        }
+
+        /* Responsive for smaller screens */
+        @media (max-width: 1100px) {
+            .roadmaps-cards {
+                gap: 36px;
+            }
+            .roadmap-card {
+                width: 320px;
+                min-height: 340px;
+                padding: 18px 10px 18px 10px;
+            }
+            .roadmap-card img {
+                height: 160px;
+            }
+            .roadmaps-title {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .roadmaps-cards {
+                flex-direction: column;
+                align-items: center;
+                gap: 36px;
+                flex-wrap: wrap;
+            }
+        }
+        .roadmaps-viewall {
+            text-align: center;
+            margin-top: 36px;
+            margin-bottom: 48px;
+        }
+
+        .glow-viewall-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 44px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #3b82f6;
+            background: transparent;
+            border: 2px solid #3b82f6;
+            border-radius: 32px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition:
+                    color 0.2s,
+                    background 0.2s,
+                    box-shadow 0.3s;
+            box-shadow: 0 0 18px 2px rgba(59,130,246,0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-viewall-btn .arrow {
+            font-size: 1.3em;
+            margin-left: 6px;
+            transition: transform 0.2s;
+        }
+
+        .glow-viewall-btn:hover, .glow-viewall-btn:focus {
+            background: #0a1b4c;
+            color: #fff;
+            box-shadow: 0 0 24px 4px #3b82f6cc;
+        }
+
+        .glow-viewall-btn:hover .arrow {
+            transform: translateX(6px);
+        }
+        .glow-viewall-btn {
+            position: relative;
+            display: inline-block;
+            padding: 12px 38px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #4ade80; /* Green text */
+            background: #000;
+            border: 2px solid #4ade80; /* Green border */
+            border-radius: 28px;
+            text-decoration: none;
+            overflow: hidden;
+            letter-spacing: 1.5px;
+            z-index: 1;
+            box-shadow: 0 2px 12px rgba(16, 185, 129, 0.13); /* Green glow */
+            transition: color 0.2s, background 0.2s, border-color 0.2s;
+        }
+
+        .glow-viewall-btn .arrow {
+            font-size: 1.2em;
+            margin-left: 10px;
+            transition: transform 0.2s;
+            color: #4ade80; /* Green arrow */
+        }
+
+        .glow-viewall-btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 80%;
+            pointer-events: none;
+            transform: translateY(-50%);
+            background:
+                    radial-gradient(circle at var(--glow-x, 20%) 50%, #4ade80 0%, rgba(74,222,128,0.2) 30%, transparent 70%);
+            opacity: 0.7;
+            filter: blur(6px);
+            z-index: -1;
+            animation: glow-move 2.5s linear infinite;
+        }
+        .projects-section {
+            background: #080a13;
+            padding: 48px 0 48px 0;
+            text-align: center;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+        .projects-title {
+            color: #fff;
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 36px;
+            font-family: 'Inter', Arial, sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(280px, 1fr));
+            gap: 32px;
+            max-width: 1100px;
+            margin: 0 auto 36px auto;
+        }
+
+        .project-card {
+            background: rgba(24, 26, 38, 0.94);
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.23);
+            min-height: 210px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 28px 24px 24px 24px;
+            position: relative;
+            color: #fff;
+            transition: transform 0.18s, box-shadow 0.18s;
+            overflow: hidden;
+        }
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.025);
+            box-shadow: 0 8px 36px #3b82f644, 0 8px 32px rgba(59,130,246,0.13);
+        }
+        .project-content {
+            z-index: 1;
+            position: relative;
+        }
+        .project-name {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        .project-desc {
+            font-size: 15px;
+            color: #e5e7eb;
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+        .project-tags {
+            margin-bottom: 12px;
+        }
+        .tag {
+            display: inline-block;
+            background: #232a3a;
+            color: #7ec4fa;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 4px 12px;
+            margin-right: 6px;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+        .project-links {
+            margin-top: 8px;
+        }
+        .project-link {
+            display: inline-block;
+            color: #7ec4fa;
+            background: rgba(30, 144, 255, 0.07);
+            font-weight: 700;
+            font-size: 15px;
+            border-radius: 8px;
+            padding: 6px 18px;
+            text-decoration: none;
+            margin-right: 12px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .project-link:hover {
+            background: #1a48ff;
+            color: #fff;
+        }
+        .code-btn {
+            background: #d32f2f !important;
+            color: #fff !important;
+        }
+        .projects-viewall {
+            margin-top: 16px;
+        }
+        .glow-viewall-btn {
+            position: relative;
+            display: inline-block;
+            padding: 12px 38px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            background: #000;
+            border: none;
+            border-radius: 28px;
+            text-decoration: none;
+            overflow: hidden;
+            letter-spacing: 1.5px;
+            z-index: 1;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.13);
+            transition: color 0.2s, background 0.2s;
+        }
+        .glow-viewall-btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 80%;
+            pointer-events: none;
+            transform: translateY(-50%);
+            background: radial-gradient(circle at var(--glow-x, 20%) 50%, #1a48ff 0%, rgba(26,72,255,0.2) 30%, transparent 70%);
+            opacity: 0.7;
+            filter: blur(6px);
+            z-index: -1;
+            animation: glow-move 2.5s linear infinite;
+        }
+        @keyframes glow-move {
+            0%   { --glow-x: 15%; }
+            20%  { --glow-x: 30%; }
+            40%  { --glow-x: 50%; }
+            60%  { --glow-x: 70%; }
+            80%  { --glow-x: 90%; }
+            100% { --glow-x: 15%; }
+        }
+        .glow-viewall-btn:hover, .glow-viewall-btn:focus {
+            background: #111;
+            color: #ffe066;
+            box-shadow: 0 0 20px 8px #2563eb, 0 0 48px 16px rgba(59,130,246,0.3);
+        }
+        @media (max-width: 900px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .project-card {
+                width: 98vw;
+                max-width: 340px;
+                margin: 0 auto;
+            }
+        }
+
+        @keyframes glow-move {
+            0%   { --glow-x: 15%; }
+            20%  { --glow-x: 30%; }
+            40%  { --glow-x: 50%; }
+            60%  { --glow-x: 70%; }
+            80%  { --glow-x: 90%; }
+            100% { --glow-x: 15%; }
+        }
+
+        .glow-viewall-btn:hover, .glow-viewall-btn:focus {
+            background: #111;
+            color: #fff;
+            border-color: #22c55e; /* Slightly deeper green on hover */
+            box-shadow: 0 0 20px 8px #4ade80, 0 0 48px 16px rgba(16,185,129,0.3);
+        }
+
+        .glow-viewall-btn:hover .arrow {
+            color: #fff;
+            transform: translateX(8px);
+        }
+        .projects-section {
+            background: #080a13;
+            padding: 48px 0 48px 0;
+            text-align: center;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+        .projects-title {
+            color: #fff;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 36px;
+            font-family: 'Inter', Arial, sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 columns in one row */
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto 36px auto;
+        }
+
+        .project-card {
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            min-height: 280px; /* Taller height to match image */
+            height: 280px;
+            display: flex;
+            align-items: flex-end;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.23);
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+
+        @media (max-width: 1200px) {
+            .projects-grid {
+                max-width: 95vw;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .project-card {
+                width: 95vw;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        .team-organizers-section {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            background: #000;
+            padding: 64px 0 64px 0;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .team-organizers-title {
+            color: #fff;
+            font-size: 44px;
+            font-weight: 800;
+            margin-bottom: 48px;
+            font-family: 'Inter', Arial, sans-serif;
+            letter-spacing: 1.5px;
+        }
+
+        .team-organizers-container {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            gap: 36px;
+            max-width: 1700px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .organizer-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.13);
+            width: 200px;
+            /*height: 200px;*/
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            transition:
+                    transform 0.28s cubic-bezier(.4,2,.6,1),
+                    box-shadow 0.28s cubic-bezier(.4,2,.6,1),
+                    z-index 0.18s;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .organizer-card:hover,
+        .organizer-card:focus-within {
+            transform: scale(1.07) translateY(-18px);
+            box-shadow: 0 12px 36px #ffe06655, 0 8px 32px rgba(59,130,246,0.13), 0 0 0 4px #fff;
+            z-index: 10;
+        }
+
+        .organizer-card img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 16px 16px 0 0;
+            display: block;
+            background: #e5e7eb;
+        }
+
+        .organizer-info {
+            background: #fff;
+            padding: 18px 0 12px 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        .organizer-company {
+            font-size: 22px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 4px;
+        }
+
+        .organizer-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #757575;
+        }
+
+        @media (max-width: 1400px) {
+            .organizer-card {
+                width: 280px;
+            }
+            .team-organizers-title {
+                font-size: 32px;
+            }
+            .team-organizers-container {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .team-organizers-container {
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+            .organizer-card {
+                width: 320px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .team-organizers-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 18px;
+            }
+            .organizer-card {
+                width: 98vw;
+                max-width: 380px;
+                min-width: 0;
+            }
+        }
+        .team-organizers-section {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            background: #000;
+            padding: 64px 0 64px 0;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .team-organizers-title {
+            color: #fff;
+            font-size: 44px;
+            font-weight: 800;
+            margin-bottom: 48px;
+            font-family: 'Inter', Arial, sans-serif;
+            letter-spacing: 1.5px;
+        }
+
+        .team-organizers-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 36px;
+            max-width: 1700px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .organizer-card {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.13);
+            width: 340px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            overflow: hidden;
+            transition:
+                    transform 0.28s cubic-bezier(.4,2,.6,1),
+                    box-shadow 0.28s cubic-bezier(.4,2,.6,1),
+                    z-index 0.18s;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .organizer-card:hover,
+        .organizer-card:focus-within {
+            transform: scale(1.07) translateY(-18px);
+            box-shadow: 0 12px 36px #ffe06655, 0 8px 32px rgba(59,130,246,0.13), 0 0 0 4px #fff;
+            z-index: 10;
+        }
+
+        .organizer-card img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 16px 16px 0 0;
+            display: block;
+            background: #e5e7eb;
+        }
+
+        .organizer-info {
+            background: #fff;
+            padding: 18px 0 12px 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        .organizer-company {
+            font-size: 22px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 4px;
+        }
+
+        .organizer-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #757575;
+        }
+
+        @media (max-width: 1500px) {
+            .organizer-card {
+                width: 280px;
+            }
+            .team-organizers-title {
+                font-size: 32px;
+            }
+            .team-organizers-container {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .organizer-card {
+                width: 46vw;
+                max-width: 320px;
+                min-width: 220px;
+            }
+            .team-organizers-container {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .team-organizers-container {
+                gap: 12px;
+            }
+            .organizer-card {
+                width: 98vw;
+                max-width: 380px;
+                min-width: 0;
+            }
+        }
+        .glow-btn {
+            padding: 12px 40px;
+            margin: 70px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(90deg, dodgerblue 0%, deepskyblue 100%);
+            color: #fff;
+            font-size: 1.3rem;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow:
+                    0 0 10px dodgerblue,
+                    0 0 20px dodgerblue,
+                    0 0 30px dodgerblue;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: box-shadow 0.3s, background 0.3s;
+        }
+        .glow-btn::before {
+            content: "";
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 70%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(51, 102, 255, 0.15) 0%, transparent 80%);
+
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glow-btn:hover {
+            box-shadow:
+                    0 0 20px blue,
+                    0 0 40px dodgerblue,
+                    0 0 60px dodgerblue;
+            background: linear-gradient(90deg, dodgerblue 0%, deepskyblue 100%);
+        }
+        .glow-btn span {
+            position: relative;
+            z-index: 1;
+        }
+        .custom-footer {
+            background: #16161d;
+            color: #fff;
+            padding: 24px 0 18px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Inter', Arial, sans-serif;
+            font-size: 15px;
+            position: relative;
+            width: 100vw;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            border-top: 1px solid #222;
+            z-index: 10;
+            min-height: 48px;
+        }
+
+        .footer-left {
+            margin-left: 60px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: #fff;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+        .footer-link:hover {
+            color: #ffe066;
+        }
+
+        .footer-dev {
+            color: #bbb;
+            font-size: 14px;
+            margin-left: 8px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-right: 60px;
+        }
+
+        .footer-social-icon {
+            display: inline-flex;
+            width: 36px;
+            height: 36px;
+            background: #23232b;
+            border-radius: 8px;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .footer-social-icon:hover {
+            background: #ffe066;
+        }
+        .footer-social-icon img {
+            width: 20px;
+            height: 20px;
+            filter: invert(1);
+            transition: filter 0.2s;
+        }
+        .footer-social-icon:hover img {
+            filter: invert(0) brightness(0) sepia(1) hue-rotate(320deg) saturate(5);
+        }
+
+        .footer-scrolltop {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            background: #23232b;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            width: 38px;
+            height: 38px;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.13);
+            transition: background 0.2s, color 0.2s;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .footer-scrolltop:hover {
+            background: #ffe066;
+            color: #222;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 700px) {
+            .custom-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px 12px 16px 12px;
+            }
+            .footer-left, .footer-social {
+                margin: 0 0 10px 0;
+            }
+            .footer-social {
+                margin-bottom: 0;
+            }
+        }
+        .footer {
+            width: 100vw;
+            background: #0c0c0c;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            padding: 40px 0 0 0;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .footer-section {
+            flex: 1 1 200px;
+            margin: 20px 10px;
+            min-width: 180px;
+        }
+
+        .footer-section h2, .footer-section h3 {
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        .footer-section.about p {
+            margin: 10px 0 0 0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .footer-section.links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-section.links li {
+            margin: 8px 0;
+        }
+
+        .footer-section.links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-section.links a:hover {
+            color: #e25555;
+        }
+
+        .footer-section.contact p {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        .footer-social-icons a {
+            color: #fff;
+            margin-right: 12px;
+            font-size: 22px;
+            transition: color 0.2s;
+        }
+
+        .footer-social-icons a:hover {
+            color: #e25555;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #333;
+            margin: 20px 0 0 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 15px 0 10px 0;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        @media (max-width: 900px) {
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-section {
+                margin: 15px 0;
+                min-width: unset;
+            }
+        }
+        .footer-bottom {
+            text-align: center;
+            color: #aaa;
+            font-size: 0.97em;
+            padding-bottom: 20px;
+        }
+        .footer-bottom span {
+            color: #e25555;
+            font-size: 1.1em;
+            vertical-align: middle;
+            margin: 0 2px;
+        }
+        @media (max-width: 900px) {
+            .footer-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+            }
+            .footer-section {
+                min-width: 0;
+                width: 100%;
+                margin-bottom: 24px;
+            }
+            .footer-hr {
+                width: 100%;
+            }
+        }
+        .footer-blog-btn {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 18px;
+            padding: 10px 26px;
+            border: 1.5px solid #6ea8fe;
+            border-radius: 28px;
+            background: transparent;
+            color: #6ea8fe;
+            font-size: 1.08em;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+            cursor: pointer;
+        }
+        .footer-blog-btn:hover {
+            background: #6ea8fe;
+            color: #fff;
+        }
+        .footer-blog-btn .arrow {
+            margin-left: 10px;
+            font-size: 1.2em;
+            transition: transform 0.2s;
+        }
+        .footer-blog-btn:hover .arrow {
+            transform: translateX(4px);
+        }
+        .follow-us {
+            color: #fff;
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px 0;
+        }
+
+        .follow-us h3 {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            color: #fff;
+            font-size: 28px;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .social-icons a:hover {
+            color: #e25555;
+            text-shadow:
+                    0 0 5px #e25555,
+                    0 0 10px #e25555,
+                    0 0 20px #e25555,
+                    0 0 30px #e25555;
+        }
+        /*.falling-poster {*/
+        /*    position: relative; !* In flow, not fixed *!*/
+        /*    width: calc(260px + 1cm);*/
+        /*    height: calc(260px + 1cm);*/
+        /*    left: calc(50% + 2.5cm);  !* 2.5cm right from center *!*/
+        /*    top: 3cm;                !* 4cm higher than its normal spot *!*/
+        /*    transform: translateX(-50%);*/
+        /*    display: flex;*/
+        /*    justify-content: center;*/
+        /*    align-items: center;*/
+        /*    animation: fallShrinkVibrate 2s cubic-bezier(.7,1.5,.7,1) 1;*/
+        /*    z-index: 10;*/
+        /*}*/
+
+        /*.falling-poster img {*/
+        /*    width: 100%;*/
+        /*    height: 100%;*/
+        /*    object-fit: cover;*/
+        /*    border-radius: 22px;*/
+        /*    box-shadow: 0 8px 32px rgba(59,130,246,0.19);*/
+        /*    display: block;*/
+        /*}*/
+        /*.falling-poster {*/
+        /*    position: absolute;*/
+        /*    left: 50%;*/
+        /*    top: 0px; !* 80px navbar + 8px gap (adjust as needed) *!*/
+        /*    transform: translateX(10%);*/
+        /*    width: 300px;   !* Match your poster size *!*/
+        /*    height: 290px;  !* Match your poster size *!*/
+        /*    display: flex;*/
+        /*    justify-content: center;*/
+        /*    align-items: center;*/
+        /*    z-index: 100;   !* Above content, below navbar *!*/
+        /*    background: #181823;*/
+        /*    border-radius: 22px;*/
+        /*    box-shadow: 0 8px 32px rgba(59,130,246,0.19);*/
+        /*    border: 2px solid #393f46;*/
+        /*    overflow: hidden;*/
+        /*    animation: fallShrinkVibrate 2s cubic-bezier(.7,1.5,.7,1) 1;*/
+        /*}*/
+        /*.falling-poster img {*/
+        /*    width: 100%;*/
+        /*    height: 100%;*/
+        /*    object-fit: cover;*/
+        /*    border-radius: 18px;*/
+        /*    display: block;*/
+        /*}*/
+
+        /*@keyframes fallShrinkVibrate {*/
+        /*    0% {*/
+        /*        transform: translateY(-180px) scale(1.35);*/
+        /*        opacity: 0;*/
+        /*    }*/
+        /*    10% {*/
+        /*        transform: translateY(0) scale(1.15);*/
+        /*        opacity: 1;*/
+        /*    }*/
+        /*    15% {*/
+        /*        transform: translateY(0) scale(1);*/
+        /*        opacity: 1;*/
+        /*    }*/
+        /*    !* Vibrate left and right *!*/
+        /*    17% { transform: translateY(0) scale(1) translateX(24px);}*/
+        /*    19% { transform: translateY(0) scale(1) translateX(-24px);}*/
+        /*    21% { transform: translateY(0) scale(1) translateX(16px);}*/
+        /*    23% { transform: translateY(0) scale(1) translateX(-16px);}*/
+        /*    25% { transform: translateY(0) scale(1) translateX(0);}*/
+        /*    27% { transform: translateY(0) scale(1) translateX(8px);}*/
+        /*    29% { transform: translateY(0) scale(1) translateX(-8px);}*/
+        /*    31% { transform: translateY(0) scale(1) translateX(0);}*/
+        /*    33% { transform: translateY(0) scale(1) translateX(4px);}*/
+        /*    35% { transform: translateY(0) scale(1) translateX(-4px);}*/
+        /*    37% { transform: translateY(0) scale(1) translateX(0);}*/
+        /*    40% { transform: translateY(0) scale(1) translateX(0);}*/
+        /*    100% {*/
+        /*        transform: translateY(0) scale(1) translateX(0);*/
+        /*        opacity: 1;*/
+        /*    }*/
+        /*}*/
+        .falling-poster-card {
+            position: absolute;
+            left: 50%;
+            top: 80px; /* Directly below navbar (80px high) */
+            transform: translateX(-50%);
+            width: 360px;
+            background: #181823;
+            border-radius: 22px;
+            box-shadow: 0 8px 32px rgba(59,130,246,0.19);
+            border: 2px solid #393f46;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            z-index: 101;
+            opacity: 0;
+            animation: fallShrinkVibrateCard 2s cubic-bezier(.7,1.5,.7,1) 1 forwards;
+        }
+
+        .poster-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 18px 18px 0 0;
+            display: block;
+        }
+
+        .poster-desc {
+            background: #fff;
+            border-radius: 0 0 18px 18px;
+            padding: 22px 24px 18px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .desc-text {
+            color: #222;
+            font-size: 1.08rem;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            font-family: inherit;
+        }
+
+        .desc-btns {
+            display: flex;
+            gap: 14px;
+        }
+
+        .desc-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: #fff;
+            font-size: 1.08rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 28px;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+            box-shadow: 0 2px 12px rgba(59,130,246,0.12);
+            cursor: pointer;
+        }
+        .desc-btn:hover {
+            background: #1e40af;
+            color: #ffe066;
+        }
+        .desc-btn.secondary {
+            background: #fff;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+        .desc-btn.secondary:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        /* Animate the whole card (poster + text/buttons) together */
+        @keyframes fallShrinkVibrateCard {
+            0% {
+                transform: translateX(-50%) translateY(-180px) scale(1.35);
+                opacity: 0;
+            }
+            10% {
+                transform: translateX(-50%) translateY(0) scale(1.15);
+                opacity: 1;
+            }
+            15% {
+                transform: translateX(-50%) translateY(0) scale(1);
+                opacity: 1;
+            }
+            /* Vibrate left and right */
+            17% { transform: translateX(calc(-50% + 24px)) scale(1);}
+            19% { transform: translateX(calc(-50% - 24px)) scale(1);}
+            21% { transform: translateX(calc(-50% + 16px)) scale(1);}
+            23% { transform: translateX(calc(-50% - 16px)) scale(1);}
+            25% { transform: translateX(-50%) scale(1);}
+            27% { transform: translateX(calc(-50% + 8px)) scale(1);}
+            29% { transform: translateX(calc(-50% - 8px)) scale(1);}
+            31% { transform: translateX(-50%) scale(1);}
+            33% { transform: translateX(calc(-50% + 4px)) scale(1);}
+            35% { transform: translateX(calc(-50% - 4px)) scale(1);}
+            37% { transform: translateX(-50%) scale(1);}
+            40% { transform: translateX(-50%) scale(1);}
+            100% {
+                transform: translateX(-50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+
+<!-- === Modern Navbar with Animated Logo and Glowing Blog Button at Right === -->
+<header class="modern-navbar">
+    <div  class="navbar-container">
+        <div class="navbar-logo">
+            <span class="logo-arrow left">&lt;</span>
+            <img src="tarulogo.png" alt="Tech Club Logo" />
+            <span>TaruGuardians</span>
+            <span class="logo-arrow right">&gt;</span>
+        </div>
+        <div class="navbar-center">
+            <nav class="navbar-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">Event</a>
+                <a href="#activities">Tech Tool</a>
+                <a href="#team">Software Engineering</a>
+                <a href="#">Team</a>
+            </nav>
+        </div>
+        <a id="nonTechBtn" class="navbar-blog-btn" href="#">Our Blog</a>
+    </div>
+</header>
+
+<!-- --- Home Section --- -->
+<section id="home" class="content-section">
+    <div class="header">
+        <div class="logo-container">
+            <img src="logo.png" alt="Tech Club Logo" class="logo-img" />
+            <div class="logo-text">
+                <h1>Tech Club</h1>
+                <p>A Green Club at<br />Haldia Institute Of Technology</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="main-content">
+        <div class="center-text">
+            <h2>Haldia Institute Of Technology</h2>
+            <h1>TaruGuardians</h1>
+            <p>Turn Passion Into Purpose</p>
+        </div>
+        <!-- Falling Special Poster -->
+
+<!--        <div class="falling-poster">-->
+<!--            <img src="app.jpg" alt="Special Poster" />-->
+<!--        </div>-->
+        <div class="falling-poster-card">
+            <img class="poster-img" src="YOUR_POSTER_IMAGE_URL" alt="APP Development Poster" />
+            <div class="poster-desc">
+                <div class="desc-text">
+                    Build with AI is a global event series aimed at developers interested in artificial intelligence and machine learning.
+                </div>
+                <div class="desc-btns">
+                    <a class="desc-btn" href="#">View details</a>
+                    <a class="desc-btn secondary" href="#">Register now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Images -->
+        <div class="image-container img1">
+            <img src="Figma.jpg" alt="Group meeting" />
+        </div>
+        <div class="image-container img2">
+            <img src="WhatsApp%20Image%202025-04-23%20at%2023.49.50_7f61f1fc.jpg" alt="Lecture hall" />
+        </div>
+        <div class="image-container img3">
+            <img src="Gate.jpg" alt="Students socializing" />
+        </div>
+        <div class="image-container img4">
+            <img src="WhatsApp%20Image%202025-04-24%20at%2021.55.56_9271fbb2.jpg" alt="Classroom" />
+        </div>
+        <div class="image-container img5">
+            <img src="WhatsApp%20Image%202025-04-24%20at%2022.01.59_e40bac8a.jpg" alt="" />
+        </div>
+        <div class="image-container img6">
+            <img src="WhatsApp%20Image%202025-04-24%20at%2013.46.47_b5ec5eec.jpg" alt="Workshop" />
+        </div>
+        <div class="image-container img7">
+            <img src="WhatsApp%20Image%202025-04-24%20at%2022.01.56_9218a631.jpg" alt="Tech conference" />
+        </div>
+    </div>
+    <section class="blog-section">
+        <h2 class="blog-title">What's New in TaruGuardians</h2>
+        <div class="blog-cards">
+            <!-- Card 1 -->
+            <div class="blog-card">
+                <img src="O1.jpg" alt="Databases" />
+                <div class="blog-card-content">
+                    <div class="blog-card-heading">Orientation Sesion For 2025 Recruited </div>
+                    <div class="blog-card-title">(23 April 2025)</div>
+                    <div class="blog-card-desc">The orientation session of TaruGuardians was conducted successfully, marking the beginning of an exciting journey for all the fresh faces of the team. The session started with a warm welcome from the team introducing them to the vision and mission of the club.</div>
+                </div>
+                <div class="blog-card-footer">
+                    <a href="#" class="blog-card-link" target="_blank">
+                        <svg width="18" height="18" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        More
+                    </a>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="blog-card">
+                <img src="rabindranathtagore.jpg" alt="Cybersecurity" />
+                <div class="blog-card-content">
+                    <div class="blog-card-heading">TaruGuardians Post On Rabindranath Tagore Jayanti</div>
+                    <div class="blog-card-title">(9 may 2025)</div>
+                    <div class="blog-card-desc">
+                        "You can't cross the sea merely by standing and staring at the water." — Rabindranath Tagore
+                        Rabindranath Tagore, born in May 1861, was a visionary poet and Nobel Laureate whose timeless works inspired peace, wisdom, and unity in India and beyond. Today, we celebrate his enduring legacy of knowledge, freedom, and cultural richness.
+
+                    </div>
+                </div>
+
+                <div class="blog-card-footer">
+                    <a href="#" class="blog-card-link" target="_blank">
+                        <svg width="18" height="18" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        More
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="blog-card">
+                <img src="maharanapratapsingh.jpg" alt="Merge Sort" />
+                <div class="blog-card-content">
+                    <div class="blog-card-heading">Posture On  Maharana Pratap Jayanti</div>
+                    <div class="blog-card-title">(9 May 2025)</div>
+                    <div class="blog-card-desc">
+                        "I prefer to sleep on the ground with my people than live in palaces as a traitor." – Maharana Pratap
+                        Maharana Pratap Jayanti honors the fearless warrior born on May 9, 1540, who embodied pride, freedom, and unwavering loyalty by resisting the Mughals with grit and courage. Today, we celebrate his legendary strength and honor, inspiring us to stand firm against all odds.
+
+                    </div>
+                </div>
+                <div class="blog-card-footer">
+                    <a href="#" class="blog-card-link" target="_blank">
+                        <svg width="18" height="18" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        More
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="blog-see-more">
+            <a href="#" style="background-color: #37B88C;" class="blog-see-more-btn">See More</a>
+        </div>
+    </section>
+    <!-- OVERHYPED EVENTS SECTION -->
+    <section class="overhyped-section">
+        <div class="overhyped-title">Event </div>
+        <div class="events-title"> organized by the TaruGuardians</div>
+        <div class="events-grid">
+            <!-- Event Card 1 -->
+            <div class="event-card" style="background-image:url('Gate.jpg');">
+                <div  class="event-date">March 23, 2025</div>
+
+                <div class="event-title">GATE & PLACEMENT</div>
+                <div class="event-desc">Crack GATE & Placements with Chandan Jha (AVP, GFG) | Mar 23, 2 PM | Free Entry!</div>
+            </div>
+            <!-- Event Card 2 -->
+            <div class="event-card" style="background-image:url('FIFMAIMAGE.jpg');">
+                <div  class="event-date">1st & 2nd March, 2025</div>
+                <div class="event-title">FIGMA CRAFT 2.0</div>
+                <div class="event-desc">Design, Collaborate, Create
+                    By TaruGuardians</div>
+                <div class="event-desc">At ECE DEPT. HIT, Haldia</div>
+            </div>
+            <!-- Event Card 3 -->
+            <div class="event-card" style="background-image:url('quiz-o-mmania.png');">
+                <div class="event-date">December 14, 2024</div>
+                <div class="event-title">QUIZ-O-MANIA</div>
+                <div class="event-desc">Quiz-O-Mania 2.0 by TaruGuardians — Join the ultimate online quiz on Dec 22, 11 AM | Free entry, 10 mark points, & certificates!.</div>
+            </div>
+            <!-- Event Card 4 -->
+            <div class="event-card" style="background-image:url('hit-hackathon.png');">
+                <div class="event-date">August 12, 2024</div>
+                <div style="color: yellow;" class="event-title">HACKATHON</div>
+                <div class="event-desc">Advanced LLM strategies, building RAG pipelines, and managing production-ready AI stacks.</div>
+            </div>
+
+            <!-- Event Card 5 -->
+            <div class="event-card" style="background-image:url('tech_talk_2160p.png');">
+                <div style="color: orange;" class="event-date">April 21, 2024</div>
+                <div class="event-title">Tech Talk 2.0 — Bridging the Cloud Gap with AWS!</div>
+                <div class="event-desc">
+                    Join industry experts on April 21, 1 PM | Free online session with certificates & career insights!</div>
+            </div>
+            <!-- Event Card 6 -->
+            <div class="event-card" style="background-image:url('nature.png');">
+                <div class="event-date">March 23, 2024</div>
+                <div class="event-title">TREE PLANTATION BY TARUGUARDIANS</div>
+                <div class="event-desc">Taruguardians planted trees at the P5 hostel ground</div>
+            </div>
+
+        </div>
+        <div class="events-viewall">
+            <a href="#" style="background-color: #37B88C;" class="events-viewall-btn">View All Events &rarr;</a>
+        </div>
+    </section>
+    <section id="wings-section" class="wings-section">
+        <div class="wing-title-big" id="wingTitle">Club WINGS</div>
+        <div class="wings-flex">
+            <div class="tech-wheel-container" id="techWheelContainer">
+                <div class="tech-wheel" id="techWheel">
+
+
+                    <div class="tech-wheel-inner"></div>
+                </div>
+
+            </div>
+            <div class="content-area" id="contentArea">
+                <div id="webDevText" class="web-dev-text">Hover over the wheel to begin exploring...</div>
+            </div>
+        </div>
+    </section>
+    <section class="roadmaps-section">
+        <h2 class="roadmaps-title">Roadmaps</h2>
+        <div class="roadmaps-cards">
+            <a href="roadmap11.html" class="roadmap-card">
+                <img src="web5.jpg" alt="Computer Vision Roadmap" />
+                <span class="roadmap-label">Web Development</span>
+                <span class="roadmap-label">Roadmap</span>
+            </a>
+            <a href="roadmap12.html" class="roadmap-card">
+                <img src="cp2.jpg" alt="Natural Language Processing Roadmap" />
+                <span class="roadmap-label">Competetive programming</span>
+                <span class="roadmap-label">   Roadmap</span>
+            </a>
+            <a href="roadmap12.html" class="roadmap-card">
+                <img src="app.jpg" alt="Natural Language Processing Roadmap" />
+                <span class="roadmap-label">App Development</span>
+                <span class="roadmap-label"> Roadmap </span>
+            </a>
+        </div>
+        <div class="roadmaps-viewall">
+            <a href="/projects" class="glow-viewall-btn">
+                View All Roadmaps
+                <span class="arrow">→</span>
+            </a>
+        </div>
+
+    </section>
+    <!-- Featured Projects Section -->
+    <section class="projects-section">
+        <!--        <h2 class="projects-title">On & Off Campus Placement Roadmap  </h2>-->
+
+        <!--        <div class="events-title">  by TaruGuardians Team</div>-->
+        <h1 style="margin-bottom: 8px;" class="projects-title">On & Off Campus Placement Roadmap</h1>
+        <h2 style="margin-top: 0; font-size: 2rem;" class="projects-title">by TaruGuardians Team</h2>
+
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card" style="background-image:url('google.jpg');">
+                <div class="project-overlay">
+                    <div class="project-card-content">
+                        <h3 class="project-name">Roadmap To Crack Off Campus Placement</h3>
+                        <div class="project-desc">
+                            Cracking an off-campus placement requires a strategic blend of preparation, networking, and consistency.
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">DSA</span>
+                            <span class="tag">DEVELOPMENT</span>
+                            <span class="tag">QUANT APTITUDE</span>
+                        </div>
+                        <div class="project-links">
+                            <!--                            <a href="#" class="project-link">Code</a>-->
+                            <a href="#" class="project-link">Visit To See More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="project-card" style="background-image:url('tcs2.jpg');">
+                <div class="project-overlay">
+                    <div class="project-card-content">
+                        <h3 class="project-name">On Campus Placement Roadmap</h3>
+                        <div class="project-desc">
+                            Cracking on-campus placements involves a different strategy from off-campus since it typically includes a predefined process organized by college.
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">DSA</span>
+                            <span class="tag">DEVELOPMENT</span>
+                            <span class="tag">QUANT APTITUDE</span>
+                        </div>
+                        <!--                        <div class="project-links">-->
+                        <!--                            <a href="#" class="project-link">Code</a>-->
+                        <a href="#" class="project-link">Visit To See More</a>
+                        <!--                        </div>-->
+                    </div>
+                </div>
+            </div>
+            <div class="project-card" style="background-image:url('infosys2.jpg');">
+                <div class="project-overlay">
+                    <div class="project-card-content">
+                        <h3 class="project-name">On Campus Placement Roadmap</h3>
+                        <div class="project-desc">
+                            Cracking on-campus placements involves a different strategy from off-campus since it typically includes a predefined process organized by college.
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">DSA</span>
+                            <span class="tag">DEVELOPMENT</span>
+                            <span class="tag">QUANT APTITUDE</span>
+                        </div>
+                        <div class="project-links">
+                            <!--                            <a href="#" class="project-link">Code</a>-->
+                            <a href="#" class="project-link">Visit To See More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card" style="background-image:url('pwc.jpg');">
+                <div class="project-overlay">
+                    <div class="project-card-content">
+                        <h3 class="project-name">On Campus Placement Roadmap</h3>
+                        <div class="project-desc">
+                            Cracking on-campus placements involves a different strategy from off-campus since it typically includes a predefined process organized by College.
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">DSA</span>
+                            <span class="tag">DEVELOPMENT</span>
+                            <span class="tag">QUANT APTITUDE</span>
+                        </div>
+                        <div class="project-links">
+                            <!--                            <a href="#" class="project-link">Code</a>-->
+                            <a href="#" class="project-link">Visit To See More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--            &lt;!&ndash; Project 3 &ndash;&gt;-->
+            <!--            <div class="project-card project-light" style="background:#fff;">-->
+            <!--                <div class="project-overlay-light">-->
+            <!--                    <div class="project-card-content">-->
+            <!--                        <h3 class="project-name" style="color:#a41034;">Class<span style="color:#2563eb;">Grid</span></h3>-->
+            <!--                        <div class="project-desc" style="color:#222;">-->
+            <!--                            Your Semester Timetable in 2 Minutes.<br>-->
+            <!--                            <b>Automatic timetable manager</b>-->
+            <!--                        </div>-->
+            <!--                        <div class="project-tags">-->
+            <!--                            <span class="tag">React</span>-->
+            <!--                            <span class="tag">Node.js</span>-->
+            <!--                            <span class="tag">MongoDB</span>-->
+            <!--                        </div>-->
+            <!--                        <div class="project-links">-->
+            <!--                            <a href="#" class="project-link code-btn">Code</a>-->
+            <!--                            <a href="#" class="project-link">Visit</a>-->
+            <!--                        </div>-->
+            <!--                    </div>-->
+            <!--                    <img src="https://user-images.githubusercontent.com/65053945/236673090-7d0e5b7c-7d3b-4e2d-9b6b-fb4f6e6e9e6c.png" alt="ClassGrid" class="project-img-right" />-->
+            <!--                </div>-->
+            <!--            </div>-->
+            <!-- Project 4 -->
+            <!--            <div class="project-card project-light" style="background:#fff;">-->
+            <!--                <div class="project-overlay-light">-->
+            <!--                    <div class="project-card-content">-->
+            <!--                        <h3 class="project-name" style="color:#222;">devclub-iitd/<b>Citadel</b> <span style="font-weight:400; font-size:15px;">Study Portal</span></h3>-->
+            <!--                        <div class="project-desc" style="color:#222;">-->
+            <!--                            Citadel, the previous year papers and texts centre-->
+            <!--                        </div>-->
+            <!--                        <div class="project-tags">-->
+            <!--                            <span class="tag">React</span>-->
+            <!--                            <span class="tag">Express</span>-->
+            <!--                            <span class="tag">MongoDB</span>-->
+            <!--                        </div>-->
+            <!--                        <div class="project-links">-->
+            <!--                            <a href="#" class="project-link">Code</a>-->
+            <!--                            <a href="#" class="project-link">Visit</a>-->
+            <!--                        </div>-->
+            <!--                    </div>-->
+            <!--                    <img src="https://avatars.githubusercontent.com/u/21003758?s=200&v=4" alt="DevClub" class="project-img-right" />-->
+            <!--                </div>-->
+            <!--            </div>-->
+        </div>
+        <div class="projects-viewall">
+            <a href="#" class="glow-viewall-btn">View All Interview Guide&rarr;</a>
+        </div>
+    </section>
+
+    <section class="team-organizers-section">
+        <!--        style="color: darkgreen;-->
+        <h2  class="team-organizers-title">TaruGuardians Leadership Team</h2>
+        <div class="team-organizers-container">
+            <div class="organizer-card">
+                <img src="president.jpg" alt="Walmart" />
+                <div class="organizer-info">
+                    <div class="organizer-company">President</div>
+                    <div class="organizer-name">ROHAN KUMAR SINGH</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="vicepresident.jpg" alt="Apple" />
+                <div class="organizer-info">
+                    <div class="organizer-company">Vice President</div>
+                    <div class="organizer-name">ANAND KUMAR JHA</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="jstech.jpg" alt="Chime" />
+                <div class="organizer-info">
+                    <div class="organizer-company">JS TECH</div>
+                    <div class="organizer-name">HARSHITA SINHA</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="jsnontech.jpg" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">JS Non TECH</div>
+                    <div class="organizer-name">ADARSH RANJAN</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="Treasure.jpg" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">TREASURER</div>
+                    <div class="organizer-name">BISHNU CHATTERJEE</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="techhead.jpg" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">TECH HEAD</div>
+                    <div class="organizer-name">ADI NATH BHAWANI</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="programhead.jpg" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">Program HEAD</div>
+                    <div class="organizer-name">ARYAN RAJ</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="images43.png" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">Program HEAD</div>
+                    <div class="organizer-name">MANISH KUMAR</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="Adminstrativehead.jpg" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">Adminstrative Head</div>
+                    <div class="organizer-name">MOHIT KUMAR SINGH</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="images43.png" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">Adminstrative Head</div>
+                    <div class="organizer-name">SHUBHAM PRASAD</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="managementhead.jpg" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">Management Head</div>
+                    <div class="organizer-name">BHUMIKA SINGH</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="managementhead2.jpg" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">Management Head</div>
+                    <div class="organizer-name">PRASOON KUMAR</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="mediahead.jpg" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">MEDIA HEAD</div>
+                    <div class="organizer-name">SUPREETA ROY</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="mediahead2.jpg" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">MEDIA HEAD</div>
+                    <div class="organizer-name">SANDEEP JHA</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="pr.jpg" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">PR HEAD</div>
+                    <div class="organizer-name">UTSAV RAJ</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="pr2.jpg" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">PR HEAD</div>
+                    <div class="organizer-name">ASHINA THAKUR</div>
+                </div>
+            </div>
+            <div class="organizer-card">
+                <img src="membershiphead.jpg" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">MEMBERSHIP HEAD</div>
+                    <div class="organizer-name">SUSHMA KUMARI</div>
+                </div>
+            </div>
+
+            <div class="organizer-card">
+                <img src="membershiphead2.jpg" alt="Mulesoft Salesforce" />
+                <div class="organizer-info">
+                    <div class="organizer-company">MEMBERSHIP HEAD</div>
+                    <div class="organizer-name">ASHISH KUMAR</div>
+                </div>
+            </div>
+
+        </div>
+        <button class="glow-btn"><span>SEE ALL TaruGuardians ALUMINI&rarr;</span></button>
+    </section>
+
+    <footer class="footer">
+        <div style="text-align: center; margin: 20px 0;">
+            <img
+                    src="circlelogotaru.png"
+                    alt="TaruGuardians"
+                    style="width: 120px; height: auto; display: block; margin: 0 auto 10px auto;"
+            />
+            <h3  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-weight: 700; margin: 0;">
+            (Turn Passion Into Purpose)
+            </h3>
+        </div>
+        <div class="footer-content">
+            <div class="footer-section about">
+
+                <span style="font-size: 2.5rem;"></span>
+
+                <h2>TaruGuardians</h2>
+                <p>
+                    𝔄𝔰 𝔱𝔯𝔢𝔢𝔰 𝔤𝔯𝔬𝔴 𝔴𝔦𝔱𝔥 𝔡𝔢𝔢𝔭 𝔯𝔬𝔬𝔱𝔰, 𝔴𝔢 𝔤𝔯𝔬𝔴 𝔴𝔦𝔱𝔥 𝔡𝔢𝔢𝔭 𝔱𝔢𝔠𝔥. 𝔉𝔯𝔬𝔪 𝔰𝔢𝔢𝔡𝔰 𝔬𝔣 𝔠𝔬𝔡𝔢 𝔱𝔬 𝔠𝔞𝔫𝔬𝔭𝔦𝔢𝔰 𝔬𝔣 𝔠𝔥𝔞𝔫𝔤𝔢 — 𝔟𝔲𝔦𝔩𝔡𝔦𝔫𝔤 𝔞 𝔤𝔯𝔢𝔢𝔫𝔢𝔯, 𝔰𝔪𝔞𝔯𝔱𝔢𝔯 𝔣𝔲𝔱𝔲𝔯𝔢.
+
+                </p>
+                <p>
+                    (𝚁𝙾𝙾𝚃𝙴𝙳 𝙸𝙽 𝙽𝙰𝚃𝚄𝚁𝙴, 𝙳𝚁𝙸𝚅𝙴𝙽 𝙱𝚈 𝚃𝙴𝙲𝙷)
+                </p>
+            </div>
+            <div class="footer-section">
+
+
+                <a href="#" class="footer-blog-btn">
+                    Our Blog
+                    <span class="arrow"></span>
+                </a>
+            </div>
+            <div class="footer-section contact">
+                <h3>Contact</h3>
+                <p>TaruGuardians@gmail.com</p>
+                <!--                <p>IIT Delhi, Hauz Khas, New Delhi-110016</p>-->
+            </div>
+            <div class="footer-section follow">
+                <!--                <h3>Follow Us</h3>-->
+                <div class="follow-us">
+                    <h3>Follow Us</h3>
+                    <!--                    <h3>Follow Us</h3>-->
+                    <div class="social-icons">
+                        <a href="youtube.webp" target="_blank" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                            <img
+                                    src="instag.png"
+                                    alt="TaruGuardians"
+                                    style="width: 30px; height: auto; display: block; margin: 0 auto 10px auto;"
+                            />
+                        </a>
+                        <a href="in" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            <img
+                                    src="linkden.png"
+                                    alt="TaruGuardians"
+                                    style="width: 30px; height: auto; display: block; margin: 0 auto 10px auto;"
+                            />
+                        </a>
+                        <a href="https://twitter.com/DevClubIITD" target="_blank" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                            <img
+                                    src="facebook.png"
+                                    alt="TaruGuardians"
+                                    style="width: 30px; height: auto; display: block; margin: 0 auto 10px auto;"
+                            />
+                        </a>
+                        <a href="linkden.png" target="_blank" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                            <img
+                                    src="youtube.webp"
+                                    alt="TaruGuardians"
+                                    style="width: 30px; height: auto; display: block; margin: 0 auto 10px auto;"
+                            />
+                        </a>
+                        <!--                        <a href="https://github.com/DevClubIITD" target="_blank" aria-label="GitHub">-->
+                        <!--                            <i class="fab fa-github"></i>-->
+                        <!--                            <img-->
+                        <!--                                    src="tarulogo.png"-->
+                        <!--                                    alt="TaruGuardians"-->
+                        <!--                                    style="width: 30px; height: auto; display: block; margin: 0 auto 10px auto;"-->
+                        <!--                            />-->
+                        <!--                        </a>-->
+
+
+                    </div>
+                    <p>𝓢𝓽𝓪𝔂 𝓾𝓹𝓭𝓪𝓽𝓮𝓭 𝔀𝓲𝓽𝓱 𝓸𝓾𝓻 𝓵𝓪𝓽𝓮𝓼𝓽 𝓹𝓸𝓼𝓽𝓼, 𝓮𝓿𝓮𝓷𝓽𝓼, 𝓪𝓷𝓭 𝓦𝓸𝓻𝓴𝓼𝓱𝓸𝓹𝓼!</p>
+                </div>
+
+
+                <!--                <p>Stay updated with our latest news, events, and projects!</p>-->
+                <!--                <div class="footer-social-icons">-->
+                <!--                    <a href="#"><i class="fab fa-youtube"></i></a>-->
+                <!--                    <a href="#"><i class="fab fa-instagram"></i></a>-->
+                <!--                    <a href="#"><i class="fab fa-twitter"></i></a>-->
+                <!--                    <a href="#"><i class="fab fa-linkedin"></i></a>-->
+                <!--                    <a href="#"><i class="fab fa-github"></i></a>-->
+                <!--                </div>-->
+            </div>
+        </div>
+        <hr>
+        <div class="footer-bottom">
+            <p>© 2025 TaruGuardians. All rights reserved.</p>
+            <!--            <p>Made with <span style="color: #e25555;">♥</span> by DevClub IITD</p>-->
+        </div>
+    </footer>
+
+
+
+</section>
+
+<!-- No About Us or other sections below this -->
+
+<!-- --- JavaScript --- -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const nonTechBtn = document.getElementById("nonTechBtn");
+        // Blog button redirection
+        nonTechBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            // Replace this with your actual blog URL
+            window.location.href = "https://yourblogurl.com";
+        });
+
+        // Highlight active section in navbar
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".navbar-links a");
+        window.addEventListener("scroll", () => {
+            let currentSection = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 200;
+                if (scrollY >= sectionTop) {
+                    currentSection = section.getAttribute("id");
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(currentSection)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const techWheel = document.getElementById('techWheel');
+        const webDevText = document.getElementById('webDevText');
+
+        const techItems = [
+            {
+                id: 'competitive',
+                name: 'Web Developement',
+                desc: 'The Competitive Coding Wing empowers students to improve their problem-solving skills through contests, practice sessions, and peer learning.'
+            },
+            {
+                id: 'design',
+                name: 'Graphics Designing',
+                desc: 'The Design Wing introduces students to UI/UX and graphic design using tools like Figma, promoting creative thinking and aesthetics.'
+            },
+            {
+                id: 'web',
+                name: 'Photographer',
+                desc: 'The aim of Web Development Wing is to create awareness about Web Development in the college. The Wing does this by organizing workshops and projects to teach students how to build efficient websites. During OD, members help others work on exciting projects using their skills & teamwork.'
+            },
+            {
+                id: 'ai',
+                name: 'AI/ML',
+                desc: 'The AI/ML Wing introduces students to the world of machine learning and artificial intelligence through real-world projects and sessions.'
+            },
+            {
+                id: 'cyber',
+                name: 'Web Developement',
+                desc: 'The aim of Web Development Wing is to create awareness about Web Development in the college. The Wing does this by organizing workshops and projects to teach students how to build efficient websites. During OD, members help others work on exciting projects using their skills & teamwork'
+            },
+            {
+                id: 'app',
+                name: 'App Development',
+                desc: 'The App Development Wing focuses on building Android and iOS apps through training in platforms like Flutter and native technologies.'
+            },
+            {
+                id: 'blockchain',
+                name: 'Content Writer',
+                desc: 'The Blockchain Wing explores decentralized technology and cryptocurrencies, offering workshops on building smart contracts and dApps.'
+            },
+            {
+                id: 'foss',
+                name: 'Video Editing',
+                desc: 'The FOSS Wing promotes the use of Free and Open Source Software and contributes to open-source projects via GitHub, Hacktoberfest, etc.'
+            }
+        ];
+
+        let rotation = 0;
+        const techItemElements = [];
+
+        techItems.forEach((item, index) => {
+            const techItem = document.createElement('div');
+            techItem.className = 'tech-item';
+            techItem.dataset.id = item.id;
+
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+
+            const span = document.createElement('span');
+            span.textContent = item.name;
+
+            techItem.appendChild(dot);
+            techItem.appendChild(span);
+            techWheel.appendChild(techItem);
+
+            techItemElements.push({
+                element: techItem,
+                angle: index * (360 / techItems.length),
+                data: item
+            });
+        });
+
+        function updateWheel() {
+            techWheel.style.transform = `rotate(${rotation}deg)`;
+
+            techItemElements.forEach(({element, angle, data}) => {
+                const currentAngle = angle + rotation;
+                element.style.transform = `rotate(${currentAngle}deg) translateX(310px) rotate(${-currentAngle}deg)`;
+
+                // Show description when the item is at the right (centered)
+                const normalized = (currentAngle + 90) % 360;
+                if (normalized > 265 && normalized < 275) {
+                    webDevText.innerHTML = `<strong>${data.name} Wing</strong><br>${data.desc}<br><a class="read-more" href="#">...Read More</a>`;
+                }
+            });
+        }
+
+        let lastMouseX = null;
+
+        techWheel.addEventListener('mousemove', (e) => {
+            if (lastMouseX !== null) {
+                const deltaX = e.clientX - lastMouseX;
+                rotation += deltaX * 0.2;
+                updateWheel();
+            }
+            lastMouseX = e.clientX;
+        });
+
+        techWheel.addEventListener('mouseleave', () => {
+            lastMouseX = null;
+        });
+
+        updateWheel();
+    });
+
+    const wheel = document.getElementById('techWheel');
+    if (wheel) {
+        wheel.addEventListener('click', () => {
+            wheel.classList.toggle('rotated');
+        });
+    }
+
+    (function () {
+        // Adjust selector if needed
+        // Get the Tech Tools section
+        const techToolsSection = document.getElementById('tech-tools');
+
+        // Option 1: On hover (for desktop)
+        techToolsSection.addEventListener('mouseenter', function() {
+            techToolsSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        const wheelElement = document.querySelector('.tech-wheel');
+        const techWheelSection = wheelElement.closest('section') || wheelElement.parentElement;
+        let totalRotation = 0;
+        const fullRotationDegrees = 360;
+        let rotationComplete = false;
+        const rotationSensitivity = 0.1; // Adjust for scroll feel
+
+        // Find the next section after the wheel
+        function scrollToNextSection() {
+            // Find the next sibling section
+            let next = techWheelSection.nextElementSibling;
+            while (next && next.tagName.toLowerCase() !== 'section') {
+                next = next.nextElementSibling;
+            }
+            if (next) {
+                next.scrollIntoView({behavior: 'smooth'});
+            }
+        }
+
+        // Only rotate on scroll, not on drag/touch
+        window.addEventListener('wheel', (event) => {
+            // Only if wheel is in viewport (optional, but recommended)
+            const rect = wheelElement.getBoundingClientRect();
+            const inView = rect.top < window.innerHeight && rect.bottom > 0;
+            if (!inView) return;
+
+            // Only pixel-based scroll (touchpad or smooth mouse wheel)
+            if (event.deltaMode === 0 && !rotationComplete) {
+                event.preventDefault();
+
+                totalRotation += event.deltaY * rotationSensitivity;
+                // Clamp rotation to not go backwards after completion
+                if (Math.abs(totalRotation) > fullRotationDegrees) {
+                    totalRotation = totalRotation > 0 ? fullRotationDegrees : -fullRotationDegrees;
+                }
+                wheelElement.style.transform = `rotate(${totalRotation}deg)`;
+
+                if (Math.abs(totalRotation) >= fullRotationDegrees && !rotationComplete) {
+                    rotationComplete = true;
+                    setTimeout(scrollToNextSection, 300); // Give a little time for the last rotation to finish
+                }
+            } else if (!rotationComplete) {
+                // Block all other scroll until rotation is done
+                event.preventDefault();
+            }
+        }, {passive: false});
+
+        // Optional: Prevent arrow keys, space, etc. from scrolling before rotation is done
+        window.addEventListener('keydown', function (e) {
+            if (!rotationComplete) {
+                // Prevent scrolling keys
+                if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '].includes(e.key)) {
+                    e.preventDefault();
+                }
+            }
+        });
+
+        // Prevent touchmove (one finger) from scrolling
+        window.addEventListener('touchmove', function (e) {
+            if (!rotationComplete) e.preventDefault();
+        }, {passive: false});
+
+        // Optional: Reset wheel if user scrolls back up to this section
+        window.addEventListener('scroll', function () {
+            const rect = wheelElement.getBoundingClientRect();
+            if (rect.top >= 0 && rect.bottom <= window.innerHeight) {
+                if (rotationComplete) {
+                    // Uncomment below if you want to allow re-rotating
+                    // rotationComplete = false;
+                    // totalRotation = 0;
+                    // wheelElement.style.transform = `rotate(0deg)`;
+                }
+            }
+        });
+    })();
+
+
+    (function() {
+        const wheelElement = document.querySelector('.tech-wheel');
+        const techWheelSection = wheelElement.closest('section') || wheelElement.parentElement;
+        let totalRotation = 0;
+        const fullRotationDegrees = 360;
+        let rotationComplete = false;
+        const rotationSensitivity = 0.15; // Lower value for slower rotation
+
+        // Find the next section after the wheel
+        function scrollToNextSection() {
+            let next = techWheelSection.nextElementSibling;
+            while (next && next.tagName.toLowerCase() !== 'section') {
+                next = next.nextElementSibling;
+            }
+            if (next) {
+                next.scrollIntoView({behavior: 'smooth'});
+            }
+        }
+
+        window.addEventListener('wheel', (event) => {
+            // Only if wheel is in viewport (optional, but recommended)
+            const rect = wheelElement.getBoundingClientRect();
+            const inView = rect.top < window.innerHeight && rect.bottom > 0;
+            if (!inView) return;
+
+            if (event.deltaMode === 0 && !rotationComplete) {
+                event.preventDefault();
+
+                totalRotation += event.deltaY * rotationSensitivity;
+                if (Math.abs(totalRotation) > fullRotationDegrees) {
+                    totalRotation = totalRotation > 0 ? fullRotationDegrees : -fullRotationDegrees;
+                }
+                wheelElement.style.transform = `rotate(${totalRotation}deg)`;
+
+                if (Math.abs(totalRotation) >= fullRotationDegrees && !rotationComplete) {
+                    rotationComplete = true;
+                    setTimeout(scrollToNextSection, 300);
+                }
+            } else if (!rotationComplete) {
+                event.preventDefault();
+            }
+        }, {passive: false});
+
+        // Block keyboard scroll before rotation is done
+        window.addEventListener('keydown', function(e) {
+            if (!rotationComplete) {
+                if (['ArrowDown','ArrowUp','PageDown','PageUp',' '].includes(e.key)) {
+                    e.preventDefault();
+                }
+            }
+        });
+
+        // Block touch scroll before rotation is done
+        window.addEventListener('touchmove', function(e) {
+            if (!rotationComplete) e.preventDefault();
+        }, {passive: false});
+    })();
+
+
+</script>
+
+</script>
+</body>
+</html>
+

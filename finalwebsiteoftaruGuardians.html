@@ -1,0 +1,3550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taru Website</title>
+    <!-- Google Fonts for Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 80px 0 0 0; /* space for sticky navbar */
+            font-family: 'Inter', Arial, sans-serif;
+            /* Removed background-color: #ffffff */
+        }
+
+        #home {
+            background-color: #ffffff; /* White background only for home section */
+        }
+        .header {
+            height: 5px !important;
+            min-height: 1px !important;
+            margin: 10px !important;
+            padding: 10px !important;
+            background: none !important;
+            border: 2px !important;
+        }
+
+        /* === Modern Navbar with watery glass effect === */
+        header.modern-navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0;
+            background: linear-gradient(
+                    270deg,
+                    rgba(255, 255, 255, 0.15),
+                    rgba(255, 255, 255, 0.05),
+                    rgba(255, 255, 255, 0.15)
+            );
+            background-size: 600% 600%;
+            animation: waterFlow 15s ease infinite;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            font-family: 'Inter', sans-serif;
+            color: #222;
+        }
+        @keyframes waterFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .navbar-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 40px;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Arrow styles */
+        .logo-arrow {
+            font-size: 38px;
+            font-weight: bold;
+            color: #3b82f6;
+            margin: 0 10px;
+            user-select: none;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            /* Make sure arrows are vertically centered with logo */
+        }
+        .logo-arrow.left {
+            animation: arrowUpDownA 2.2s ease-in-out infinite;
+        }
+        .logo-arrow.right {
+            animation: arrowUpDownB 2.2s ease-in-out infinite;
+        }
+
+        /* Opposite up/down animation for arrows */
+        @keyframes arrowUpDownA {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-12px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(12px); }
+            100% { transform: translateY(0); }
+        }
+        @keyframes arrowUpDownB {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(12px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        .navbar-logo img {
+            height: 40px;
+            margin: 0 12px;
+            animation: upDownLogo 2.2s ease-in-out infinite;
+        }
+        @keyframes upDownLogo {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-8px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(8px); }
+            100% { transform: translateY(0); }
+        }
+        .navbar-logo span {
+            font-size: 20px;
+            font-weight: 600;
+            color: #222;
+            margin-left: 8px;
+        }
+
+        .navbar-center {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 30px;
+        }
+        .navbar-links a {
+            color: #222;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .navbar-links a.active,
+        .navbar-links a:hover {
+            background-color: #a41034;
+            color: #fff;
+        }
+        .blog-section {
+            background: #393f46;
+            padding: 28px 0 32px 0;
+            text-align: center;
+        }
+
+        .blog-title {
+            color: #fff;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .blog-cards {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .blog-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.11);
+            width: 270px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .blog-card:hover {
+            transform: translateY(-4px) scale(1.015);
+            box-shadow: 0 8px 28px rgba(59,130,246,0.13);
+        }
+        .blog-card img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            background: #e5e7eb;
+        }
+        .blog-card-content {
+            padding: 14px 12px 0 12px;
+            flex: 1;
+            text-align: left;
+        }
+        .blog-card-heading {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #111827;
+        }
+        .blog-card-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 6px;
+        }
+        .blog-card-desc {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+        .blog-card-footer {
+            border-top: 1px solid #e5e7eb;
+            padding: 8px 0 8px 12px;
+            background: #f9fafb;
+            text-align: left;
+        }
+        .blog-card-link {
+            display: inline-flex;
+            align-items: center;
+            color: #3b82f6;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+        .blog-card-link:hover {
+            color: #1e40af;
+        }
+        .blog-see-more {
+            margin-top: 0;
+        }
+        .blog-see-more-btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 9px 32px;
+            text-decoration: none;
+            transition: background 0.2s;
+            box-shadow: 0 2px 12px rgba(59,130,246,0.12);
+        }
+        .blog-see-more-btn:hover {
+            background: #1e40af;
+        }
+        @media (max-width: 900px) {
+            .blog-cards {
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .blog-title {
+                font-size: 24px;
+            }
+            .blog-card {
+                width: 98vw;
+                max-width: 320px;
+            }
+        }
+
+        /* --- Animated Glowing Blog Button --- */
+        .navbar-blog-btn {
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(90deg, #0a1b4c 0%, #1e2761 60%, #162d6e 100%);
+            color: #fff !important;
+            font-weight: 600;
+            border: none;
+            border-radius: 28px;
+            padding: 12px 34px;
+            font-size: 17px;
+            margin-left: 24px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 2px 8px rgba(59,130,246,0.08);
+            transition: background 0.2s, color 0.2s, box-shadow 0.3s;
+            outline: none;
+        }
+
+        .navbar-blog-btn::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 80%;
+            pointer-events: none;
+            transform: translateY(-50%);
+            background:
+                    radial-gradient(circle at var(--glow-x, 20%) 50%, rgba(59,130,246,0.38) 0%, rgba(59,130,246,0.18) 35%, transparent 70%);
+            opacity: 1;
+            filter: blur(2px);
+            z-index: -1;
+            transition: background 0.3s;
+            animation: blog-glow-move 3.5s linear infinite;
+        }
+
+        .navbar-blog-btn:hover, .navbar-blog-btn:focus {
+            background: linear-gradient(90deg, #1e2761 0%, #3b82f6 100%);
+            color: #fff !important;
+            box-shadow:
+                    0 0 20px 8px #2563eb,
+                    0 0 48px 16px rgba(59,130,246,0.3);
+        }
+        .navbar-blog-btn:hover::before, .navbar-blog-btn:focus::before {
+            background:
+                    radial-gradient(circle at var(--glow-x, 80%) 50%, rgba(59,130,246,0.7) 0%, rgba(59,130,246,0.35) 35%, transparent 70%);
+            animation: blog-glow-move-hover 1.2s linear infinite;
+            opacity: 1;
+            filter: blur(4px);
+        }
+        .glow-viewall-btn {
+            position: relative;
+            display: inline-block;
+            padding: 12px 38px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            background: #000;
+            border: none;
+            border-radius: 28px;
+            text-decoration: none;
+            overflow: hidden;
+            letter-spacing: 1.5px;
+            z-index: 1;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.13);
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .glow-viewall-btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 80%;
+            pointer-events: none;
+            transform: translateY(-50%);
+            background:
+                    radial-gradient(circle at var(--glow-x, 20%) 50%, #1a48ff 0%, rgba(26,72,255,0.2) 30%, transparent 70%);
+            opacity: 0.7;
+            filter: blur(6px);
+            z-index: -1;
+            animation: glow-move 2.5s linear infinite;
+        }
+
+        @keyframes glow-move {
+            0%   { --glow-x: 15%; }
+            20%  { --glow-x: 30%; }
+            40%  { --glow-x: 50%; }
+            60%  { --glow-x: 70%; }
+            80%  { --glow-x: 90%; }
+            100% { --glow-x: 15%; }
+        }
+
+        .glow-viewall-btn:hover, .glow-viewall-btn:focus {
+            background: #111;
+            color: #ffe066;
+            box-shadow: 0 0 20px 8px #2563eb, 0 0 48px 16px rgba(59,130,246,0.3);
+        }
+
+        @keyframes blog-glow-move {
+            0%   { --glow-x: 15%; }
+            20%  { --glow-x: 30%; }
+            40%  { --glow-x: 50%; }
+            60%  { --glow-x: 70%; }
+            80%  { --glow-x: 90%; }
+            100% { --glow-x: 15%; }
+        }
+        @keyframes blog-glow-move-hover {
+            0%   { --glow-x: 80%; }
+            50%  { --glow-x: 20%; }
+            100% { --glow-x: 80%; }
+        }
+        .overhyped-section {
+            background: #000;
+            padding: 48px 0 48px 0;
+            text-align: center;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+        .overhyped-title {
+            color: #ffe066;
+            font-size: 60px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 0px;
+            font-family: 'Inter', Arial, sans-serif;
+            text-shadow: 0 2px 16px #a41034, 0 0 2px #ffe066;
+        }
+
+        .events-title {
+            color: #fff;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .events-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .event-card {
+            background: #222;
+            background-size: cover;
+            background-position: center;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.23);
+            width: 340px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 28px 24px 24px 24px;
+            position: relative;
+            color: #fff;
+            transition: transform 0.18s, box-shadow 0.18s;
+            overflow: hidden;
+        }
+
+        .event-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,rgba(10,10,19,0.12) 0%,rgba(10,10,19,0.85) 80%);
+            z-index: 0;
+        }
+
+        .event-date {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffe066;
+            margin-bottom: 8px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .event-title {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            z-index: 1;
+            position: relative;
+            text-shadow: 0 2px 10px #111;
+        }
+
+        .event-desc {
+            font-size: 15px;
+            color: #e5e7eb;
+            z-index: 1;
+            position: relative;
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px) scale(1.025);
+            box-shadow: 0 8px 36px #ffe06644, 0 8px 32px rgba(59,130,246,0.13);
+        }
+
+        .events-viewall {
+            margin-top: 0;
+        }
+
+        .events-viewall-btn {
+            display: inline-block;
+            background: #ffe066;
+            color: #0a0a13;
+            font-size: 18px;
+            font-weight: 800;
+            border-radius: 10px;
+            padding: 12px 38px;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+            box-shadow: 0 2px 12px rgba(255,224,102,0.13);
+            letter-spacing: 1.5px;
+            margin-top: 8px;
+        }
+
+        .events-viewall-btn:hover {
+            background: #fff6cc;
+            color: #a41034;
+        }
+        /* --- TECH WHEEL SECTION --- */
+        .circle-mask-right {
+            width: 250px;   /* Half of the wheel's diameter */
+            height: 500px;  /* Full wheel diameter */
+            overflow: hidden;
+            position: relative;
+            border-radius: 0 250px 250px 0 / 0 500px 500px 0;
+            /* Show only the right half */
+            background: #181823;
+            border-right: 1.5px solid #393f46;
+            margin-right: 40px;
+        }
+
+        .tech-wheel {
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            border: 1.5px solid #393f46;
+            position: absolute;
+            top: 0;
+            left: -250px; /* Shift wheel left so only right half is visible */
+            background: transparent;
+            transition: transform 1s cubic-bezier(.4,2,.6,1);
+            cursor: pointer;
+        }
+
+        .tech-wheel.rotated {
+            transform: rotate(120deg);
+        }
+
+        .tech-label {
+            position: absolute;
+            color: #ffe066;
+            font-size: 18px;
+            font-weight: 500;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .label-blockchain { top: 20px; left: 300px; }
+        .label-foss { top: 90px; left: 420px; }
+        .label-competitive { top: 220px; left: 480px; }
+        .label-design { top: 350px; left: 420px; }
+        .label-webdev { top: 460px; left: 300px; }
+
+        .tech-text-content {
+            margin-left: 40px;
+            max-width: 400px;
+            color: #ffe066;
+        }
+
+        .tech-text-content h1 {
+            font-size: 60px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin: 0 0 40px 0;
+            color: #ffe066;
+        }
+
+        .tech-text-content b {
+            font-size: 20px;
+            color: #ffe066;
+        }
+
+        .tech-text-content p {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #fff;
+        }
+
+        .read-more {
+            color: #ffe066;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .events-grid {
+                flex-direction: column;
+                align-items: center;
+                gap: 18px;
+            }
+            .event-card {
+                width: 98vw;
+                max-width: 350px;
+            }
+            .overhyped-title {
+                font-size: 38px;
+            }
+            .events-title {
+                font-size: 21px;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .navbar-container {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 10px 10px;
+            }
+            .navbar-center {
+                justify-content: flex-start;
+                margin-top: 8px;
+            }
+            .navbar-links {
+                gap: 12px;
+            }
+            .navbar-blog-btn {
+                margin-left: 0;
+                margin-top: 8px;
+                align-self: flex-end;
+            }
+            .logo-arrow {
+                font-size: 28px;
+                margin: 0 4px;
+            }
+            .navbar-logo img {
+                height: 32px;
+                margin: 0 6px;
+            }
+            .navbar-logo span {
+                font-size: 16px;
+            }
+        }
+
+        /* --- Home Section and content styles --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        .logo-img {
+            width: 120px;
+            height: auto;
+        }
+        .logo-text {
+            margin-left: 10px;
+        }
+        .logo-text h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .logo-text p {
+            margin: 0;
+            font-size: 14px;
+            color: #555;
+        }
+        .content-section {
+            padding: 40px;
+            text-align: center;
+            min-height: 600px;
+        }
+        .main-content {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .center-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .center-text h2 {
+            color: #a41034;
+            font-size: 24px;
+            font-weight: normal;
+            margin-bottom: 0;
+        }
+        .center-text h1 {
+            color: #a41034;
+            font-size: 80px;
+            margin: 0;
+            line-height: 1;
+        }
+        .center-text p {
+            color: #a41034;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        .image-container {
+            position: absolute;
+        }
+        .img1 { top: 30%; left: 10%; width: 150px; height: 150px; border-radius: 50%; overflow: hidden; }
+        .img2 { top: 15%; left: 30%; width: 180px; height: 120px; border-radius: 10px; overflow: hidden; }
+        .img3 { top: 30%; right: 10%; width: 180px; height: 180px; border-radius: 50%; overflow: hidden; }
+        .img4 { bottom: 20%; left: 8%; width: 180px; height: 120px; transform: perspective(500px) rotateX(5deg); overflow: hidden; }
+        .img5 { bottom: 15%; left: 35%; width: 150px; height: 150px; border-radius: 10px; overflow: hidden; }
+        .img6 { bottom: 20%; right: 25%; width: 180px; height: 160px; border-radius: 40% 60% 60% 40% / 60% 30% 70% 40%; overflow: hidden; }
+        .img7 { top: 60%; right: 10%; width: 180px; height: 120px; border-radius: 10px; overflow: hidden; }
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .roadmaps-section {
+            background: #000;
+            padding: 64px 0 100px 0;
+            text-align: center;
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+        }
+
+        .roadmaps-title {
+            font-size: 56px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 48px;
+            letter-spacing: 1.5px;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .roadmaps-cards {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 120px;
+            flex-wrap: nowrap;
+            position: relative;
+        }
+
+        .roadmap-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 410px;
+            min-height: 430px;
+            border-radius: 36px;
+            padding: 28px 18px 28px 18px;
+            text-decoration: none;
+            position: relative;
+            background: #231b2e;
+            box-shadow: 0 0 120px 20px #231b2ecc;
+            transition:
+                    box-shadow 0.4s cubic-bezier(.4,2,.3,1),
+                    background 0.4s cubic-bezier(.4,2,.3,1),
+                    transform 0.3s cubic-bezier(.4,2,.3,1),
+                    z-index 0.2s;
+            z-index: 1;
+        }
+
+        .roadmap-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            background: #e5e7eb;
+            box-shadow: 0 2px 14px #0007;
+        }
+
+        .roadmap-label {
+            color: #fff;
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 18px;
+            text-align: center;
+            font-family: 'Inter', Arial, sans-serif;
+            text-shadow: 0 2px 10px #000;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hover: glowing pink, comes in front, scales up */
+        .roadmap-card:hover, .roadmap-card:focus {
+            background: #ff69b4;
+            box-shadow: 0 0 180px 40px #ff69b4ee, 0 0 0 0 #0000;
+            z-index: 10;
+            transform: scale(1.04);
+        }
+
+        /* Responsive for smaller screens */
+        @media (max-width: 1100px) {
+            .roadmaps-cards {
+                gap: 36px;
+            }
+            .roadmap-card {
+                width: 320px;
+                min-height: 340px;
+                padding: 18px 10px 18px 10px;
+            }
+            .roadmap-card img {
+                height: 160px;
+            }
+            .roadmaps-title {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .roadmaps-cards {
+                flex-direction: column;
+                align-items: center;
+                gap: 36px;
+                flex-wrap: wrap;
+            }
+        }
+        .roadmaps-viewall {
+            text-align: center;
+            margin-top: 36px;
+            margin-bottom: 48px;
+        }
+
+        .glow-viewall-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 44px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #3b82f6;
+            background: transparent;
+            border: 2px solid #3b82f6;
+            border-radius: 32px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition:
+                    color 0.2s,
+                    background 0.2s,
+                    box-shadow 0.3s;
+            box-shadow: 0 0 18px 2px rgba(59,130,246,0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-viewall-btn .arrow {
+            font-size: 1.3em;
+            margin-left: 6px;
+            transition: transform 0.2s;
+        }
+
+        .glow-viewall-btn:hover, .glow-viewall-btn:focus {
+            background: #0a1b4c;
+            color: #fff;
+            box-shadow: 0 0 24px 4px #3b82f6cc;
+        }
+
+        .glow-viewall-btn:hover .arrow {
+            transform: translateX(6px);
+        }
+        .glow-viewall-btn {
+            position: relative;
+            display: inline-block;
+            padding: 12px 38px;
+            font-size: 18px;
+            font-weight: 800;
+            color: deepskyblue; /* Green text */
+            background: #000;
+            border: 2px solid deepskyblue; /* Green border */
+            border-radius: 28px;
+            text-decoration: none;
+            overflow: hidden;
+            letter-spacing: 1.5px;
+            z-index: 1;
+            box-shadow: 0 2px 12px rgba(16, 185, 129, 0.13); /* Green glow */
+            transition: color 0.2s, background 0.2s, border-color 0.2s;
+        }
+
+        .glow-viewall-btn .arrow {
+            font-size: 1.2em;
+            margin-left: 10px;
+            transition: transform 0.2s;
+            color: deepskyblue; /* Green arrow */
+        }
+
+        .glow-viewall-btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 80%;
+            pointer-events: none;
+            transform: translateY(-50%);
+            background:
+                    radial-gradient(circle at var(--glow-x, 20%) 50%, deepskyblue 0%, rgba(74,222,128,0.2) 30%, transparent 70%);
+            opacity: 0.7;
+            filter: blur(6px);
+            z-index: -1;
+            animation: glow-move 2.5s linear infinite;
+        }
+        .projects-section {
+            background: #080a13;
+            padding: 48px 0 48px 0;
+            text-align: center;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+        .projects-title {
+            color: #fff;
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 36px;
+            font-family: 'Inter', Arial, sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(280px, 1fr));
+            gap: 32px;
+            max-width: 1100px;
+            margin: 0 auto 36px auto;
+        }
+
+        .project-card {
+            background: rgba(24, 26, 38, 0.94);
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.23);
+            min-height: 210px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 28px 24px 24px 24px;
+            position: relative;
+            color: #fff;
+            transition: transform 0.18s, box-shadow 0.18s;
+            overflow: hidden;
+        }
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.025);
+            box-shadow: 0 8px 36px #3b82f644, 0 8px 32px rgba(59,130,246,0.13);
+        }
+        .project-content {
+            z-index: 1;
+            position: relative;
+        }
+        .project-name {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        .project-desc {
+            font-size: 15px;
+            color: #e5e7eb;
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+        .project-tags {
+            margin-bottom: 12px;
+        }
+        .tag {
+            display: inline-block;
+            background: #232a3a;
+            color: #7ec4fa;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 4px 12px;
+            margin-right: 6px;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+        .project-links {
+            margin-top: 8px;
+        }
+        .project-link {
+            display: inline-block;
+            color: #7ec4fa;
+            background: rgba(30, 144, 255, 0.07);
+            font-weight: 700;
+            font-size: 15px;
+            border-radius: 8px;
+            padding: 6px 18px;
+            text-decoration: none;
+            margin-right: 12px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .project-link:hover {
+            background: #1a48ff;
+            color: #fff;
+        }
+        .code-btn {
+            background: #d32f2f !important;
+            color: #fff !important;
+        }
+        .projects-viewall {
+            margin-top: 16px;
+        }
+        .glow-viewall-btn {
+            position: relative;
+            display: inline-block;
+            padding: 12px 38px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            background: #000;
+            border: none;
+            border-radius: 28px;
+            text-decoration: none;
+            overflow: hidden;
+            letter-spacing: 1.5px;
+            z-index: 1;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.13);
+            transition: color 0.2s, background 0.2s;
+        }
+        .glow-viewall-btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 80%;
+            pointer-events: none;
+            transform: translateY(-50%);
+            background: radial-gradient(circle at var(--glow-x, 20%) 50%, #1a48ff 0%, rgba(26,72,255,0.2) 30%, transparent 70%);
+            opacity: 0.7;
+            filter: blur(6px);
+            z-index: -1;
+            animation: glow-move 2.5s linear infinite;
+        }
+        @keyframes glow-move {
+            0%   { --glow-x: 15%; }
+            20%  { --glow-x: 30%; }
+            40%  { --glow-x: 50%; }
+            60%  { --glow-x: 70%; }
+            80%  { --glow-x: 90%; }
+            100% { --glow-x: 15%; }
+        }
+        .glow-viewall-btn:hover, .glow-viewall-btn:focus {
+            background: #111;
+            color: deepskyblue;
+            box-shadow: 0 0 20px 8px deepskyblue, 0 0 48px 16px rgba(59,130,246,0.3);
+        }
+        @media (max-width: 900px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .project-card {
+                width: 98vw;
+                max-width: 340px;
+                margin: 0 auto;
+            }
+        }
+
+        @keyframes glow-move {
+            0%   { --glow-x: 15%; }
+            20%  { --glow-x: 30%; }
+            40%  { --glow-x: 50%; }
+            60%  { --glow-x: 70%; }
+            80%  { --glow-x: 90%; }
+            100% { --glow-x: 15%; }
+        }
+
+        .glow-viewall-btn:hover, .glow-viewall-btn:focus {
+            background: #111;
+            color: #fff;
+            border-color: deepskyblue; /* Slightly deeper green on hover */
+            box-shadow: 0 0 20px 8px deepskyblue, 0 0 48px 16px rgba(16,185,145,0.3);
+        }
+
+        .glow-viewall-btn:hover .arrow {
+            color: #fff;
+            transform: translateX(8px);
+        }
+        .projects-section {
+            background: #080a13;
+            padding: 48px 0 48px 0;
+            text-align: center;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+        .projects-title {
+            color: #fff;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 36px;
+            font-family: 'Inter', Arial, sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 columns in one row */
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto 36px auto;
+        }
+
+        .project-card {
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            min-height: 280px; /* Taller height to match image */
+            height: 280px;
+            display: flex;
+            align-items: flex-end;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.23);
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+
+        @media (max-width: 1200px) {
+            .projects-grid {
+                max-width: 95vw;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .project-card {
+                width: 95vw;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        .team-organizers-section {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            background: #000;
+            padding: 64px 0 64px 0;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .team-organizers-title {
+            color: #fff;
+            font-size: 44px;
+            font-weight: 800;
+            margin-bottom: 48px;
+            font-family: 'Inter', Arial, sans-serif;
+            letter-spacing: 1.5px;
+        }
+
+        .team-organizers-container {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            gap: 36px;
+            max-width: 1700px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .organizer-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.13);
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            transition:
+                    transform 0.28s cubic-bezier(.4,2,.6,1),
+                    box-shadow 0.28s cubic-bezier(.4,2,.6,1),
+                    z-index 0.18s;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .organizer-card:hover,
+        .organizer-card:focus-within {
+            transform: scale(1.07) translateY(-18px);
+            box-shadow: 0 12px 36px #ffe06655, 0 8px 32px rgba(59,130,246,0.13), 0 0 0 4px #fff;
+            z-index: 10;
+        }
+
+        .organizer-card img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 16px 16px 0 0;
+            display: block;
+            background: #e5e7eb;
+        }
+
+        .organizer-info {
+            background: #fff;
+            padding: 18px 0 12px 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        .organizer-company {
+            font-size: 22px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 4px;
+        }
+
+        .organizer-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #757575;
+        }
+
+        @media (max-width: 1400px) {
+            .organizer-card {
+                width: 280px;
+            }
+            .team-organizers-title {
+                font-size: 32px;
+            }
+            .team-organizers-container {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .team-organizers-container {
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+            .organizer-card {
+                width: 320px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .team-organizers-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 18px;
+            }
+            .organizer-card {
+                width: 98vw;
+                max-width: 380px;
+                min-width: 0;
+            }
+        }
+        .team-organizers-section {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            background: #000;
+            padding: 64px 0 64px 0;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .navbar-links a.active,
+        .navbar-blog-btn.active {
+            background-color: #a41034 !important;
+            color: #fff !important;
+        }
+        section[id] {
+            min-height: 400px;
+        }
+        .team-organizers-title {
+            color: #fff;
+            font-size: 44px;
+            font-weight: 800;
+            margin-bottom: 48px;
+            font-family: 'Inter', Arial, sans-serif;
+            letter-spacing: 1.5px;
+        }
+
+        .team-organizers-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px; /* Increased from 24px to 40px to prevent hover overlap */
+            max-width: 1700px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .organizer-card {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.13);
+            width: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            overflow: hidden;
+            transition:
+                    transform 0.28s cubic-bezier(.4,2,.6,1),
+                    box-shadow 0.28s cubic-bezier(.4,2,.6,1),
+                    z-index 0.18s;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .organizer-card:hover,
+        .organizer-card:focus-within {
+            transform: scale(1.07) translateY(-18px);
+            box-shadow: 0 12px 36px #ffe06655, 0 8px 32px rgba(59,130,246,0.13), 0 0 0 4px #fff;
+            z-index: 10;
+        }
+
+        .organizer-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 16px 16px 0 0;
+            display: block;
+            background: #e5e7eb;
+        }
+
+        .organizer-info {
+            background: #fff;
+            padding: 14px 0 10px 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        .organizer-company {
+            font-size: 20px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 4px;
+        }
+
+        .organizer-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #757575;
+        }
+
+        @media (max-width: 1500px) {
+            .organizer-card {
+                width: 240px;
+            }
+            .team-organizers-title {
+                font-size: 32px;
+            }
+            .team-organizers-container {
+                gap: 32px; /* Increased from 18px to 32px */
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .organizer-card {
+                width: 44vw;
+                max-width: 280px;
+                min-width: 200px;
+            }
+            .team-organizers-container {
+                gap: 24px; /* Increased from 14px to 24px */
+            }
+        }
+
+        @media (max-width: 900px) {
+            .team-organizers-container {
+                gap: 16px; /* Increased from 10px to 16px */
+            }
+            .organizer-card {
+                width: 98vw;
+                max-width: 340px;
+                min-width: 0;
+            }
+        }
+
+        .glow-btn {
+            padding: 12px 40px;
+            margin: 70px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(90deg, dodgerblue 0%, deepskyblue 100%);
+            color: #fff;
+            font-size: 1.3rem;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow:
+                    0 0 10px dodgerblue,
+                    0 0 20px dodgerblue,
+                    0 0 30px dodgerblue;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: box-shadow 0.3s, background 0.3s;
+        }
+
+        .glow-btn::before {
+            content: "";
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 70%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(51, 102, 255, 0.15) 0%, transparent 80%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-btn:hover {
+            box-shadow:
+                    0 0 20px blue,
+                    0 0 40px dodgerblue,
+                    0 0 60px dodgerblue;
+            background: linear-gradient(90deg, dodgerblue 0%, deepskyblue 100%);
+        }
+
+        .glow-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .team-organizers-section {
+            background-color: #000000 !important; /* Black background */
+        }
+
+        .custom-footer {
+            background: #1A1A22 !important; /* Match with .footer */
+            color: #fff;
+            padding: 24px 0 18px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Inter', Arial, sans-serif;
+            font-size: 15px;
+            position: relative;
+            width: 100vw;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            border-top: 1px solid #222;
+            z-index: 10;
+            min-height: 48px;
+        }
+
+        /* YE EXTRA GLOW FALLING POSTER KA BORDER COLOUR CHANGE KRNE KE LIYE ADD KIYA HAI . ESKA YE RIGHT POSITION NAHI HAI
+        */
+        .falling-poster-card {
+            border: 2px solid transparent; /* Start transparent for border animation */
+            animation: borderAnim 4s linear infinite; /* Apply the border animation */
+        }
+
+        /* Continuous border animation */
+        @keyframes borderAnim {
+            0% {
+                border-color: #2563eb; /* Blue at start */
+            }
+            50% {
+                border-color: #ffe066; /* Yellow at midpoint */
+            }
+            100% {
+                border-color: #2563eb; /* Back to blue at end */
+            }
+        }
+        /* YE BAS YAHI TAK HI HAI ESKE BAAD FALLING POSTER KA BORDER ANIMATION KA CODE NAHI HAI kyuki maine add kiya hai extra , falling poster ka
+        Css aur niche hai code uska, yha par bas border colour change krne ke liye kiya hai */
+
+        .footer-left {
+            margin-left: 60px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: #fff;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+        .footer-link:hover {
+            color: #ffe066;
+        }
+
+        .footer-dev {
+            color: #bbb;
+            font-size: 14px;
+            margin-left: 8px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-right: 60px;
+        }
+
+        .footer-social-icon {
+            display: inline-flex;
+            width: 36px;
+            height: 36px;
+            background: #23232b;
+            border-radius: 8px;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .footer-social-icon:hover {
+            background: #ffe066;
+        }
+        .footer-social-icon img {
+            width: 20px;
+            height: 20px;
+            filter: invert(1);
+            transition: filter 0.2s;
+        }
+        .footer-social-icon:hover img {
+            filter: invert(0) brightness(0) sepia(1) hue-rotate(320deg) saturate(5);
+        }
+
+        .footer-scrolltop {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            background: #23232b;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            width: 38px;
+            height: 38px;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.13);
+            transition: background 0.2s, color 0.2s;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .footer-scrolltop:hover {
+            background: #ffe066;
+            color: #222;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 700px) {
+            .custom-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px 12px 16px 12px;
+            }
+            .footer-left, .footer-social {
+                margin: 0 0 10px 0;
+            }
+            .footer-social {
+                margin-bottom: 0;
+            }
+        }
+        .footer {
+            width: 100vw;
+            background: #0c0c0c;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            padding: 40px 0 0 0;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .footer-section {
+            flex: 1 1 200px;
+            margin: 20px 10px;
+            min-width: 180px;
+        }
+
+        .footer-section h2, .footer-section h3 {
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        .footer-section.about p {
+            margin: 10px 0 0 0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .footer-section.links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-section.links li {
+            margin: 8px 0;
+        }
+
+        .footer-section.links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-section.links a:hover {
+            color: #e25555;
+        }
+
+        .footer-section.contact p {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        .footer-social-icons a {
+            color: #fff;
+            margin-right: 12px;
+            font-size: 22px;
+            transition: color 0.2s;
+        }
+        .alumni-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .alumni-title {
+            color: #ffe066;
+            font-size: 44px; /* Approximately 1 inch tall at standard DPI */
+            font-weight: 800;
+            margin-bottom: 48px;
+            font-family: 'Inter', Arial, sans-serif;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .alumni-row {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .alumni-card {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.13);
+            width: 240px; /* Adjusted to fit 5 cards */
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            overflow: hidden;
+            transition:
+                    transform 0.28s cubic-bezier(.4,2,.6,1),
+                    box-shadow 0.28s cubic-bezier(.4,2,.6,1),
+                    z-index 0.18s;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .alumni-card:hover,
+        .alumni-card:focus-within {
+            transform: scale(1.07) translateY(-18px);
+            box-shadow: 0 12px 36px #ffe06655, 0 8px 32px rgba(59,130,246,0.13), 0 0 0 4px #fff;
+            z-index: 10;
+        }
+
+        .alumni-card img {
+            width: 100%;
+            height: 200px; /* Adjusted for proportion */
+            object-fit: cover;
+            border-radius: 16px 16px 0 0;
+            display: block;
+            background: #e5e7eb;
+        }
+
+        .alumni-info {
+            background: #fff;
+            padding: 14px 0 10px 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        .alumni-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 4px;
+        }
+
+        .alumni-role {
+            font-size: 13px;
+            font-weight: 500;
+            color: #757575;
+            margin-bottom: 4px;
+        }
+
+        .alumni-batch {
+            font-size: 11px;
+            font-weight: 400;
+            color: #a41034;
+        }
+
+        @media (max-width: 1400px) {
+            .alumni-card {
+                width: 220px;
+            }
+            .alumni-row {
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .organizer-card,
+            .alumni-card {
+                width: 200px;
+            }
+            .team-organizers-row,
+            .alumni-row {
+                gap: 20px;
+            }
+            .alumni-card img,
+            .organizer-card img {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .team-organizers-row,
+            .alumni-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+            }
+            .organizer-card,
+            .alumni-card {
+                width: 98vw;
+                max-width: 340px;
+                min-width: 0;
+            }
+            .organizers-title,
+            .alumni-title {
+                font-size: 32px;
+            }
+        }
+        .footer-social-icons a:hover {
+            color: #e25555;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #333;
+            margin: 20px 0 0 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 15px 0 10px 0;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        @media (max-width: 900px) {
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-section {
+                margin: 15px 0;
+                min-width: unset;
+            }
+        }
+        .footer-bottom {
+            text-align: center;
+            color: #aaa;
+            font-size: 0.97em;
+            padding-bottom: 20px;
+        }
+        .footer-bottom span {
+            color: #e25555;
+            font-size: 1.1em;
+            vertical-align: middle;
+            margin: 0 2px;
+        }
+        @media (max-width: 900px) {
+            .footer-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+            }
+            .footer-section {
+                min-width: 0;
+                width: 100%;
+                margin-bottom: 24px;
+            }
+            .footer-hr {
+                width: 100%;
+            }
+        }
+        .footer-blog-btn {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 18px;
+            padding: 10px 26px;
+            border: 1.5px solid #6ea8fe;
+            border-radius: 28px;
+            background: transparent;
+            color: #6ea8fe;
+            font-size: 1.08em;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+            cursor: pointer;
+        }
+        .footer-blog-btn:hover {
+            background: #6ea8fe;
+            color: #fff;
+        }
+        .footer-blog-btn .arrow {
+            margin-left: 10px;
+            font-size: 1.2em;
+            transition: transform 0.2s;
+        }
+        .footer-blog-btn:hover .arrow {
+            transform: translateX(4px);
+        }
+        .follow-us {
+            color: #fff;
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px 0;
+        }
+
+        .follow-us h3 {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            color: #fff;
+            font-size: 28px;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .social-icons a:hover {
+            color: #e25555;
+            text-shadow:
+                    0 0 5px #e25555,
+                    0 0 10px #e25555,
+                    0 0 20px #e25555,
+                    0 0 30px #e25555;
+        }
+        .falling-poster-card {
+            position: absolute;
+            left: 56%;
+            top: 0px; /* Directly below navbar (80px high) */
+            transform: translateX(-50%);
+            width: 350px;
+            background: #181823;
+            border-radius: 22px;
+            box-shadow: 0 8px 32px rgba(59,130,246,0.19);
+            border: 2px solid transparent; /* Start transparent for border animation */
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            z-index: 101;
+            opacity: 0;
+
+            /* Chain animations:
+               1. fallDown 2s forwards
+               2. vibrate 10s forwards (starts after 2s)
+               3. moveLeftRight 10s forwards (starts after 12s)
+               4. borderAnim infinite linear (runs always)
+            */
+            animation:
+                    fallDown 2s cubic-bezier(.7,1.5,.7,1) forwards,
+                    vibrate 10s ease-in-out forwards 2s,
+                    moveLeftRight 10s ease-in-out forwards 12s,
+                    borderAnim 4s linear infinite;
+        }
+
+        /* Poster image and description styles remain unchanged */
+        .poster-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 18px 18px 0 0;
+            display: block;
+        }
+
+        .poster-desc {
+            background: #fff;
+            border-radius: 0 0 18px 18px;
+            padding: 22px 24px 18px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .desc-text {
+            color: #222;
+            font-size: 1.08rem;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            font-family: inherit;
+        }
+
+        .desc-btns {
+            display: flex;
+            gap: 14px;
+        }
+
+        .desc-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: #fff;
+            font-size: 1.08rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 28px;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+            box-shadow: 0 2px 12px rgba(59,130,246,0.12);
+            cursor: pointer;
+        }
+        .desc-btn:hover {
+            background: #1e40af;
+            color: #ffe066;
+        }
+        .desc-btn.secondary {
+            background: #fff;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+        .desc-btn.secondary:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        /* 1. Fall down animation */
+        @keyframes fallDown {
+            0% {
+                transform: translateX(-50%) translateY(-180px) scale(1.35);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(-50%) translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* 2. Vibrate animation for 10 seconds */
+        @keyframes vibrate {
+            0%, 100% {
+                transform: translateX(calc(-50%)) translateY(0) scale(1);
+            }
+            10% {
+                transform: translateX(calc(-50% + 24px)) translateY(0) scale(1);
+            }
+            20% {
+                transform: translateX(calc(-50% - 24px)) translateY(0) scale(1);
+            }
+            30% {
+                transform: translateX(calc(-50% + 16px)) translateY(0) scale(1);
+            }
+            40% {
+                transform: translateX(calc(-50% - 16px)) translateY(0) scale(1);
+            }
+            50% {
+                transform: translateX(calc(-50% + 8px)) translateY(0) scale(1);
+            }
+            60% {
+                transform: translateX(calc(-50% - 8px)) translateY(0) scale(1);
+            }
+            70% {
+                transform: translateX(calc(-50% + 4px)) translateY(0) scale(1);
+            }
+            80% {
+                transform: translateX(calc(-50% - 4px)) translateY(0) scale(1);
+            }
+            90% {
+                transform: translateX(calc(-50% + 2px)) translateY(0) scale(1);
+            }
+        }
+
+        /* 3. Move left-right animation for 10 seconds */
+        @keyframes moveLeftRight {
+            0%, 100% {
+                transform: translateX(calc(-50%)) translateY(0) scale(1);
+            }
+            25% {
+                transform: translateX(calc(-50% + 20px)) translateY(0) scale(1);
+            }
+            50% {
+                transform: translateX(calc(-50%)) translateY(0) scale(1);
+            }
+            75% {
+                transform: translateX(calc(-50% - 20px)) translateY(0) scale(1);
+            }
+        }
+
+        .simple-announcement {
+            position: absolute;
+            top: 30px;        /* Adjust as needed to sit just below your navbar */
+            right: 40px;      /* Adjust for spacing from right edge */
+            background: none;
+            color: #222;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+            padding: 18px 28px 14px 24px;
+            min-width: 280px;
+            font-family: inherit;
+            z-index: 200;
+            font-size: 1.08rem;
+        }
+
+        .simple-announcement ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .simple-announcement li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .simple-announcement li:last-child {
+            margin-bottom: 0;
+        }
+
+        .simple-announcement .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin-right: 10px;
+            border-radius: 50%;
+            background: #222;
+            box-shadow: 0 0 6px 2px #2563eb80;
+            flex-shrink: 0;
+        }
+
+        .simple-announcement a {
+            color: #222;
+            text-decoration: underline;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .simple-announcement a:hover {
+            color: #2563eb;
+        }
+        /* New Wheel Section Styles */
+        .extra-section {
+            height: 120vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+        .wing-title-big {
+            position: absolute;
+            top: 100px;
+            right: 50px;
+            font-size: 4rem;
+            font-weight: 800;
+            color: #ffe066;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.1;
+            z-index: 10;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .tech-wheel-container {
+            position: relative;
+            width: 1200px;
+            height: 1200px;
+            margin-left: -560px;
+        }
+
+        .tech-wheel {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 1200px;
+            height: 1200px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotate(0deg);
+            transition: transform 0.1s ease-out;
+        }
+
+        .tech-wheel-inner {
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            top: 5%;
+            left: 5%;
+        }
+
+        .tech-item {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 180px;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transform-origin: left center;
+            transition: all 0.3s ease;
+        }
+
+        .tech-item span {
+            display: block;
+            font-size: 1.2em;
+            color: #fff;
+            white-space: nowrap;
+            transition: color 0.3s;
+            margin-left: 15px;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .tech-item.active span {
+            color: #ffe066;
+            font-weight: 700;
+            transform: scale(1.1);
+        }
+
+        .tech-item .dot {
+            width: 10px;
+            height: 10px;
+            background-color: #ffe066;
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .tech-item.active .dot {
+            width: 14px;
+            height: 14px;
+            box-shadow: 0 0 15px rgba(255, 224, 102, 0.8);
+        }
+
+        .content-area {
+            margin-left: 580px;
+            padding: 4rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .web-dev-text {
+            max-width: 900px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+            transition: all 0.5s ease;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .web-dev-text h3 {
+            font-size: 2rem;
+            color: #ffe066;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .read-more {
+            color: #ffe066;
+            font-weight: bold;
+            margin-top: 1rem;
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: #ffcc00;
+            transform: translateX(5px);
+        }
+
+        .progress-indicator {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .progress-bar {
+            width: 350px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffe066, #ffcc00);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            text-align: center;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .scroll-hint.hidden {
+            opacity: 0;
+        }
+
+        .scroll-trigger {
+            height: 1px;
+            position: absolute;
+            top: -100px;
+        }
+
+        /* Scroll lock styles */
+        body.scroll-locked {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Background for the section */
+        .extra-section,
+        .blog-section,
+        .overhyped-section,
+        .roadmaps-section,
+        .projects-section,
+        .team-organizers-section,
+        .wings-section,
+        .footer,
+        .custom-footer {
+            background-color: #000000 !important; /* Black background */
+        }
+        /*.tech-wheel-container {*/
+        /*    position: absolute;*/
+        /*    top: 50%;*/
+        /*    left: 50%;*/
+        /*    transform-origin: center;*/
+        /*    transition: transform 0.1s ease;*/
+        /*}*/
+        /*.tech-item {*/
+        /*    position: absolute;*/
+        /*    transform-origin: center;*/
+        /*}*/
+        /*body.scroll-locked {*/
+        /*    overflow: hidden;*/
+        /*}*/
+        /*.navbar-links a.active {*/
+        /*    background-color: #ff0000 !important; !* Bright red for debugging *!*/
+        /*    color: #fff !important;*/
+        /*}*/
+    </style>
+</head>
+<body>
+
+<!-- === Modern Navbar with Animated Logo and Glowing Blog Button at Right === -->
+<!-- Navbar -->
+<header class="modern-navbar">
+    <div class="navbar-container">
+        <div class="navbar-logo">
+            <span class="logo-arrow left"><</span>
+            <img src="tarulogo.png" alt="Tech Club Logo" />
+            <span>TaruGuardians</span>
+            <span class="logo-arrow right">></span>
+        </div>
+        <div class="navbar-center">
+            <nav class="navbar-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#events">Event</a>
+                <a href="#tech-wheel">Tech Tool</a>
+                <a href="#roadmaps">Software Engineering</a>
+                <a href="#projects">Placement Guide</a>
+<!--                <a href="#roadmaps">Placement Guide</a>-->
+                <a href="#team">Team</a>
+            </nav>
+        </div>
+        <a id="nonTechBtn" class="navbar-blog-btn" href="#">Our Blog</a>
+    </div>
+</header>
+
+<!-- --- Home Section --- -->
+<section id="home" class="content-section">
+    <div class="header">
+        <div class="logo-container">
+            <img src="logo.png" alt="Tech Club Logo" class="logo-img" />
+            <div class="logo-text">
+                <h1>Tech Club</h1>
+                <p>A Green Club at<br />Haldia Institute Of Technology</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="center-text">
+            <h2>Haldia Institute Of Technology</h2>
+            <h1>TaruGuardians</h1>
+            <p>Turn Passion Into Purpose</p>
+        </div>
+        <!-- Falling Special Poster -->
+        <div class="falling-poster-card">
+            <div class="poster-desc">
+                <div class="desc-text">
+                    All upcoming event posters, details, and registration forms will be shared here.
+                    Students can directly register for events through TaruGuardians website.
+                </div>
+                <div class="desc-btns">
+                    <a class="desc-btn" href="#">View details</a>
+                    <a class="desc-btn secondary" href="#">Register now</a>
+                </div>
+            </div>
+        </div>
+        <!-- Simple Announcement -->
+        <div class="simple-announcement">
+            <ul>
+                <h1 style="color: cornflowerblue">Announcement</h1>
+                <li>
+                    <span class="dot"></span>
+                    Taruguardians New Event Coming Soon
+                </li>
+                <li>
+                    <span class="dot"></span>
+                    <a href="https://discord.gg/your-link" target="_blank">
+                        TaruGuardians 2025 Recruitment Result
+                    </a>
+                </li>
+                <li>
+                    <span class="dot"></span>
+                    <a href="https://discord.gg/your-link" target="_blank">
+                        Figma Craft 2.0 Winner Announcement
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="image-container img1">
+            <img src="Figma.jpg" alt="Group meeting" />
+        </div>
+        <div class="image-container img2">
+            <img src="WhatsApp%20Image%202025-04-23%20at%2023.49.50_7f61f1fc.jpg" alt="Lecture hall" />
+        </div>
+        <div class="image-container img3">
+            <img src="Gate.jpg" alt="Students socializing" />
+        </div>
+        <div class="image-container img4">
+            <img src="WhatsApp%20Image%202025-04-24%20at%2021.55.56_9271fbb2.jpg" alt="Classroom" />
+        </div>
+        <div class="image-container img5">
+            <img src="WhatsApp%20Image%202025-04-24%20at%2022.01.59_e40bac8a.jpg" alt="" />
+        </div>
+        <div class="image-container img6">
+            <img src="WhatsApp%20Image%202025-04-24%20at%2013.46.47_b5ec5eec.jpg" alt="Workshop" />
+        </div>
+        <div class="image-container img7">
+            <img src="WhatsApp%20Image%202025-04-24%20at%2022.01.56_9218a631.jpg" alt="Tech conference" />
+        </div>
+    </div>
+</section>
+
+<!-- Blog Section -->
+<section id="blog" class="blog-section">
+    <h2 class="blog-title">What's New in TaruGuardians</h2>
+    <div class="blog-cards">
+        <!-- Card 1 -->
+        <div class="blog-card">
+            <img src="ann.jpg" alt="Orientation" />
+            <div class="blog-card-content">
+                <div class="blog-card-heading">TaruGuardians Announces New Leadership Team </div>
+                <div class="blog-card-title">(16 June 2025)</div>
+                <div class="blog-card-desc">As one chapter closes, another unfolds! We're bidding farewell to the 2025 batch of TaruGuardians, thanking them for their tireless efforts and dedication.
+
+                    Meanwhile, we're thrilled to welcome our new leadership team, poised to take us to new heights! With passion, vision, and collective strength, we're ready to conquer challenges and seize opportunities. Here's to a bright future, filled with achievements 🌟.
+
+                    <!--                    Cheers to new beginnings, Let's script a stellar future together, with the new team leads✨✨-->
+                </div>
+            </div>
+            <div class="blog-card-footer">
+                <a href="#" class="blog-card-link" target="_blank">
+                    <svg width="18" height="18" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    More
+                </a>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="blog-card">
+            <img src="yoga.jpg" alt="Rabindranath Tagore" />
+            <div class="blog-card-content">
+                <div class="blog-card-heading">TaruGuardians Post On yoga Day</div>
+                <div class="blog-card-title">(21 June 2025)</div>
+                <div class="blog-card-desc">
+                    Yoga is the journey of the self, through the self, to the self." — Bhagavad Gita
+
+                    Yoga plays a vital role in maintaining physical health, but inner peace and mental clarity is the best one can get from yoga. It deeply connects the soul to the body.
+
+                    On 21st June The United Nations had taken an initiative to celebrate international yoga day proposed by our Indian PM.
+
+
+                </div>
+            </div>
+            <div class="blog-card-footer">
+                <a href="#" class="blog-card-link" target="_blank">
+                    <svg width="18" height="18" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    More
+                </a>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="blog-card">
+            <img src="fathers.png" alt="Maharana Pratap" />
+            <div class="blog-card-content">
+                <div class="blog-card-heading">TaruGuardians Post On Father's Day</div>
+                <div class="blog-card-title">(15 June 2025)</div>
+                <div class="blog-card-desc">
+                    A father doesn’t tell you how to live; he lives, and lets you watch him do it." — Clarence Budington Kelland .
+
+                    If Mother is the creator then Father is the maker.
+                    The one who dosn't express much,
+                    but his actions ultimately touch ❤
+                    Father is the backbone,
+                    Who will never ever leave you alone.
+
+
+
+                </div>
+            </div>
+            <div class="blog-card-footer">
+                <a href="#" class="blog-card-link" target="_blank">
+                    <svg width="18" height="18" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    More
+                </a>
+            </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="blog-card">
+            <img src="kabira.png" alt="Databases" />
+            <div class="blog-card-content">
+                <div class="blog-card-heading">TaruGuardians Post On Kabir Das Jayanti</div>
+                <div class="blog-card-title">(11 June 2025)</div>
+                <div class="blog-card-desc">बुरा जो देखन मैं चला, बुरा न मिलिया कोय।
+                    जो मन खोजा आपना, मुझसे बुरा न कोय।"<br>
+                    One of India's most revered spiritual figures, Kabir Das is known for his revolutionary ideas and poems. Disciple of Ramananda, his teachings blended Hindu Bhakti and Islamic Sufi traditions.
+
+                    <!--                    This day is celebrated by singing kirtan and bhajans, langars are hosted at gurudwaras to embody equality and kindness. Cultural programs are organised to remember his timeless works. 🎶 🪔-->
+
+                    <!--                    May this auspicious day spread positivity and unity within us. Team TaruGuardians wishes you a very happy Kabir Das Jayanti. 🕉-->
+                </div>
+            </div>
+
+            <div class="blog-card-footer">
+                <a href="#" class="blog-card-link" target="_blank">
+                    <svg width="18" height="18" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    More
+                </a>
+            </div>
+        </div>
+
+    </div>
+    <div class="blog-see-more">
+        <a href="news18.html" style="background-color: #37B88C;" class="blog-see-more-btn">See More</a>
+    </div>
+</section>
+
+<!-- OVERHYPED EVENTS SECTION -->
+<section id="events" class="overhyped-section">
+    <div class="overhyped-title">Events </div>
+    <div class="events-title"> Organized By The TaruGuardians</div>
+    <div class="events-grid">
+        <!-- Event Card 1 -->
+        <div class="event-card" style="background-image:url('tree.png');">
+            <div class="event-date">june 6, 2025</div>
+            <div class="event-title">TREE PLANTATION Drive BY TARUGUARDIANS</div>
+            <div class="event-desc">Taruguardians planted trees All Over The Hit Haldia Campus</div>
+        </div>
+        <div class="event-card" style="background-image:url('Gate.jpg');">
+            <div  class="event-date">March 23, 2025</div>
+
+            <div class="event-title">GATE & PLACEMENT</div>
+            <div class="event-desc">Crack GATE & Placements with Chandan Jha (AVP, GFG) | Mar 23, 2 PM | Free Entry!</div>
+        </div>
+        <!-- Event Card 2 -->
+        <div class="event-card" style="background-image:url('FIFMAIMAGE.jpg');">
+            <div  class="event-date">1st & 2nd March, 2025</div>
+            <div class="event-title">FIGMA CRAFT 2.0</div>
+            <div class="event-desc">Design, Collaborate, Create
+                By TaruGuardians</div>
+            <div class="event-desc">At ECE DEPT. HIT, Haldia</div>
+        </div>
+        <!-- Event Card 3 -->
+        <div class="event-card" style="background-image:url('quiz-o-mmania.png');">
+            <div class="event-date">December 14, 2024</div>
+            <div class="event-title">QUIZ-O-MANIA</div>
+            <div class="event-desc">Quiz-O-Mania 2.0 by TaruGuardians — Join the ultimate online quiz on Dec 22, 11 AM | Free entry, 10 mar points, & certificates!.</div>
+        </div>
+        <!-- Event Card 4 -->
+        <div class="event-card" style="background-image:url('hit-hackathon.png');">
+            <div class="event-date">August 12, 2024</div>
+            <div style="color: yellow;" class="event-title">HACKATHON</div>
+            <div class="event-desc">Advanced LLM strategies, building RAG pipelines, and managing production-ready AI stacks.</div>
+        </div>
+
+        <!-- Event Card 5 -->
+        <div class="event-card" style="background-image:url('tech_talk_2160p.png');">
+            <div style="color: orange;" class="event-date">April 21, 2024</div>
+            <div class="event-title">Tech Talk 2.0 — Bridging the Cloud Gap with AWS!</div>
+            <div class="event-desc">
+                Join industry experts on April 21, 1 PM | Free online session with certificates & career insights!</div>
+        </div>
+        <!-- Event Card 6 -->
+
+
+    </div>
+    <div class="events-viewall">
+        <a href="eventpage6.html" style="background-color: #37B88C;" class="events-viewall-btn">View All Events &rarr;</a>
+    </div>
+</section>
+<section id="tech-wheel" class="extra-section">
+    <div class="scroll-trigger"></div>
+    <div style="display: flex; align-items: center; justify-content: center; position: relative;">
+        <div class="wing-title-big" id="wingTitle">OUR<br>WINGS</div>
+        <div class="tech-wheel-container" id="techWheelContainer">
+            <div class="tech-wheel" id="techWheel">
+                <div class="tech-wheel-inner"></div>
+            </div>
+        </div>
+        <div class="content-area" id="contentArea">
+            <div id="webDevText" class="web-dev-text">
+                <h3>Explore Our Wings</h3>
+                <p>Scroll to rotate the wheel and discover the various technical wings of our club.</p>
+                <a class="read-more" href="#">Get Started →</a>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <div>🔄 Scroll to rotate the wheel</div>
+            <div style="font-size: 0.8rem; margin-top: 5px;">Complete one full rotation to continue</div>
+        </div>
+        <div class="progress-indicator">
+            <span>Rotation Progress:</span>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <span id="progress-text">0%</span>
+        </div>
+    </div>
+</section>
+<section id="roadmaps" class="roadmaps-section">
+    <h2 class="roadmaps-title">Roadmaps By TaruGuardians Team</h2>
+    <div class="roadmaps-cards">
+        <a href="roadmap11.html" class="roadmap-card">
+            <img src="webd2.jpg" alt="Computer Vision Roadmap" />
+            <span class="roadmap-label">Web Development</span>
+            <span class="roadmap-label">Roadmap</span>
+        </a>
+        <a href="roadmap12.html" class="roadmap-card">
+            <img src="cp2.jpg" alt="Natural Language Processing Roadmap" />
+            <span class="roadmap-label">Competetive programming</span>
+            <span class="roadmap-label">   Roadmap</span>
+        </a>
+        <a href="roadmap12.html" class="roadmap-card">
+            <img src="appd2.jpg" alt="Natural Language Processing Roadmap" />
+            <span class="roadmap-label">App Development</span>
+            <span class="roadmap-label"> Roadmap </span>
+        </a>
+    </div>
+    <div class="roadmaps-viewall">
+        <a href="roadmap12.html" class="glow-viewall-btn">
+            View All Roadmaps
+            <span style="color: deepskyblue">→</span>
+        </a>
+    </div>
+
+</section>
+<!-- Featured Projects Section -->
+<section id="projects" class="projects-section">
+    <!--        <h2 class="projects-title">On & Off Campus Placement Roadmap  </h2>-->
+
+    <!--        <div class="events-title">  by TaruGuardians Team</div>-->
+    <h1 style="margin-bottom: 8px;" class="projects-title">On & Off Campus Placement Roadmap</h1>
+    <h2 style="margin-top: 0; font-size: 2rem;" class="projects-title">by TaruGuardians Team</h2>
+
+    <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card" style="background-image:url('walmart3.jpg');">
+            <div class="project-overlay">
+                <div class="project-card-content">
+                    <h3 class="project-name">Roadmap To Crack Off Campus Placement</h3>
+                    <div class="project-desc">
+                        Cracking an off-campus placement requires a strategic blend of preparation, networking, and consistency.
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">DSA</span>
+                        <span class="tag">DEVELOPMENT</span>
+                        <span class="tag">QUANT APTITUDE</span>
+                    </div>
+                    <div class="project-links">
+                        <!--                            <a href="#" class="project-link">Code</a>-->
+                        <a href="#" class="project-link">Visit To See More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Project 2 -->
+        <div class="project-card" style="background-image:url('tcs2.jpg');">
+            <div class="project-overlay">
+                <div class="project-card-content">
+                    <h3 class="project-name">On Campus Placement Roadmap</h3>
+                    <div class="project-desc">
+                        Cracking on-campus placements involves a different strategy from off-campus since it typically includes a predefined process organized by college.
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">DSA</span>
+                        <span class="tag">DEVELOPMENT</span>
+                        <span class="tag">QUANT APTITUDE</span>
+                    </div>
+                    <!--                        <div class="project-links">-->
+                    <!--                            <a href="#" class="project-link">Code</a>-->
+                    <a href="#" class="project-link">Visit To See More</a>
+                    <!--                        </div>-->
+                </div>
+            </div>
+        </div>
+        <div class="project-card" style="background-image:url('infosys2.jpg');">
+            <div class="project-overlay">
+                <div class="project-card-content">
+                    <h3 class="project-name">On Campus Placement Roadmap</h3>
+                    <div class="project-desc">
+                        Cracking on-campus placements involves a different strategy from off-campus since it typically includes a predefined process organized by college.
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">DSA</span>
+                        <span class="tag">DEVELOPMENT</span>
+                        <span class="tag">QUANT APTITUDE</span>
+                    </div>
+                    <div class="project-links">
+                        <!--                            <a href="#" class="project-link">Code</a>-->
+                        <a href="#" class="project-link">Visit To See More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="project-card" style="background-image:url('pwc.jpg');">
+            <div class="project-overlay">
+                <div class="project-card-content">
+                    <h3 class="project-name">On Campus Placement Roadmap</h3>
+                    <div class="project-desc">
+                        Cracking on-campus placements involves a different strategy from off-campus since it typically includes a predefined process organized by College.
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">DSA</span>
+                        <span class="tag">DEVELOPMENT</span>
+                        <span class="tag">QUANT APTITUDE</span>
+                    </div>
+                    <div class="project-links">
+                        <!--                            <a href="#" class="project-link">Code</a>-->
+                        <a href="#" class="project-link">Visit To See More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--            </div>-->
+    </div>
+    <div class="projects-viewall">
+        <a href="interviewguide4.html" class="glow-viewall-btn">View All Interview Guide&rarr;</a>
+    </div>
+</section>
+
+<section id="team" class="team-organizers-section">
+    <!--        style="color: darkgreen;-->
+    <h2  class="team-organizers-title">TaruGuardians Leadership Team</h2>
+    <div class="team-organizers-container">
+        <div class="organizer-card">
+            <img src="new1president.png" alt="Walmart" />
+            <div class="organizer-info">
+                <div class="organizer-company">President</div>
+                <div class="organizer-name">PRAKASH KUMAR</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="new2vicepresident.png" alt="Apple" />
+            <div class="organizer-info">
+                <div class="organizer-company">Vice President</div>
+                <div class="organizer-name">MUKUL ANAND</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="newjs.png" alt="Chime" />
+            <div class="organizer-info">
+                <div class="organizer-company">Joint Secretary</div>
+                <div class="organizer-name">Akshat Thakur</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="newjs2.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">Joint Secretary</div>
+                <div class="organizer-name">Kriti Divyansha</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="treasurer.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">Treasurer</div>
+                <div class="organizer-name">Pushkar Aditya</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="treasurer3.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">Treasurer</div>
+                <div class="organizer-name">Santripti</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="techhead.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">Tech Head</div>
+                <div class="organizer-name">Aashish Kishore</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="adminstrative.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">Adminstrative Head</div>
+                <div class="organizer-name">Ritik Kumar</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="event.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">Event and Management Head</div>
+                <div class="organizer-name">Hrithik Bhadani</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="event2.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">Event and Management Head</div>
+                <div class="organizer-name">Namya Singh</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="mediahead.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">MEDIA HEAD</div>
+                <div class="organizer-name"> Manyata Manas</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="mediahead2.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">MEDIA HEAD</div>
+                <div class="organizer-name">Sneh Raj</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="program.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">Program Head</div>
+                <div class="organizer-name">Piyali Nath</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="memebership.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">Membership Head</div>
+                <div class="organizer-name">Pawan Gope</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="membership2.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">Membership Head</div>
+                <div class="organizer-name">Abhijit Choudhury</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="content.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">Content Head</div>
+                <div class="organizer-name">Sarthak Kumar</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="content2.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">Content Head</div>
+                <div class="organizer-name">Keshav Sarkar</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="Pr.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">PR HEAD</div>
+                <div class="organizer-name">Saikat Bhattacharya</div>
+            </div>
+        </div>
+        <div class="organizer-card">
+            <img src="pr2.png" alt="Mulesoft Salesforce" />
+            <div class="organizer-info">
+                <div class="organizer-company">PR Head</div>
+                <div class="organizer-name">Nakshatra Sarkar</div>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="alumni-content" style="margin-top: 96px;">
+        <h2 class="alumni-title">TaruGuardians Alumni</h2>
+        <div class="alumni-row">
+            <div class="alumni-card">
+                <img src="president.jpg" alt="Alumni 1" />
+                <div class="alumni-info">
+                    <div class="alumni-name">ROHAN KUMAR SINGH</div>
+                    <div class="alumni-role">SDE,BlueStock</div>
+                    <div class="alumni-batch">Batch of 2021-2025</div>
+                </div>
+            </div>
+            <div class="alumni-card">
+                <img src="programhead.jpg" alt="Alumni 2" />
+                <div class="alumni-info">
+                    <div class="alumni-name">ARYAN RAJ</div>
+                    <div class="alumni-role">SDE, Amazon</div>
+                    <div class="alumni-batch">Batch of 2021-2025</div>
+                </div>
+            </div>
+            <div class="alumni-card">
+                <img src="GateTopper.png" alt="Alumni 5" />
+                <div class="alumni-info">
+                    <div class="alumni-name">ADI NATH BHAWANI</div>
+                    <div class="alumni-role">Country Topper(nptel), Computer Science<br>Gate: AIR: 456</div>
+                    <div class="alumni-batch">Batch of 2021-2025</div>
+                </div>
+            </div>
+
+            <div class="alumni-card">
+                <img src="vicepresident.jpg" alt="Alumni 4" />
+                <div class="alumni-info">
+                    <div class="alumni-name">ANAND KUMAR JHA</div>
+                    <div class="alumni-role">Intern,  Oasis Infobyte</div>
+                    <div class="alumni-batch">Batch of 2021-2025</div>
+                </div>
+            </div>
+            <div class="alumni-card">
+                <img src="pr.jpg" alt="Alumni 5" />
+                <div class="alumni-info">
+                    <div class="alumni-name">UTSAV RAJ</div>
+                    <div class="alumni-role">Intern, TDS Advenue</div>
+                    <div class="alumni-batch">Batch of 2021-2025</div>
+                </div>
+            </div>
+            <div class="alumni-card">
+                <img src="jsnontech.jpg" alt="Alumni 5" />
+                <div class="alumni-info">
+                    <div class="alumni-name">ADARSH RANJAN</div>
+                    <div class="alumni-role">Campus Ambassdor, GeeksforGeeks</div>
+                    <div class="alumni-batch">Batch of 2021-2025</div>
+                </div>
+            </div>
+            <div class="alumni-card">
+                <img src="Treasure.jpg" alt="Alumni 5" />
+                <div class="alumni-info">
+                    <div class="alumni-name">BISHNU CHATTERJEE</div>
+                    <div class="alumni-role">NEC finalist, IIT Bombay</div>
+                    <div class="alumni-batch">Batch of 2021-2025</div>
+                </div>
+            </div>
+            <div class="alumni-card">
+                <img src="Adminstrativehead.jpg" alt="Alumni 5" />
+                <div class="alumni-info">
+                    <div class="alumni-name">MOHIT KUMAR SINGH</div>
+                    <div class="alumni-role">NEC finalist, IIT Bombay</div>
+                    <div class="alumni-batch">Batch of 2021-2025</div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    </div>
+    <a href="aluminipage23.html" target="_blank">
+        <button class="glow-btn"><span>SEE ALL TaruGuardians ALUMINI→</span></button>
+    </a>
+</section>
+
+<footer id="footer" class="footer">
+    <div style="text-align: center; margin: 20px 0;">
+        <img
+                src="circlelogotaru.png"
+                alt="TaruGuardians"
+                style="width: 120px; height: auto; display: block; margin: 0 auto 10px auto;"
+        />
+        <h3  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-weight: 700; margin: 0;">
+        (Turn Passion Into Purpose)
+        </h3>
+    </div>
+
+    <div class="footer-content">
+        <div class="footer-section about">
+
+            <span style="font-size: 2.5rem;"></span>
+
+            <h2>TaruGuardians</h2>
+            <p>
+                𝔄𝔰 𝔱𝔯𝔢𝔢𝔰 𝔤𝔯𝔬𝔴 𝔴𝔦𝔱𝔥 𝔡𝔢𝔢𝔭 𝔯𝔬𝔬𝔱𝔰, 𝔴𝔢 𝔤𝔯𝔬𝔴 𝔴𝔦𝔱𝔥 𝔡𝔢𝔢𝔭 𝔱𝔢𝔠𝔥. 𝔉𝔯𝔬𝔪 𝔰𝔢𝔢𝔡𝔰 𝔬𝔣 𝔠𝔬𝔡𝔢 𝔱𝔬 𝔠𝔞𝔫𝔬𝔭𝔦𝔢𝔰 𝔬𝔣 𝔠𝔥𝔞𝔫𝔤𝔢 — 𝔟𝔲𝔦𝔩𝔡𝔦𝔫𝔤 𝔞 𝔤𝔯𝔢𝔢𝔫𝔢𝔯, 𝔰𝔪𝔞𝔯𝔱𝔢𝔯 𝔣𝔲𝔱𝔲𝔯𝔢.
+
+            </p>
+            <p>
+                (𝚁𝙾𝙾𝚃𝙴𝙳 𝙸𝙽 𝙽𝙰𝚃𝚄𝚁𝙴, 𝙳𝚁𝙸𝚅𝙴𝙽 𝙱𝚈 𝚃𝙴𝙲𝙷)
+            </p>
+        </div>
+        <div class="footer-section">
+
+
+            <a href="news3.html" class="footer-blog-btn">
+                Our Blog
+                <span class="arrow"></span>
+            </a>
+        </div>
+        <div class="footer-section contact">
+            <h3>Contact</h3>
+            <p>TaruGuardians@gmail.com</p>
+            <!--                <p>IIT Delhi, Hauz Khas, New Delhi-110016</p>-->
+        </div>
+        <div class="footer-section follow">
+            <!--                <h3>Follow Us</h3>-->
+            <div class="follow-us">
+                <h3>Follow Us</h3>
+                <!--                    <h3>Follow Us</h3>-->
+                <div class="social-icons">
+                    <a href="youtube.webp" target="_blank" aria-label="YouTube">
+                        <i class="fab fa-youtube"></i>
+                        <img
+                                src="instag.png"
+                                alt="TaruGuardians"
+                                style="width: 30px; height: auto; display: block; margin: 0 auto 10px auto;"
+                        />
+                    </a>
+                    <a href="in" target="_blank" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                        <img
+                                src="linkden.png"
+                                alt="TaruGuardians"
+                                style="width: 30px; height: auto; display: block; margin: 0 auto 10px auto;"
+                        />
+                    </a>
+                    <a href="https://twitter.com/DevClubIITD" target="_blank" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                        <img
+                                src="facebook.png"
+                                alt="TaruGuardians"
+                                style="width: 30px; height: auto; display: block; margin: 0 auto 10px auto;"
+                        />
+                    </a>
+                    <a href="linkden.png" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                        <img
+                                src="youtube.webp"
+                                alt="TaruGuardians"
+                                style="width: 30px; height: auto; display: block; margin: 0 auto 10px auto;"
+                        />
+                    </a>
+
+
+
+                </div>
+                <p>𝓢𝓽𝓪𝔂 𝓾𝓹𝓭𝓪𝓽𝓮𝓭 𝔀𝓲𝓽𝓱 𝓸𝓾𝓻 𝓵𝓪𝓽𝓮𝓼𝓽 𝓹𝓸𝓼𝓽𝓼, 𝓮𝓿𝓮𝓷𝓽𝓼, 𝓪𝓷𝓭 𝓦𝓸𝓻𝓴𝓼𝓱𝓸𝓹𝓼!</p>
+            </div>
+
+
+
+        </div>
+    </div>
+    <hr>
+    <div class="footer-bottom">
+        <p>© 2025 TaruGuardians. All rights reserved.</p>
+        <!--            <p>Made with <span style="color: #e25555;">♥</span> by DevClub IITD</p>-->
+    </div>
+</footer>
+
+
+
+</section>
+
+<!-- No About Us or other sections below this -->
+
+<!-- --- JavaScript --- -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Tech Wheel Variables
+        const techWheelSection = document.getElementById('tech-wheel');
+        const techWheel = document.getElementById('techWheel');
+        const webDevText = document.getElementById('webDevText');
+        const progressFill = document.querySelector('.progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const scrollHint = document.querySelector('.scroll-hint');
+        const body = document.body;
+
+        const techItems = [
+            { id: 'competitive', name: 'Competitive Coding', desc: 'The Competitive Coding Wing empowers students to improve their problem-solving skills.', url: 'taruphoto.html' },
+            { id: 'design', name: 'Graphics Designer', desc: 'The Design Wing introduces students to UI/UX and graphic design using Figma.', url: 'taruvideo.html' },
+            { id: 'web', name: 'Web Development', desc: 'The Web Development Wing creates awareness about Web Development.', url: 'taruweb.html' },
+            { id: 'ai', name: 'AI/ML', desc: 'The AI/ML Wing introduces students to machine learning and AI.', url: 'tarucontent.html' },
+            { id: 'cyber', name: 'Cyber Security', desc: 'The Cyber Security Wing educates about online threats.', url: 'tarupr.html' },
+            { id: 'app', name: 'App Development', desc: 'The App Development Wing focuses on building Android and iOS apps.', url: 'tarugraphics.html' },
+            { id: 'blockchain', name: 'Blockchain', desc: 'The Blockchain Wing explores decentralized technology.', url: 'taruweb.html' },
+            { id: 'foss', name: 'FOSS', desc: 'The FOSS Wing promotes open-source software.', url: 'tarupr.html' }
+        ];
+
+        let currentRotation = 0;
+        let targetRotation = 0;
+        let isWheelActive = false;
+        let scrollLocked = false;
+        let rotationCompleted = false;
+        let isDragging = false;
+        let lastX = 0;
+        let rotationSpeed = 0;
+        let totalRotation = 0;
+        const techItemElements = [];
+        const easing = 0.05;
+        const maxSpeed = 1.5;
+        let currentActiveItem = null;
+
+        // Navbar Variables
+        const navLinks = document.querySelectorAll('.navbar-links a, .navbar-blog-btn');
+        const sections = document.querySelectorAll('section[id], footer[id]');
+
+        function createTechItems() {
+            techItems.forEach((item, index) => {
+                const techItem = document.createElement('div');
+                techItem.className = 'tech-item';
+                techItem.dataset.id = item.id;
+
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+
+                const span = document.createElement('span');
+                span.textContent = item.name;
+
+                techItem.appendChild(dot);
+                techItem.appendChild(span);
+                techWheel.appendChild(techItem);
+
+                const angle = index * (360 / techItems.length);
+                techItemElements.push({ element: techItem, angle, data: item });
+
+                techItem.style.pointerEvents = 'auto';
+                techItem.style.cursor = 'pointer';
+
+                techItem.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openPage(item.url);
+                });
+            });
+        }
+
+        function openPage(url) {
+            try {
+                window.open('./' + url, '_blank', 'noopener,noreferrer');
+            } catch (err) {
+                console.error('Failed to open page:', err);
+                window.location.href = './' + url;
+            }
+        }
+
+        function updateContent(item) {
+            if (currentActiveItem && currentActiveItem.id === item.id) return;
+            currentActiveItem = item;
+
+            webDevText.innerHTML = '';
+            const h3 = document.createElement('h3');
+            h3.textContent = `${item.name} Wing`;
+
+            const p = document.createElement('p');
+            p.textContent = item.desc;
+
+            const readMoreLink = document.createElement('a');
+            readMoreLink.className = 'read-more';
+            readMoreLink.href = './' + item.url;
+            readMoreLink.setAttribute('target', '_blank');
+            readMoreLink.textContent = 'Read More →';
+            readMoreLink.onclick = (e) => {
+                e.preventDefault();
+                openPage(item.url);
+            };
+
+            webDevText.appendChild(h3);
+            webDevText.appendChild(p);
+            webDevText.appendChild(readMoreLink);
+        }
+
+        function animate() {
+            const delta = targetRotation - currentRotation;
+            const rotationChange = delta * easing;
+
+            if (!isDragging) {
+                rotationSpeed *= 0.92;
+                if (Math.abs(rotationSpeed) < 0.01) rotationSpeed = 0;
+                currentRotation += rotationSpeed;
+                totalRotation += Math.abs(rotationSpeed);
+            }
+
+            currentRotation += rotationChange;
+            totalRotation += Math.abs(rotationChange);
+
+            updateWheel();
+            requestAnimationFrame(animate);
+        }
+
+        function updateWheel() {
+            techWheel.style.transform = `translate(-50%, -50%) rotate(${currentRotation}deg)`;
+
+            techItemElements.forEach(({ element, angle, data }) => {
+                const currentAngle = angle + currentRotation;
+                const translateX = window.innerWidth < 900 ? 250 : 400;
+                element.style.transform = `rotate(${currentAngle}deg) translateX(${translateX}px) rotate(${-currentAngle}deg)`;
+
+                const normalized = (currentAngle + 360) % 360;
+                const diff = Math.min(
+                    Math.abs((normalized - 270 + 360) % 360),
+                    Math.abs((270 - normalized + 360) % 360)
+                );
+
+                if (diff < 30) {
+                    element.classList.add('active');
+                    if (diff < 15) {
+                        updateContent(data);
+                    }
+                } else {
+                    element.classList.remove('active');
+                }
+            });
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progress = Math.min((totalRotation / 360) * 100, 100);
+            progressFill.style.width = `${progress}%`;
+            progressText.textContent = `${Math.round(progress)}%`;
+
+            if (progress >= 100 && !rotationCompleted) {
+                rotationCompleted = true;
+                scrollLocked = false;
+                body.classList.remove('scroll-locked');
+                if (scrollHint) scrollHint.classList.add('hidden');
+            }
+        }
+
+        function resetWheelState() {
+            rotationCompleted = false;
+            scrollLocked = true;
+            isWheelActive = true;
+            body.classList.add('scroll-locked');
+            if (scrollHint) scrollHint.classList.remove('hidden');
+            currentRotation = 0;
+            targetRotation = 0;
+            totalRotation = 0;
+            updateWheel();
+        }
+
+        function setupEventListeners() {
+            techWheelSection.addEventListener('mousedown', startDrag);
+            techWheelSection.addEventListener('touchstart', startDrag, { passive: false });
+            window.addEventListener('wheel', handleWheelEvent, { passive: false });
+            window.addEventListener('touchmove', preventDefaultScroll, { passive: false });
+            window.addEventListener('scroll', preventDefaultScroll, { passive: false });
+            window.addEventListener('resize', handleResize);
+        }
+
+        function startDrag(e) {
+            if (!isWheelActive || rotationCompleted) return;
+            if (e.target.closest('.tech-item') || e.target.closest('.read-more')) {
+                return;
+            }
+
+            isDragging = true;
+            lastX = e.clientX || e.touches[0].clientX;
+            e.preventDefault();
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('touchmove', drag, { passive: false });
+            document.addEventListener('mouseup', endDrag);
+            document.addEventListener('touchend', endDrag);
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+            const currentX = e.clientX || e.touches[0].clientX;
+            const deltaX = currentX - lastX;
+            lastX = currentX;
+            rotationSpeed = deltaX * 0.15;
+            rotationSpeed = Math.min(Math.max(rotationSpeed, -maxSpeed), maxSpeed);
+            targetRotation += rotationSpeed;
+        }
+
+        function endDrag() {
+            isDragging = false;
+            document.removeEventListener('mousemove', drag);
+            document.removeEventListener('touchmove', drag);
+            document.removeEventListener('mouseup', endDrag);
+            document.removeEventListener('touchend', endDrag);
+        }
+
+        function handleWheelEvent(e) {
+            if (!isWheelActive || rotationCompleted) return;
+            if (e.target.closest('.tech-item') || e.target.closest('.read-more')) {
+                return;
+            }
+
+            if (scrollLocked) {
+                e.preventDefault();
+                const delta = e.deltaY > 0 ? 0.3 : -0.3;
+                targetRotation += delta;
+                return false;
+            }
+        }
+
+        function preventDefaultScroll(e) {
+            if (scrollLocked && isWheelActive && !e.target.closest('.tech-item') && !e.target.closest('.read-more')) {
+                e.preventDefault();
+                return false;
+            }
+        }
+
+        function handleResize() {
+            adjustWheelForScreenSize();
+        }
+
+        function initWheel() {
+            createTechItems();
+            resetWheelState();
+            animate();
+            setupEventListeners();
+
+            if (techItems.length > 0) {
+                updateContent(techItems[0]);
+            }
+        }
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    initWheel();
+                    if (scrollLocked) {
+                        techWheelSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                } else {
+                    isWheelActive = false;
+                    scrollLocked = false;
+                    body.classList.remove('scroll-locked');
+                    if (scrollHint) scrollHint.classList.add('hidden');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        sectionObserver.observe(techWheelSection);
+
+        // Responsive adjustments for tech wheel
+        function adjustWheelForScreenSize() {
+            const wheelContainer = document.getElementById('techWheelContainer');
+            if (wheelContainer) {
+                if (window.innerWidth < 900) {
+                    wheelContainer.style.width = '600px';
+                    wheelContainer.style.height = '600px';
+                    techWheel.style.width = '600px';
+                    techWheel.style.height = '600px';
+                } else {
+                    wheelContainer.style.width = '1200px';
+                    wheelContainer.style.height = '1200px';
+                    techWheel.style.width = '1200px';
+                    techWheel.style.height = '1200px';
+                }
+            }
+        }
+
+        window.addEventListener('resize', adjustWheelForScreenSize);
+        if (techWheel) adjustWheelForScreenSize();
+        if (techWheel) animate();
+
+        // --- Announcement Box Setup ---
+        const announcementBox = document.getElementById('announcementBox');
+        const headerEl = document.getElementById('headerText');
+        const headerStatic = document.querySelector('.simple-announcement1 h1');
+        const textEls = [
+            document.getElementById('text1'),
+            document.getElementById('text2'),
+            document.getElementById('text3')
+        ];
+
+        if (!announcementBox || !headerEl || !headerStatic || textEls.some(el => !el)) {
+            console.error('Announcement Box: Missing DOM elements', {
+                announcementBox: !!announcementBox,
+                headerEl: !!headerEl,
+                headerStatic: !!headerStatic,
+                textEls: textEls.map(el => !!el)
+            });
+        } else {
+            console.log('Announcement Box: All DOM elements found');
+        }
+
+        const headerText = "Announcement";
+        const texts = {
+            text1: [
+                "Taruguardians New Event Coming Soon",
+                "TaruGuardians Summer Workshop",
+                "Figma Craft Challenge 2025",
+                "TaruGuardians Community Meet",
+                "New TaruGuardians Merch",
+                "TaruGuardians Online Class"
+            ],
+            text2: [
+                "TaruGuardians 2025 Recruitment Result",
+                "TaruGuardians Annual Report",
+                "Figma Craft 2.0 Winner",
+                "TaruGuardians Team Update",
+                "TaruGuardians Webinar Series",
+                "TaruGuardians Membership Drive"
+            ],
+            text3: [
+                "Figma Craft 2.0 Winner Announcement",
+                "TaruGuardians Hackathon 2025",
+                "TaruGuardians Charity Event",
+                "Figma Craft Workshop",
+                "TaruGuardians Tech Talk",
+                "TaruGuardians Art Contest"
+            ]
+        };
+
+        function typeMonsterText(el, texts, speed = 100, deleteSpeed = 50) {
+            if (!el) return;
+            let i = 0, charIndex = 0, isDeleting = false, current = "";
+
+            function type() {
+                const full = texts[i];
+                if (isDeleting) {
+                    current = full.substring(0, --charIndex);
+                } else {
+                    current = full.substring(0, ++charIndex);
+                }
+
+                el.textContent = current;
+                announcementBox.classList.add('shake');
+                setTimeout(() => announcementBox.classList.remove('shake'), 100);
+
+                if (!isDeleting && charIndex === full.length) {
+                    isDeleting = true;
+                    setTimeout(type, 1200);
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    i = (i + 1) % texts.length;
+                    setTimeout(type, 600);
+                } else {
+                    setTimeout(type, isDeleting ? deleteSpeed : speed);
+                }
+            }
+
+            console.log(`Announcement Box: Starting typewriter for element ${el.id}`);
+            type();
+        }
+
+        if (headerEl) typeMonsterText(headerEl, [headerText], 100, 50);
+        if (textEls[0]) typeMonsterText(textEls[0], texts.text1, 100, 50);
+        if (textEls[1]) typeMonsterText(textEls[1], texts.text2, 100, 50);
+        if (textEls[2]) typeMonsterText(textEls[2], texts.text3, 100, 50);
+
+        if (headerStatic) {
+            setTimeout(() => {
+                headerStatic.style.visibility = 'visible';
+                console.log('Announcement Box: Static header revealed');
+            }, headerText.length * 100 + 1000);
+        }
+
+        function adjustAnnouncementBoxForScreenSize() {
+            if (announcementBox) {
+                if (window.innerWidth < 900) {
+                    announcementBox.style.minWidth = '200px';
+                    announcementBox.style.fontSize = '1rem';
+                    announcementBox.style.top = '30px';
+                    announcementBox.style.right = '40px';
+                    announcementBox.style.padding = '12px 20px 10px 16px';
+                } else {
+                    announcementBox.style.minWidth = '280px';
+                    announcementBox.style.fontSize = '1.2rem';
+                    announcementBox.style.top = '30px';
+                    announcementBox.style.right = '40px';
+                    announcementBox.style.padding = '18px 28px 14px 24px';
+                }
+            }
+        }
+
+        window.addEventListener('resize', adjustAnnouncementBoxForScreenSize);
+        adjustAnnouncementBoxForScreenSize();
+
+        // --- Navbar Highlighting Logic ---
+        function removeActiveClasses() {
+            navLinks.forEach(link => link.classList.remove('active'));
+        }
+
+        function setActiveLink(sectionId) {
+            const activeLink = document.querySelector(`.navbar-links a[href="#${sectionId}"], .navbar-blog-btn[href="#${sectionId}"]`);
+            if (activeLink) {
+                removeActiveClasses();
+                activeLink.classList.add('active');
+                console.log(`Highlighted section: ${sectionId}`);
+            } else {
+                console.warn(`No link found for section ID: ${sectionId}`);
+            }
+        }
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.3
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            if (scrollLocked && !rotationCompleted) {
+                console.log('Scroll locked, skipping navbar update');
+                return;
+            }
+
+            let highestRatio = 0;
+            let activeSectionId = null;
+
+            entries.forEach(entry => {
+                if (entry.isIntersecting && entry.intersectionRatio > highestRatio) {
+                    highestRatio = entry.intersectionRatio;
+                    activeSectionId = entry.target.id;
+                }
+            });
+
+            if (activeSectionId) {
+                setActiveLink(activeSectionId);
+            }
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                removeActiveClasses();
+                this.classList.add('active');
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    // Reset scroll lock and wheel states when navigating
+                    scrollLocked = false;
+                    isWheelActive = false;
+                    rotationCompleted = true;
+                    body.classList.remove('scroll-locked');
+                    if (scrollHint) scrollHint.classList.add('hidden');
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                    console.log(`Clicked link: ${targetId}`);
+                } else {
+                    console.warn(`Target section not found: ${targetId}`);
+                }
+            });
+        });
+
+        // Fallback: Check scroll position on manual scroll
+        window.addEventListener('scroll', () => {
+            if (scrollLocked && isWheelActive) return;
+
+            let closestSection = null;
+            let minDistance = Infinity;
+
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                const distance = Math.abs(rect.top);
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestSection = section.id;
+                }
+            });
+
+            if (closestSection) {
+                setActiveLink(closestSection);
+            }
+        });
+
+        console.log('Page initialization complete');
+    });
+</script>
+<!--</script>-->
+
+
+<!--</script>-->
+</body>
+</html>

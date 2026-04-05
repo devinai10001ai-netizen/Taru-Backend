@@ -1,0 +1,420 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaruGuardians Leadership Team</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Team Organizers Section */
+    .team-organizers-section {
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      background: #000000 !important;
+      padding: 48px 0;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .team-organizers-title {
+      color: #fff;
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 36px;
+      font-family: 'Inter', Arial, sans-serif;
+      letter-spacing: 1.2px;
+    }
+
+    .team-organizers-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .organizer-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      width: 240px; /* Reduced size */
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(.4,2,.6,1), box-shadow 0.28s cubic-bezier(.4,2,.6,1), z-index 0.18s;
+      z-index: 1;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .organizer-card:hover,
+    .organizer-card:focus-within {
+      transform: scale(1.05) translateY(-12px);
+      box-shadow: 0 10px 28px #ffe06644, 0 6px 24px rgba(59,130,246,0.12), 0 0 0 3px #fff;
+      z-index: 10;
+    }
+
+    .organizer-card img {
+      width: 100%;
+      height: 240px; /* Fixed height for consistent image display */
+      object-fit: cover; /* Ensures images fit perfectly regardless of size */
+      object-position: center;
+      border-radius: 10px 10px 0 0;
+      display: block;
+      background: #e5e7eb;
+    }
+
+    .organizer-info {
+      background: #fff;
+      padding: 14px 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    .organizer-company {
+      font-size: 18px;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 3px;
+    }
+
+    .organizer-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: #757575;
+    }
+
+    /* Social Icons */
+    .organizer-social {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .social-icon {
+      width: 28px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .social-icon img {
+      width: 16px;
+      height: 16px;
+      filter: invert(0.6);
+      transition: filter 0.2s;
+    }
+
+    .social-icon:hover {
+      background: #ffe066;
+      transform: scale(1.1);
+    }
+
+    .social-icon:hover img {
+      filter: invert(0) brightness(0) sepia(1) hue-rotate(320deg) saturate(5);
+    }
+
+    /* Glow Button Styles */
+    .glow-btn {
+      padding: 10px 32px;
+      margin: 48px auto;
+      border: none;
+      border-radius: 24px;
+      background: linear-gradient(90deg, dodgerblue 0%, deepskyblue 100%);
+      color: #fff;
+      font-size: 1.1rem;
+      font-family: 'Inter', Arial, sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 8px dodgerblue, 0 0 16px dodgerblue, 0 0 24px dodgerblue;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.3s, background 0.3s;
+      display: inline-block;
+    }
+
+    .glow-btn::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 70%;
+      height: 60%;
+      background: radial-gradient(circle, rgba(51, 102, 255, 0.15) 0%, transparent 80%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-btn:hover {
+      box-shadow: 0 0 16px blue, 0 0 32px dodgerblue, 0 0 48px dodgerblue;
+      background: linear-gradient(90deg, dodgerblue 0%, deepskyblue 100%);
+    }
+
+    .glow-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 1200px) {
+      .organizer-card {
+        width: 200px;
+      }
+      .organizer-card img {
+        height: 200px;
+      }
+      .team-organizers-title {
+        font-size: 28px;
+      }
+      .team-organizers-container {
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .team-organizers-container {
+        gap: 12px;
+      }
+      .organizer-card {
+        width: 90vw;
+        max-width: 300px;
+        min-width: 0;
+      }
+      .organizer-card img {
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+<section class="team-organizers-section">
+  <h2 class="team-organizers-title">TaruGuardians Leadership Team</h2>
+  <div class="team-organizers-container">
+    <div class="organizer-card">
+      <img src="president.jpg" alt="President" />
+      <div class="organizer-social">
+        <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+        <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+        <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+      </div>
+      <div class="organizer-info">
+        <div class="organizer-company">President</div>
+        <div class="organizer-name">ROHAN KUMAR SINGH</div>
+      </div>
+    </div>
+    <div class="organizer-card">
+      <img src="black.webp" alt="Vice President" />
+      <div class="organizer-social">
+        <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+        <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+        <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+      </div>
+      <div class="organizer-info">
+        <div class="organizer-company">Vice President</div>
+        <div class="organizer-name">ANAND KUMAR JHA</div>
+      </div>
+    </div>
+    <div class="organizer-card">
+      <img src="black.webp" alt="JS Tech" />
+      <div class="organizer-social">
+        <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+        <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+        <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+      </div>
+      <div class="organizer-info">
+        <div class="organizer-company">JS TECH</div>
+        <div class="organizer-name">HARSHITA SINHA</div>
+      </div>
+    </div>
+    <div class="organizer-card">
+      <img src="black.webp" alt="JS Non Tech" />
+      <div class="organizer-social">
+        <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+        <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+        <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+      </div>
+      <div class="organizer-info">
+        <div class="organizer-company">JS Non TECH</div>
+        <div class="organizer-name">ADARSH RANJAN</div>
+      </div>
+    </div>
+    <div class="organizer-card">
+      <img src="black.webp" alt="Treasurer" />
+      <div class="organizer-social">
+        <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+        <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+        <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+      </div>
+      <div class="organizer-info">
+        <div class="organizer-company">TREASURER</div>
+        <div class="organizer-name">BISHNU CHATTERJEE</div>
+      </div>
+    </div>
+    <div class="organizer-card">
+      <img src="black.webp" alt="Tech Head" />
+      <div class="organizer-social">
+        <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+        <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+        <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+      </div>
+      <div class="organizer-info">
+        <div class="organizer-company">TECH HEAD</div>
+        <div class="organizer-name">ADI NATH BHAWANI</div>
+      </div>
+    </div>
+    <div class="organizer-card">
+      <img src="black.webp" alt="Program Head" />
+      <div class="organizer-social">
+        <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+        <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+        <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+      </div>
+      <div class="organizer-info">
+        <div class="organizer-company">Program HEAD</div>
+        <div class="organizer-name">ARYAN RAJ</div>
+      </div>
+    </div>
+    <div class="organizer-card">
+      <img src="images43.png" alt="Program Head" />
+      <div class="organizer-social">
+        <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+        <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+        <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+      </div>
+      <div class="organizer-info">
+        <div class="organizer-company">Program HEAD</div>
+        <div class="organizer-name">MANISH KUMAR</div>
+      </div>
+    </div>
+    <div class="organizer-card">
+      <img src="Adminstrativehead.jpg" alt="Administrative Head" />
+      <div class="organizer-social">
+        <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+        <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+        <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+      </div>
+      <div class="organizer-info">
+        <div class="organizer-company">Adminstrative Head</div>
+        <div class="organizer-name">MOHIT KUMAR SINGH</div>
+      </div>
+    </div>
+    <div class="organizer-card">
+      <img src="images43.png" alt="Administrative Head" />
+      <div class="organizer-social">
+        <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+        <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+        <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+      </div>
+      <div class="organizer-info">
+        <div class="organizer-company">Adminstrative Head</div>
+        <div class="organizer-name">SHUBHAM PRASAD</div>
+      </div>
+    </div>
+    < Hawkins>
+    <div class="organizer-social">
+      <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+      <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+      <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+    </div>
+    <div class="organizer-info">
+      <div class="organizer-company">Management Head</div>
+      <div class="organizer-name">BHUMIKA SINGH</div>
+    </div>
+  </div>
+  <div class="organizer-card">
+    <img src="managementhead2.jpg" alt="Management Head" />
+    <div class="organizer-social">
+      <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+      <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+      <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+    </div>
+    <div class="organizer-info">
+      <div class="organizer-company">Management Head</div>
+      <div class="organizer-name">PRASOON KUMAR</div>
+    </div>
+  </div>
+  <div class="organizer-card">
+    <img src="mediahead.jpg" alt="Media Head" />
+    <div class="organizer-social">
+      <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+      <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+      <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+    </div>
+    <div class="organizer-info">
+      <div class="organizer-company">MEDIA HEAD</div>
+      <div class="organizer-name">SUPREETA ROY</div>
+    </div>
+  </div>
+  <div class="organizer-card">
+    <img src="mediahead2.jpg" alt="Media Head" />
+    <div class="organizer-social">
+      <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+      <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+      <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+    </div>
+    <div class="organizer-info">
+      <div class="organizer-company">MEDIA HEAD</div>
+      <div class="organizer-name">SANDEEP JHA</div>
+    </div>
+  </div>
+  <div class="organizer-card">
+    <img src="pr.jpg" alt="PR Head" />
+    <div class="organizer-social">
+      <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+      <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+      <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+    </div>
+    <div class="organizer-info">
+      <div class="organizer-company">PR HEAD</div>
+      <div class="organizer-name">UTSAV RAJ</div>
+    </div>
+  </div>
+  <div class="organizer-card">
+    <img src="pr2.jpg" alt="PR Head" />
+    <div class="organizer-social">
+      <a href="#" class="social-icon"><img src="linkedin-icon.png" alt="LinkedIn" /></a>
+      <a href="#" class="social-icon"><img src="instagram-icon.png" alt="Instagram" /></a>
+      <a href="#" class="social-icon"><img src="github-icon.png" alt="GitHub" /></a>
+    </div>
+    <div class="organizer-info">
+      <div class="organizer-company">PR HEAD</div>
+      <div class="organizer-name">ASHINA THAKUR</div>
+    </div>
+  </div>
+  </div>
+  <a href="aluminipage.html" target="_blank">
+    <button class="glow-btn"><span>SEE ALL TaruGuardians ALUMINI→</span></button>
+  </a>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const organizerCards = document.querySelectorAll('.organizer-card');
+    organizerCards.forEach(card => {
+      card.addEventListener('click', function () {
+        const name = this.querySelector('.organizer-name').textContent;
+        console.log(`Clicked on ${name}`);
+      });
+    });
+  });
+</script>
+</body>
+</html>
+```

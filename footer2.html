@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DevClub IITD Footer Example</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome CDN for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            background: #000;
+            margin: 0;
+            padding: 0;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .footer {
+            background: #000;
+            padding: 40px 0 0 0;
+            width: 100%;
+        }
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+        .footer-section {
+            flex: 1 1 220px;
+            min-width: 200px;
+            margin-bottom: 24px;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .footer-logo img {
+            height: 32px;
+            margin-right: 10px;
+        }
+        .footer-logo span {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        .footer-section ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1em;
+            transition: color 0.2s;
+        }
+        .footer-section ul li a:hover {
+            color: #6ea8fe;
+        }
+        .footer-section b {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        .footer-contact {
+            margin-top: 12px;
+        }
+        .footer-contact div {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 1em;
+        }
+        .footer-contact i {
+            margin-right: 8px;
+            color: #fff;
+        }
+        .footer-social {
+            margin-top: 12px;
+            margin-bottom: 8px;
+        }
+        .footer-social a {
+            color: #fff;
+            margin-right: 14px;
+            font-size: 1.4em;
+            transition: color 0.2s;
+            vertical-align: middle;
+        }
+        .footer-social a:hover {
+            color: #6ea8fe;
+        }
+        .footer-follow-desc {
+            color: #ccc;
+            font-size: 0.98em;
+            margin-top: 6px;
+        }
+        .footer-hr {
+            border: 0;
+            border-top: 1px solid #444;
+            margin: 24px 0 16px 0;
+            width: 95%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .footer-bottom {
+            text-align: center;
+            color: #aaa;
+            font-size: 0.97em;
+            padding-bottom: 20px;
+        }
+        .footer-bottom span {
+            color: #e25555;
+            font-size: 1.1em;
+            vertical-align: middle;
+            margin: 0 2px;
+        }
+        @media (max-width: 900px) {
+            .footer-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+            }
+            .footer-section {
+                min-width: 0;
+                width: 100%;
+                margin-bottom: 24px;
+            }
+            .footer-hr {
+                width: 100%;
+            }
+        }
+        .footer-blog-btn {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 18px;
+            padding: 10px 26px;
+            border: 1.5px solid #6ea8fe;
+            border-radius: 28px;
+            background: transparent;
+            color: #6ea8fe;
+            font-size: 1.08em;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+            cursor: pointer;
+        }
+        .footer-blog-btn:hover {
+            background: #6ea8fe;
+            color: #fff;
+        }
+        .footer-blog-btn .arrow {
+            margin-left: 10px;
+            font-size: 1.2em;
+            transition: transform 0.2s;
+        }
+        .footer-blog-btn:hover .arrow {
+            transform: translateX(4px);
+        }
+
+    </style>
+</head>
+<body>
+<footer class="footer">
+    <div class="footer-container">
+        <!-- About Section -->
+        <div class="footer-section">
+            <div class="footer-logo">
+                <img src="tarulogo.png" alt="DevClub Logo">
+                <span>TaruGuardians</span>
+            </div>
+
+            <div style="color:#ccc;">
+                As trees grow with deep roots, we grow with deep tech.
+                From seeds of code to canopies of change —
+                building a greener, smarter future.
+
+            </div>
+            (Turn Passion Into Purpose)
+        </div>
+        <!-- Quick Links with Blog Button -->
+        <div class="footer-section">
+
+
+            <a href="#" class="footer-blog-btn">
+                Our Blog
+                <span class="arrow"></span>
+            </a>
+        </div>
+        <!-- Contact -->
+        <div class="footer-section">
+            <b>Contact</b>
+            <div class="footer-contact">
+                <div><i class="fas fa-envelope"></i>Taruguradians25@gmail.com</div>
+<!--                <div><i class="fas fa-map-marker-alt"></i>IIT Delhi, Hauz Khas, New Delhi-110016</div>-->
+            </div>
+        </div>
+        <!-- Social -->
+        <div class="footer-section">
+            <b>Follow Us</b>
+            <div class="footer-social">
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+            <div class="footer-follow-desc">
+                Stay updated with our latest news, events, and Workshops!
+            </div>
+        </div>
+    </div>
+    <hr class="footer-hr">
+    <div class="footer-bottom">
+        &copy; 2025 TaruGuardians. All rights reserved.<br>
+<!--        Made with <span>&#10084;</span> by DevClub IITD-->
+    </div>
+</footer>
+</body>
+</html>

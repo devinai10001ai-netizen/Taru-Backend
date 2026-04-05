@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaruGuardians' elite placements: unmatched coding brilliance with a hint of nature's edge.">
+    <meta name="keywords" content="TaruGuardians, coding club, elite placements, tech supremacy">
+    <meta name="author" content="TaruGuardians Apex">
+    <title>TaruGuardians Elite</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡🌿</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background: #000;
+            color: #FFF;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        :focus {
+            outline: 3px solid #00F6A3;
+        }
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 15px 30px;
+            z-index: 100;
+            text-align: center;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #00F6A3;
+            text-shadow: 0 0 15px #00F6A3;
+        }
+        #main-section {
+            position: relative;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 100px 20px;
+            overflow: hidden;
+        }
+        #background-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .content-wrapper {
+            z-index: 1;
+            max-width: 1400px;
+            text-align: center;
+        }
+        .content-wrapper h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: #00F6A3;
+            text-shadow: 0 0 20px #00F6A3;
+            margin-bottom: 20px;
+            animation: glow 2s infinite alternate;
+        }
+        .content-wrapper p {
+            font-size: 1.2rem;
+            color: #CCC;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        .placement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+        }
+        .placement-card {
+            perspective: 1000px;
+            height: 280px;
+            transition: transform 0.5s ease;
+        }
+        .placement-card:hover {
+            transform: scale(1.05);
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 246, 163, 0.3);
+        }
+        .placement-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .card-front {
+            background: #111;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+        }
+        .card-front img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .card-front h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #00F6A3;
+            margin: 10px 0 5px;
+        }
+        .card-front p {
+            font-size: 0.9rem;
+            color: #BBB;
+        }
+        .card-back {
+            background: linear-gradient(135deg, #111, #000);
+            transform: rotateY(180deg);
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .card-back p {
+            font-size: 0.9rem;
+            color: #CCC;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #00F6A3, #00B377);
+            color: #000;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 246, 163, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 246, 163, 0.7);
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00F6A3; }
+            to { text-shadow: 0 0 20px #00F6A3, 0 0 30px #00F6A3; }
+        }
+        @media (max-width: 768px) {
+            .content-wrapper h1 { font-size: 2.5rem; }
+            .content-wrapper p { font-size: 1rem; }
+            .placement-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+            .placement-card { height: 240px; }
+            .card-front img { height: 140px; }
+        }
+        .glitch-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+            background: rgba(0, 246, 163, 0.1);
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+<section id="main-section">
+    <div id="background-canvas"></div>
+    <div class="glitch-layer" id="glitch1"></div>
+    <div class="glitch-layer" id="glitch2"></div>
+    <div class="content-wrapper">
+        <h1>Our Placed members</h1>
+        <p>TaruGuardians is not just a green club.It’s the powerhouse where most members secure top-tier placements.</p>
+        <div class="placement-grid">
+            <div class="placement-card" data-details="Prakash Kumar, coding titan, rules the tech realm with elite placement.">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="prakash bhaiya.png" alt="Prakash Kumar" loading="lazy">
+                        <h3>Prakash Kumar</h3>
+                        <p>#Placed</p>
+                    </div>
+                    <div class="card-back">
+                        <p>Prakash Kumar, coding titan, rules the tech realm with elite placement.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="placement-card" data-details="Pushkar Aditya, electronics & code maestro, conquers Visteon with cutting-edge innovation.">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="treasurer.png" alt="Pushkar Aditya" loading="lazy">
+                        <h3>Pushkar Aditya</h3>
+                        <p>Visteon</p>
+                    </div>
+                    <div class="card-back">
+                        <p>Pushkar Aditya, electronics & code maestro, conquers Visteon with cutting-edge innovation.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="placement-card" data-details="Hrithik Bhadani, mech-code fusion king, secures elite placement with raw tech power.">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="event.png" alt="Hrithik Bhadani" loading="lazy">
+                        <h3>Hrithik Bhadani</h3>
+                        <p>#Placed</p>
+                    </div>
+                    <div class="card-back">
+                        <p>Hrithik Bhadani, mech-code fusion king, secures elite placement with raw tech power.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="placement-card" data-details="Aashish Kishore, tech overlord, dominates Infosys with flawless code mastery.">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="techhead.png" alt="Aashish Kishore" loading="lazy">
+                        <h3>Aashish Kishore</h3>
+                        <p>Infosys</p>
+                    </div>
+                    <div class="card-back">
+                        <p>Aashish Kishore, tech overlord, dominates Infosys with flawless code mastery.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="placement-card" data-details="Namya Singh, event-code prodigy, shines at Infosys with supreme technical finesse.">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="event2.png" alt="Namya Singh" loading="lazy">
+                        <h3>Namya Singh</h3>
+                        <p>Infosys</p>
+                    </div>
+                    <div class="card-back">
+                        <p>Namya Singh, event-code prodigy, shines at Infosys with supreme technical finesse.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="placement-card" data-details="Manyata Manas, media-code visionary, owns Infosys with elite creative-tech fusion.">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="mediahead.png" alt="Manyata Manas" loading="lazy">
+                        <h3>Manyata Manas</h3>
+                        <p>Infosys</p>
+                    </div>
+                    <div class="card-back">
+                        <p>Manyata Manas, media-code visionary, owns Infosys with elite creative-tech fusion.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+<!--        <a href="#join" class="cta-button">Join the Apex</a>-->
+    </div>
+</section>
+<script>
+    function initBackground() {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.getElementById('background-canvas').appendChild(renderer.domElement);
+
+        // Enhanced Particle System
+        const particleCount = 500;
+        const particlesGeometry = new THREE.BufferGeometry();
+        const posArray = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+        const sizes = new Float32Array(particleCount);
+
+        for (let i = 0; i < particleCount * 3; i += 3) {
+            posArray[i] = (Math.random() - 0.5) * 20;
+            posArray[i + 1] = (Math.random() - 0.5) * 20;
+            posArray[i + 2] = (Math.random() - 0.5) * 20;
+            colors[i] = Math.random() > 0.5 ? 0 : 0.964;
+            colors[i + 1] = 0.964;
+            colors[i + 2] = 0.639;
+            sizes[i / 3] = Math.random() * 0.03 + 0.01;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        particlesGeometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+        const material = new THREE.PointsMaterial({
+            size: 0.02,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.6,
+            blending: THREE.AdditiveBlending,
+            sizeAttenuation: true
+        });
+
+        const particles = new THREE.Points(particlesGeometry, material);
+        scene.add(particles);
+
+        // Glowing Grid
+        const gridGeometry = new THREE.BufferGeometry();
+        const gridVertices = [];
+        const gridSize = 20;
+        const gridStep = 1;
+        for (let i = -gridSize; i <= gridSize; i += gridStep) {
+            gridVertices.push(-gridSize, 0, i);
+            gridVertices.push(gridSize, 0, i);
+            gridVertices.push(i, 0, -gridSize);
+            gridVertices.push(i, 0, gridSize);
+        }
+        gridGeometry.setAttribute('position', new THREE.Float32BufferAttribute(gridVertices, 3));
+        const gridMaterial = new THREE.LineBasicMaterial({
+            color: 0x00F6A3,
+            transparent: true,
+            opacity: 0.2
+        });
+        const gridLines = new THREE.LineSegments(gridGeometry, gridMaterial);
+        gridLines.position.y = -5;
+        scene.add(gridLines);
+
+        camera.position.z = 10;
+
+        // GSAP Animations
+        gsap.to(particles.rotation, {
+            y: Math.PI * 2,
+            duration: 20,
+            repeat: -1,
+            ease: 'none'
+        });
+
+        gsap.to(gridLines.position, {
+            y: -3,
+            duration: 5,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+        });
+
+        gsap.to(gridMaterial, {
+            opacity: 0.5,
+            duration: 2,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+        });
+
+        // Glitch Effect
+        gsap.to('#glitch1', {
+            opacity: 0.3,
+            duration: 0.1,
+            repeat: -1,
+            repeatDelay: Math.random() * 5 + 2,
+            ease: 'none'
+        });
+        gsap.to('#glitch2', {
+            opacity: 0.2,
+            x: '+=10',
+            duration: 0.05,
+            repeat: -1,
+            repeatDelay: Math.random() * 4 + 3,
+            ease: 'none'
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particlesGeometry.attributes.position.array.forEach((_, i) => {
+                if (i % 3 === 1) {
+                    particlesGeometry.attributes.position.array[i] += Math.sin(Date.now() * 0.001 + i) * 0.001;
+                }
+            });
+            particlesGeometry.attributes.position.needsUpdate = true;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    }
+
+    gsap.utils.toArray('.placement-card').forEach((card, i) => {
+        gsap.from(card, {
+            opacity: 0,
+            y: 50,
+            duration: 0.8,
+            ease: 'power3.out',
+            delay: i * 0.1,
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 85%'
+            }
+        });
+    });
+
+    initBackground();
+</script>
+</body>
+</html>

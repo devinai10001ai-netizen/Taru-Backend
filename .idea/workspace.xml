@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0e0a08ce-4dcb-4a0e-854f-c95ddc38a325" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Dockerfile" />
+        <option value="tsconfig.json" />
+        <option value="JavaScript File" />
+        <option value="HTML File" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="32dpKrxjRFkFzejpVIJ3rTf2XTn" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;JavaScript Debug.resposnive event page 2.html.executor&quot;: &quot;Run&quot;,
+    &quot;JavaScript Debug.taruguardians first page experiment.html.executor&quot;: &quot;Run&quot;,
+    &quot;Node.js.passport.js.executor&quot;: &quot;Debug&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Aditya/Downloads/Taruguardians Web&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Aditya\Downloads\Taruguardians Web" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Aditya\Downloads\Taruguardians Web\TARUGUARDIANS BACKEND\node_modules" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="passport.js" type="NodeJSConfigurationType" temporary="true" nameIsGenerated="true" path-to-js-file="$PROJECT_DIR$/TARUGUARDIANS BACKEND/passport.js" working-dir="$PROJECT_DIR$/TARUGUARDIANS BACKEND">
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Node.js.passport.js" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-5c90d61e3bab-JavaScript-WS-242.23726.96" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0e0a08ce-4dcb-4a0e-854f-c95ddc38a325" name="Changes" comment="" />
+      <created>1757760343951</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1757760343951</updated>
+      <workItem from="1757760344799" duration="9323000" />
+      <workItem from="1757823481180" duration="4788000" />
+      <workItem from="1757846137942" duration="409000" />
+      <workItem from="1757861374704" duration="4408000" />
+      <workItem from="1757869469169" duration="2390000" />
+      <workItem from="1757872684082" duration="3643000" />
+      <workItem from="1757877916953" duration="9344000" />
+      <workItem from="1757908636959" duration="13001000" />
+      <workItem from="1757930147593" duration="3617000" />
+      <workItem from="1757941320062" duration="3726000" />
+      <workItem from="1757953481832" duration="17762000" />
+      <workItem from="1758010132872" duration="351000" />
+      <workItem from="1758011178813" duration="174000" />
+      <workItem from="1758011803350" duration="1093000" />
+      <workItem from="1758013068455" duration="83000" />
+      <workItem from="1758022293516" duration="341000" />
+      <workItem from="1758034391008" duration="22000" />
+      <workItem from="1758034428307" duration="7157000" />
+      <workItem from="1758123475023" duration="552000" />
+      <workItem from="1758127424541" duration="3188000" />
+      <workItem from="1758131302154" duration="903000" />
+      <workItem from="1758303167438" duration="3906000" />
+      <workItem from="1758342165670" duration="2185000" />
+      <workItem from="1758345042268" duration="1144000" />
+      <workItem from="1758361817272" duration="12864000" />
+      <workItem from="1758629395385" duration="1332000" />
+      <workItem from="1758690127346" duration="3329000" />
+      <workItem from="1758778657666" duration="1617000" />
+      <workItem from="1758814685562" duration="3847000" />
+      <workItem from="1758825367577" duration="10239000" />
+      <workItem from="1758890838483" duration="21149000" />
+      <workItem from="1758955864487" duration="2082000" />
+      <workItem from="1758970637451" duration="5945000" />
+      <workItem from="1759030253315" duration="1229000" />
+      <workItem from="1759132871217" duration="1352000" />
+      <workItem from="1759437517334" duration="9220000" />
+      <workItem from="1759515278681" duration="10298000" />
+      <workItem from="1759567139202" duration="652000" />
+      <workItem from="1759703129808" duration="95000" />
+      <workItem from="1759825190726" duration="5298000" />
+      <workItem from="1760125432895" duration="5829000" />
+      <workItem from="1760560299650" duration="316000" />
+      <workItem from="1760561585363" duration="1301000" />
+      <workItem from="1760638049620" duration="3054000" />
+      <workItem from="1760641275935" duration="174000" />
+      <workItem from="1760695903185" duration="985000" />
+      <workItem from="1760718034750" duration="638000" />
+      <workItem from="1760722532946" duration="3186000" />
+      <workItem from="1760765328796" duration="52000" />
+      <workItem from="1760767758030" duration="3570000" />
+      <workItem from="1760929416488" duration="1277000" />
+      <workItem from="1760973518853" duration="4798000" />
+      <workItem from="1761026524329" duration="238000" />
+      <workItem from="1761027130908" duration="715000" />
+      <workItem from="1761051526275" duration="974000" />
+      <workItem from="1761238427601" duration="3982000" />
+      <workItem from="1761276210109" duration="2376000" />
+      <workItem from="1761281084319" duration="18000" />
+      <workItem from="1761283902810" duration="306000" />
+      <workItem from="1761284614257" duration="364000" />
+      <workItem from="1761285676144" duration="1640000" />
+      <workItem from="1761322677019" duration="3761000" />
+      <workItem from="1761361879104" duration="681000" />
+      <workItem from="1761402702929" duration="526000" />
+      <workItem from="1761412606935" duration="472000" />
+      <workItem from="1761413976060" duration="770000" />
+      <workItem from="1761441156518" duration="690000" />
+      <workItem from="1761463208809" duration="921000" />
+      <workItem from="1761761260358" duration="277000" />
+      <workItem from="1761796305994" duration="435000" />
+      <workItem from="1761829608716" duration="534000" />
+      <workItem from="1762002547531" duration="2194000" />
+      <workItem from="1762006640769" duration="3503000" />
+      <workItem from="1762015169438" duration="2097000" />
+      <workItem from="1762018100257" duration="984000" />
+      <workItem from="1762257177968" duration="5363000" />
+      <workItem from="1762353919676" duration="752000" />
+      <workItem from="1762355011891" duration="845000" />
+      <workItem from="1762678584426" duration="2154000" />
+      <workItem from="1762681005343" duration="3376000" />
+      <workItem from="1762688535542" duration="630000" />
+      <workItem from="1762846671422" duration="681000" />
+      <workItem from="1763034410073" duration="7000" />
+      <workItem from="1763798806283" duration="1674000" />
+      <workItem from="1764743883138" duration="7407000" />
+      <workItem from="1764787007926" duration="699000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/tech wheel working.html</url>
+          <line>5613</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/kshitij iit kharapur.html</url>
+          <line>6318</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

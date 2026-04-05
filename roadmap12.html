@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taru Roadmap page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 80px 0 0 0; /* space for sticky navbar */
+            font-family: 'Inter', Arial, sans-serif;
+            background: #18191a;
+            color: #fff;
+        }
+
+        /* === Navbar === */
+        header.modern-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0;
+            background: linear-gradient(
+                    270deg,
+                    rgba(255,255,255,0.15),
+                    rgba(255,255,255,0.05),
+                    rgba(255,255,255,0.15)
+            );
+            background-size: 600% 600%;
+            animation: waterFlow 15s ease infinite;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            font-family: 'Inter', sans-serif;
+        }
+        @keyframes waterFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .navbar-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 40px;
+        }
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        /* Animated Arrows */
+        .logo-arrow {
+            font-size: 38px;
+            font-weight: bold;
+            color: #3b82f6;
+            margin: 0 10px;
+            user-select: none;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+        }
+        .logo-arrow.left {
+            animation: arrowUpDownA 2.2s ease-in-out infinite;
+        }
+        .logo-arrow.right {
+            animation: arrowUpDownB 2.2s ease-in-out infinite;
+        }
+        @keyframes arrowUpDownA {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-12px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(12px); }
+            100% { transform: translateY(0); }
+        }
+        @keyframes arrowUpDownB {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(12px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+        .navbar-logo img {
+            height: 40px;
+            margin: 0 12px;
+            animation: upDownLogo 2.2s ease-in-out infinite;
+        }
+        @keyframes upDownLogo {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-8px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(8px); }
+            100% { transform: translateY(0); }
+        }
+        .navbar-logo span {
+            font-size: 20px;
+            font-weight: 600;
+            color: #222;
+            margin-left: 8px;
+        }
+        .navbar-center {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 30px;
+        }
+        .navbar-links a {
+            color: #222;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .navbar-links a.active,
+        .navbar-links a:hover {
+            background-color: #a41034;
+            color: #fff;
+        }
+        .navbar-blog-btn {
+            background: #193d7a;
+            color: #fff !important;
+            font-weight: 600;
+            border: none;
+            border-radius: 28px;
+            padding: 12px 34px;
+            font-size: 17px;
+            margin-left: 24px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: background 0.2s, color 0.2s, box-shadow 0.3s;
+            outline: none;
+            box-shadow: 0 2px 8px rgba(59,130,246,0.08);
+        }
+        .navbar-blog-btn:hover {
+            background: #1e2761;
+            color: #fff !important;
+            box-shadow: 0 0 20px 8px #2563eb, 0 0 48px 16px rgba(59,130,246,0.3);
+        }
+
+        /* === Modified Footer === */
+        .footer {
+            background-color: #000;
+            padding: 50px 20px;
+            text-align: center;
+            color: #fff;
+            font-family: 'Georgia', serif;
+        }
+        .footer-logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .footer img {
+            width: 100px;
+            border-radius: 50%;
+        }
+        .footer h2 {
+            margin: 0 0 30px;
+            font-weight: bold;
+        }
+        .footer-columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 30px;
+        }
+        .footer-column {
+            max-width: 300px;
+        }
+        .footer-column h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .footer-column p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .footer .blog-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: transparent;
+            border: 2px solid #007BFF;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            margin-top: 10px;
+        }
+        .footer .blog-button:hover {
+            background-color: #007BFF;
+        }
+        .footer .social-icons {
+            margin-top: 20px;
+        }
+        .footer .social-icons a {
+            color: white;
+            font-size: 24px;
+            margin: 0 10px;
+            transition: 0.3s ease;
+        }
+        .footer .social-icons a:hover {
+            color: #007BFF;
+        }
+        .footer small {
+            display: block;
+            padding: 20px 0 10px;
+            font-size: 14px;
+            color: #bbb;
+        }
+        .footer em {
+            font-family: cursive;
+            display: block;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+        /*.footer {*/
+        /*    background: #111;*/
+        /*    color: #fff;*/
+        /*    padding: 60px 0 18px 0;*/
+        /*    width: 100%;*/
+        /*    font-family: 'Inter', Arial, sans-serif;*/
+        /*}*/
+        /*.footer-content {*/
+        /*    max-width: 1200px;*/
+        /*    margin: 0 auto;*/
+        /*    display: flex;*/
+        /*    flex-direction: column;*/
+        /*    align-items: center;*/
+        /*    padding: 0 40px;*/
+        /*}*/
+        /*.footer-logo-container {*/
+        /*    text-align: center;*/
+        /*    margin-bottom: 30px;*/
+        /*    width: 100%;*/
+        /*}*/
+        /*.footer-logo {*/
+        /*    display: inline-block;*/
+        /*    margin-bottom: 15px;*/
+        /*}*/
+        /*.footer-logo img {*/
+        /*    height: 100px;*/
+        /*}*/
+        /*.footer-center-sub {*/
+        /*    font-size: 18px;*/
+        /*    font-weight: 600;*/
+        /*    margin-bottom: 30px;*/
+        /*}*/
+        /*.footer-main-content {*/
+        /*    display: flex;*/
+        /*    justify-content: space-between;*/
+        /*    width: 100%;*/
+        /*    flex-wrap: wrap;*/
+        /*}*/
+        /*.footer-left {*/
+        /*    flex: 1;*/
+        /*    min-width: 280px;*/
+        /*    text-align: left;*/
+        /*}*/
+        /*.footer-right {*/
+        /*    flex: 1;*/
+        /*    min-width: 280px;*/
+        /*    text-align: right;*/
+        /*}*/
+        /*.footer-left h2 {*/
+        /*    font-size: 26px;*/
+        /*    font-weight: 700;*/
+        /*    margin-bottom: 12px;*/
+        /*}*/
+        /*.footer-left p {*/
+        /*    font-size: 15px;*/
+        /*    color: #d1d5db;*/
+        /*    margin-bottom: 8px;*/
+        /*    line-height: 1.5;*/
+        /*}*/
+        /*.footer-left small {*/
+        /*    font-size: 13px;*/
+        /*    color: #ffe066;*/
+        /*}*/
+        /*.footer-contact {*/
+        /*    font-size: 17px;*/
+        /*    font-weight: 700;*/
+        /*    margin-bottom: 6px;*/
+        /*}*/
+        /*.footer-email {*/
+        /*    font-size: 15px;*/
+        /*    color: #fff;*/
+        /*    margin-bottom: 18px;*/
+        /*}*/
+        /*.footer-socials {*/
+        /*    margin-top: 8px;*/
+        /*}*/
+        /*.footer-socials a {*/
+        /*    display: inline-block;*/
+        /*    margin: 0 7px;*/
+        /*    font-size: 28px;*/
+        /*    color: #fff;*/
+        /*    transition: color 0.2s;*/
+        /*}*/
+        /*.footer-socials a:hover {*/
+        /*    color: #a41034;*/
+        /*}*/
+        /*.footer-right p {*/
+        /*    font-size: 15px;*/
+        /*    font-style: italic;*/
+        /*    color: #fff;*/
+        /*    margin-top: 10px;*/
+        /*}*/
+        /*.footer-bottom {*/
+        /*    text-align: center;*/
+        /*    color: #aaa;*/
+        /*    font-size: 15px;*/
+        /*    margin-top: 34px;*/
+        /*    letter-spacing: 1px;*/
+        /*    width: 100%;*/
+        /*}*/
+        /*@media (max-width: 768px) {*/
+        /*    .footer-main-content {*/
+        /*        flex-direction: column;*/
+        /*        align-items: center;*/
+        /*        gap: 30px;*/
+        /*    }*/
+        /*    .footer-left, .footer-right {*/
+        /*        text-align: center;*/
+        /*    }*/
+        /*}*/
+
+        /* === Container and Roadmap Styles === */
+        .container {
+            text-align: center;
+            padding: 50px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .roadmaps-title {
+            font-size: 3em;
+            margin-bottom: 50px;
+        }
+
+        .roadmap-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 4rem;
+            max-width: 1400px;
+            gap: 6rem 16rem;
+        }
+
+        .roadmap-card {
+            background: #23202a;
+            border-radius: 25px;
+            box-shadow: 0 0 30px 0 rgba(255, 0, 100, 0.2);
+            transition:
+                    box-shadow 0.3s cubic-bezier(.4,2,.6,1),
+                    transform 0.3s cubic-bezier(.4,2,.6,1),
+                    z-index 0s,
+                    background-color 0.3s ease;
+            cursor: pointer;
+            width: 500px;
+            height: 500px;
+            padding: 2rem;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .roadmap-card img {
+            width: 100%;
+            border-radius: 20px;
+            object-fit: cover;
+            height: 80%;
+            margin-bottom: 1.5rem;
+        }
+
+        .roadmap-card h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .roadmap-card:hover {
+            box-shadow: 0 0 80px 15px #ff6699, 0 0 150px 25px #ff6699;
+            transform: scale(1.05) translateY(-15px);
+            z-index: 10;
+            background-color: #ff6699;
+        }
+
+        @media (max-width: 1200px) {
+            .roadmap-grid {
+                gap: 6rem 8rem;
+            }
+            .roadmap-card {
+                width: 450px;
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .roadmap-grid {
+                gap: 6rem 6rem;
+            }
+            .roadmap-card {
+                width: calc(50% - 6rem);
+                height: auto;
+                aspect-ratio: 1 / 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .roadmap-grid {
+                gap: 6rem 4rem;
+            }
+            .roadmap-card {
+                width: calc(100% - 4rem);
+                height: auto;
+                aspect-ratio: 1 / 1;
+            }
+        }
+    </style>
+    <!-- For social icons (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="modern-navbar">
+    <div class="navbar-container">
+        <div class="navbar-logo">
+            <span class="logo-arrow left">&lt;</span>
+            <img src="tarulogo.png" alt="TaruGuardians Logo" />
+            TaruGuardians
+            <span class="logo-arrow right">&gt;</span>
+        </div>
+        <nav class="navbar-center">
+            <div class="navbar-links">
+                <a href="navbarsuccessful.html#home">Home</a>
+                <a href="navbarsuccessful.html#tech-wheel">Tech Tool</a>
+                <a href="navbarsuccessful.html#events">Events</a>
+                <a href="#" class="active">Roadmaps</a>
+                <a href="navbarsuccessful.html#projects">Projects</a>
+                <a href="navbarsuccessful.html#team">Team</a>
+                <a href="navbarsuccessful.html#alumni">Alumni</a>
+                <!--                <a href="navbarsuccessful.html#blog" class="navbar-blog-btn">Blog</a>-->
+            </div>
+        </nav>
+        <a href="#" class="navbar-blog-btn">Our Blog</a>
+    </div>
+</header>
+
+<!-- Main Content -->
+<div class="container">
+    <h1 class="roadmaps-title">Roadmaps By TaruGuardians Team</h1>
+    <div class="roadmap-grid">
+
+        <a href=" https://roadmap.sh/full-stack" target="_blank" style="text-decoration: none;">
+        <div class="roadmap-card">
+            <img src="web5.jpg" alt="Roadmap 1">
+            <h2>Web Development Roadmap</span>
+        </div>
+        </a>
+            <a href="https://roadmap.sh/devops" target="_blank" style="text-decoration: none;">
+        <div class="roadmap-card">
+            <img src="cp2.jpg" alt="Roadmap 2">
+            <h2>Competetive programming Roadmap</h2>
+        </div>
+            </a>
+                <a href="https://roadmap.sh/data-analyst" target="_blank" style="text-decoration: none;">
+        <div class="roadmap-card">
+            <img src="ios.jpg" alt="NLP Roadmap">
+            <h2>ios Development Roadmap</h2>
+        </div>
+                </a>
+                    <a href="https://roadmap.sh/android" target="_blank" style="text-decoration: none;">
+        <div class="roadmap-card">
+            <img src="gamedeveloper2.jpg" alt="Machine Learning Roadmap">
+            <h2>Game Development Roadmap</h2>
+        </div>
+                    </a>
+                        <a href="https://roadmap.sh/ios" target="_blank" style="text-decoration: none;">
+        <div class="roadmap-card">
+            <img src="app.jpg" alt="Competitive Programming Roadmap">
+            <h2>Android Development Roadmap</h2>
+        </div>
+                        </a>
+                            <a href="https://roadmap.sh/blockchain" target="_blank" style="text-decoration: none;">
+        <div class="roadmap-card">
+            <img src="blockchasin.jpg" alt="Information Security Roadmap">
+            <h2>Blockchain Developer Roadmap</h2>
+        </div>
+                            </a>
+                                <a href="https://roadmap.sh/cyber-security" target="_blank" style="text-decoration: none;">
+        <div class="roadmap-card">
+            <img src="cp.jpg" alt="Machine Learning Roadmap">
+            <h2>DSA Roadmap</h2>
+        </div>
+                                </a>
+                                    <a href="https://roadmap.sh/game-developer" target="_blank" style="text-decoration: none;">
+        <div class="roadmap-card">
+            <img src="architect.jpg" alt="Competitive Programming Roadmap">
+            <h2>Software Architect Roadmap</h2>
+        </div>
+                                    </a>
+                                        <a href="https://roadmap.sh/mlops" target="_blank" style="text-decoration: none;">
+        <div class="roadmap-card">
+            <img src="cyber%20security.jpg" alt="Information Security Roadmap">
+            <h2>Cyber Security Roadmap</h2>
+        </div>
+                                        </a>
+                                            <a href="https://roadmap.sh/software-architect" target="_blank" style="text-decoration: none;">
+        <div class="roadmap-card">
+            <img src="data%20analyst.jpg" alt="Machine Learning Roadmap">
+            <h2>Data Analyst Roadmap</h2>
+        </div>
+                                            </a>
+<!--                                                <a href="https://roadmap.sh/ai-data-scientist" target="_blank" style="text-decoration: none;">-->
+<!--        <div class="roadmap-card">-->
+<!--            <img src="ai%20data%20analyst.jpg" alt="Competitive Programming Roadmap">-->
+<!--            <h2>Competitive Programming Roadmap</h2>-->
+<!--        </div>-->
+<!--                                                </a>-->
+<!--                                                    <a href="https://roadmap.sh/postgresql-dba" target="_blank" style="text-decoration: none;">-->
+<!--        <div class="roadmap-card">-->
+<!--            <img src="web2.webp" alt="Information Security Roadmap">-->
+<!--            <h2>Information Security Roadmap</h2>-->
+<!--        </div>-->
+                                                    </a>
+    </div>
+</div>
+
+<!-- Footer -->
+
+<footer style="background-color: #000; color: #fff; padding: 40px 20px; font-family: Arial, sans-serif; position: relative; text-align: center;">
+    <!-- Font Awesome CDN for social media icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <!-- Logo and Tagline -->
+    <div style="text-align: center; margin-bottom: 20px;">
+        <img src="circlelogotaru.png" alt="TaruGuardians Logo" style="width: 100px; height: 100px; border-radius: 50%; display: block; margin: 0 auto 5px;">
+        <h3 style="font-size: 18px; color: #fff; margin: 0;">(TURN PASSION INTO PURPOSE)</h3>
+    </div>
+
+    <!-- Footer Content -->
+    <div style="display: flex; justify-content: space-around; flex-wrap: wrap; max-width: 1200px; margin: 0 auto;">
+        <!-- Description Section -->
+        <div style="margin: 20px; min-width: 200px;">
+            <h2 style="font-size: 24px; margin-bottom: 15px;">TaruGuardians</h2>
+            <p style="font-size: 14px; color: #ccc; line-height: 1.6; max-width: 300px;">
+                Just as trees grow with deep roots, we grow with deep tech. From seeds of code to canopies of change — building a greener, smarter future.
+            </p>
+            <p style="font-size: 12px; color: #ccc; margin-top: 10px;">(ROOTED IN NATURE, DRIVEN BY TECH)</p>
+        </div>
+
+        <!-- Blog Button Section -->
+        <div style="margin: 20px; min-width: 200px; display: flex; align-items: center; justify-content: center;">
+            <a href="#" style="background-color: #1e90ff; color: #fff; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-size: 16px;">Our Blog</a>
+        </div>
+
+        <!-- Contact Section -->
+        <div style="margin: 20px; min-width: 200px;">
+            <h3 style="font-size: 18px; margin-bottom: 15px;">Contact</h3>
+            <p style="font-size: 14px; color: #ccc;">Taru.Guardians@gmail.com</p>
+        </div>
+
+        <!-- Follow Us Section -->
+        <div style="margin: 20px; min-width: 200px;">
+            <h3 style="font-size: 18px; margin-bottom: 15px;">Follow Us</h3>
+            <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 10px;">
+                <a href="#" style="color: #ff69b4; font-size: 20px;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: #1e90ff; font-size: 20px;"><i class="fab fa-linkedin"></i></a>
+                <a href="#" style="color: #3b5998; font-size: 20px;"><i class="fab fa-facebook"></i></a>
+                <a href="#" style="color: #ff0000; font-size: 20px;"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p style="font-size: 12px; color: #ccc; font-style: italic;">Stay updated with our latest posts, events, and workshops</p>
+        </div>
+    </div>
+
+    <!-- Copyright Notice -->
+    <div style="text-align: center; margin-top: 20px; font-size: 12px; color: #ccc;">
+        © 2025 TaruGuardians. All rights reserved.
+    </div>
+</footer>
+<!--<footer class="footer">-->
+<!--    <div class="footer-content">-->
+<!--        <div class="footer-logo-container">-->
+<!--            <div class="footer-logo">-->
+<!--                <img src="circlelogotaru.png" alt="TaruGuardians Logo" />-->
+<!--            </div>-->
+<!--            <div class="footer-center-sub">(Turn Passion Into Purpose)</div>-->
+<!--        </div>-->
+
+<!--        <div class="footer-main-content">-->
+<!--            <div class="footer-left">-->
+<!--                <h2>TaruGuardians</h2>-->
+<!--                <p>As trees grow with deep roots, we grow with deep tech. From seeds of code to canopies of change — building a greener, smarter future.</p>-->
+<!--                <small>(ROOTED IN NATURE, DRIVEN BY TECH)</small>-->
+<!--            </div>-->
+<!--            <div class="footer-right">-->
+<!--                <div class="footer-contact">Contact</div>-->
+<!--                <div class="footer-email">TaruGuardians@gmail.com</div>-->
+<!--                <div style="font-weight:700; margin-bottom:8px;">Follow Us</div>-->
+<!--                <div class="footer-socials">-->
+<!--                    <a href="#"><i class="fab fa-instagram"></i></a>-->
+<!--                    <a href="#"><i class="fab fa-linkedin"></i></a>-->
+<!--                    <a href="#"><i class="fab fa-facebook"></i></a>-->
+<!--                    <a href="#"><i class="fab fa-youtube"></i></a>-->
+<!--                </div>-->
+<!--                <p>Stay updated with our latest posts, events, and Workshops!</p>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <div class="footer-bottom">-->
+<!--        © 2025 TaruGuardians. All rights reserved.-->
+<!--    </div>-->
+<!--</footer>-->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const navLinks = document.querySelectorAll('.navbar-links a, .navbar-blog-btn');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                window.location.href = href; // Redirect to index.html with hash
+            });
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the elite placed members of TaruGuardians, the premier technical coding club with a subtle touch of nature-inspired innovation. Our members secure top-tier placements in leading tech firms.">
+    <meta name="keywords" content="TaruGuardians, tech club, coding club, placements, student success, technology, innovation, premium club">
+    <meta name="author" content="TaruGuardians Elite Team">
+    <title>TaruGuardians Elite Placements</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿🚀</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;600&family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        /* Reset and Base Styles - Enhanced for Premium Feel */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto Mono', monospace;
+        }
+        body {
+            background: #040404;
+            color: #F0F0F0;
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+            min-height: 100vh;
+            font-smooth: antialiased;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Accessibility Enhancements */
+        :focus {
+            outline: 2px solid #00E676;
+            outline-offset: 3px;
+        }
+        /* Main Section - Luxurious Hero with Parallax and Subtle Nature Overlay */
+        #main-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1447433693259-c8549e68e1e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center/cover fixed;
+            padding: 80px 30px;
+            z-index: 1;
+            overflow: hidden;
+        }
+        #main-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(4, 4, 4, 0.95), rgba(4, 4, 4, 0.9)), url('https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center/cover fixed;
+            background-blend-mode: soft-light;
+            opacity: 0.08; /* Ultra-subtle nature infusion for 1% focus */
+            z-index: -1;
+        }
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .content-wrapper h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            letter-spacing: 3px;
+            color: #00E676;
+            text-shadow: 0 0 12px rgba(0, 230, 118, 0.4), 0 0 24px rgba(0, 230, 118, 0.2);
+            margin-bottom: 20px;
+            animation: glowPulse 2s infinite alternate ease-in-out;
+        }
+        .content-wrapper p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            max-width: 900px;
+            margin: 0 auto 50px;
+            color: #C8C8C8;
+            font-weight: 300;
+            line-height: 1.7;
+            animation: fadeInUp 1s ease-out;
+        }
+        /* Placement Grid - Premium Cards with 3D Tilt and Depth */
+        .placement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        .placement-card {
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.98), rgba(15, 15, 15, 0.98));
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(0, 230, 118, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+            cursor: pointer;
+            border: 1px solid rgba(0, 230, 118, 0.2);
+            perspective: 1000px;
+        }
+        .placement-card:hover {
+            transform: translateY(-8px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 15px 35px rgba(0, 230, 118, 0.25), inset 0 1px 0 rgba(0, 230, 118, 0.2);
+            border-color: rgba(0, 230, 118, 0.4);
+        }
+        .placement-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            transition: transform 0.4s ease, filter 0.4s ease;
+            loading: lazy;
+            filter: grayscale(20%);
+        }
+        .placement-card:hover img {
+            transform: scale(1.08);
+            filter: grayscale(0%);
+        }
+        .card-content {
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(180deg, #0A0A0A, #0F0F0F);
+        }
+        .card-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: #00E676;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px rgba(0, 230, 118, 0.3);
+        }
+        .card-content p {
+            font-size: 1rem;
+            color: #C8C8C8;
+            animation: none;
+            line-height: 1.4;
+            margin: 5px 0;
+        }
+        /* CTA Button - Premium Gradient with Hover Effects */
+        .cta-button {
+            display: inline-block;
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #00E676, #00C853);
+            color: #040404;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 40px;
+            transition: background 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+            box-shadow: 0 6px 15px rgba(0, 230, 118, 0.4);
+        }
+        .cta-button:hover {
+            background: linear-gradient(135deg, #00C853, #00E676);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 230, 118, 0.5);
+        }
+        /* Modal - Enhanced with Animations and Depth */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.96);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #0A0A0A, #0F0F0F);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 230, 118, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            animation: scaleIn 0.4s ease-out;
+            position: relative;
+        }
+        .modal-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: #00E676;
+            margin-bottom: 15px;
+            font-size: 2rem;
+            text-shadow: 0 0 8px rgba(0, 230, 118, 0.4);
+        }
+        .modal-content p {
+            color: #C8C8C8;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        .modal-content img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            color: #00E676;
+            cursor: pointer;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .close-modal:hover {
+            color: #00C853;
+            transform: rotate(90deg);
+        }
+        /* Footer - Elegant and Minimalist */
+        footer {
+            text-align: center;
+            padding: 50px 30px;
+            background: #040404;
+            font-size: 1rem;
+            color: #A8A8A8;
+            border-top: 1px solid rgba(0, 230, 118, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+        footer a {
+            color: #00E676;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: #00C853;
+        }
+        /* Advanced Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes glowPulse {
+            from { text-shadow: 0 0 12px rgba(0, 230, 118, 0.4); }
+            to { text-shadow: 0 0 24px rgba(0, 230, 118, 0.6); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        /* Particles - Enhanced for Premium Tech Aura with Subtle Green */
+        #particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* Parallax Effect */
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center/cover;
+            opacity: 0.05;
+            z-index: -2;
+            transform: translateZ(-1px) scale(1.1);
+        }
+        /* Responsive Design - Optimized for All Devices */
+        @media (max-width: 1200px) {
+            .content-wrapper h1 { font-size: 3.5rem; }
+            .content-wrapper p { font-size: 1.2rem; }
+            .placement-card img { height: 160px; }
+        }
+        @media (max-width: 992px) {
+            .content-wrapper h1 { font-size: 3rem; }
+            .content-wrapper p { font-size: 1.1rem; }
+            .placement-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
+        }
+        @media (max-width: 768px) {
+            .content-wrapper h1 { font-size: 2.5rem; }
+            .content-wrapper p { font-size: 1rem; max-width: 100%; }
+            .placement-card img { height: 140px; }
+            .placement-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
+            .modal-content { max-width: 90%; padding: 20px; }
+        }
+        @media (max-width: 576px) {
+            .content-wrapper h1 { font-size: 2rem; }
+            .cta-button { padding: 10px 30px; font-size: 0.9rem; }
+        }
+        /* Additional Premium Touches */
+        .highlight {
+            color: #00E676;
+            font-weight: 600;
+        }
+        .subtle-divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00E676, transparent);
+            margin: 30px auto;
+        }
+    </style>
+</head>
+<body>
+<section id="main-section">
+    <div id="particles"></div>
+    <div class="parallax-bg"></div>
+    <div class="content-wrapper">
+        <h1>Elite Placed Members of TaruGuardians</h1>
+        <p>TaruGuardians stands as the pinnacle of technical excellence—a coding powerhouse where 99% of our focus drives cutting-edge innovation in technology and programming. With a mere 1% nod to nature's harmony, we craft leaders who dominate the tech world, securing placements at the most prestigious firms. Witness the ultra-premium success stories of our elite members.</p>
+        <div class="subtle-divider"></div>
+        <div class="placement-grid">
+            <!-- Card 1 - Enhanced with Data Attributes for Modal -->
+            <div class="placement-card" data-details="Prakash Kumar, a coding virtuoso, has secured a top placement through his mastery in algorithms and software architecture. #ElitePlaced" data-img="prakash bhaiya.png">
+                <img src="prakash bhaiya.png" alt="Prakash Kumar - Elite Member" loading="lazy">
+                <div class="card-content">
+                    <h3>Prakash Kumar</h3>
+                    <p class="highlight">#Placed</p>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="placement-card" data-details="Pushkar Aditya, electronics and coding expert, placed at Visteon. His innovative projects blend hardware with sophisticated code for next-gen solutions." data-img="treasurer.png">
+                <img src="treasurer.png" alt="Pushkar Aditya - Elite Member" loading="lazy">
+                <div class="card-content">
+                    <h3>Pushkar Aditya</h3>
+                    <p class="highlight">Company: Visteon</p>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="placement-card" data-details="Hrithik Bhadani, mechanical engineering pro with a coding edge, has achieved elite placement status through relentless technical pursuits." data-img="event.png">
+                <img src="event.png" alt="Hrithik Bhadani - Elite Member" loading="lazy">
+                <div class="card-content">
+                    <h3>Hrithik Bhadani</h3>
+                    <p class="highlight">#Placed</p>
+                </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="placement-card" data-details="Aashish Kishore, tech head and coding maestro, placed at Infosys. Leading with premium code quality and innovative problem-solving." data-img="techhead.png">
+                <img src="techhead.png" alt="Aashish Kishore - Elite Member" loading="lazy">
+                <div class="card-content">
+                    <h3>Aashish Kishore</h3>
+                    <p class="highlight">Company: Infosys</p>
+                </div>
+            </div>
+            <!-- Card 5 -->
+            <div class="placement-card" data-details="Namya Singh, event coordinator with a strong coding foundation, secured placement at Infosys. Exemplifying technical prowess in every endeavor." data-img="event2.png">
+                <img src="event2.png" alt="Namya Singh - Elite Member" loading="lazy">
+                <div class="card-content">
+                    <h3>Namya Singh</h3>
+                    <p class="highlight">Company: Infosys</p>
+                </div>
+            </div>
+            <!-- Card 6 -->
+            <div class="placement-card" data-details="Manyata Manas, media head and coding enthusiast, placed at Infosys. Merging creativity with ultra-premium technical skills for outstanding results." data-img="mediahead.png">
+                <img src="mediahead.png" alt="Manyata Manas - Elite Member" loading="lazy">
+                <div class="card-content">
+                    <h3>Manyata Manas</h3>
+                    <p class="highlight">Company: Infosys</p>
+                </div>
+            </div>
+        </div>
+        <a href="#contact" class="cta-button">Join the Elite</a>
+    </div>
+</section>
+<!-- Modal - Now with Image and Detailed Description -->
+<div class="modal" id="placement-modal">
+    <div class="modal-content">
+        <span class="close-modal" aria-label="Close Modal">&times;</span>
+        <img id="modal-img" src="" alt="Member Image">
+        <h2 id="modal-title"></h2>
+        <p id="modal-details"></p>
+    </div>
+</div>
+<footer>
+    &copy; 2025 TaruGuardians. Crafted with premium code and visionary innovation. <a href="#">Contact Us</a> | <a href="#">Privacy Policy</a>
+</footer>
+<script>
+    // Enhanced Particles for Ultra-Premium Tech Vibe
+    function initParticles() {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('particles').appendChild(renderer.domElement);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particleCount = 300; // Increased for more density
+        const posArray = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+
+        for (let i = 0; i < particleCount * 3; i += 3) {
+            posArray[i] = (Math.random() - 0.5) * 15;
+            posArray[i + 1] = (Math.random() - 0.5) * 15;
+            posArray[i + 2] = (Math.random() - 0.5) * 15;
+            colors[i] = 0;
+            colors[i + 1] = 0.9;
+            colors[i + 2] = 0.4; // Subtle green tint
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const material = new THREE.PointsMaterial({
+            size: 0.01,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.4,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particles = new THREE.Points(particlesGeometry, material);
+        scene.add(particles);
+        camera.position.z = 6;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.y += 0.0003;
+            particles.rotation.x += 0.0002;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    }
+
+    // Modal Logic - Enhanced with Image and Details
+    const modal = document.getElementById('placement-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDetails = document.getElementById('modal-details');
+    const modalImg = document.getElementById('modal-img');
+    const closeModal = document.querySelector('.close-modal');
+    const grid = document.querySelector('.placement-grid');
+
+    grid.addEventListener('click', (e) => {
+        const card = e.target.closest('.placement-card');
+        if (card) {
+            const title = card.querySelector('h3').textContent;
+            const details = card.dataset.details;
+            const imgSrc = card.dataset.img;
+            modalTitle.textContent = title;
+            modalDetails.textContent = details;
+            modalImg.src = imgSrc;
+            modal.style.display = 'flex';
+            gsap.from('.modal-content', { scale: 0.95, opacity: 0, duration: 0.4, ease: 'power2.out' });
+        }
+    });
+
+    closeModal.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+
+    // Card Scroll Reveal with GSAP
+    gsap.utils.toArray('.placement-card').forEach((card, index) => {
+        gsap.from(card, {
+            opacity: 0,
+            y: 50,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 80%',
+                toggleActions: 'play none none reverse'
+            },
+            delay: index * 0.1
+        });
+    });
+
+    // Parallax Scrolling Effect
+    window.addEventListener('scroll', () => {
+        const parallax = document.querySelector('.parallax-bg');
+        const scrollPosition = window.pageYOffset;
+        parallax.style.transform = `translateY(${scrollPosition * 0.5}px)`;
+    });
+
+    // Start Particles
+    initParticles();
+</script>
+</body>
+</html>

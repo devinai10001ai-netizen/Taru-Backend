@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmicSingularity Multiverse Hub</title>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/shaders/DotScreenShader.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Audiowide&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000000; /* Absolute void */
+            font-family: 'Share Tech Mono', monospace;
+            overflow: hidden;
+        }
+        .loader-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #0F0F1A 0%, #000000 80%); /* Interstellar gradient */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 5s cubic-bezier(0.86, 0, 0.07, 1), transform 4s;
+            transform: perspective(2000px) translateZ(0) scale(1);
+        }
+        .loader-container.hidden {
+            opacity: 0;
+            transform: perspective(2000px) translateZ(-1000px) scale(0.5);
+            pointer-events: none;
+        }
+        #scene-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .progress-vortex {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            z-index: 2;
+            filter: drop-shadow(0 0 50px rgba(255, 0, 255, 0.9)); /* Magenta cosmic glow */
+        }
+        .progress-vortex__spiral {
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.86, 0, 0.07, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            stroke: url(#cosmicGradient);
+            stroke-linecap: round;
+            stroke-width: 15;
+            animation: singularityPulse 1.5s infinite;
+        }
+        @keyframes singularityPulse {
+            0%, 100% { filter: url(#cosmicGlow) brightness(1); }
+            50% { filter: url(#cosmicGlow) brightness(2.0); }
+        }
+        .progress-entropy {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #FF00FF; /* Magenta */
+            font-size: 3.5rem;
+            font-family: 'Audiowide', cursive;
+            font-weight: 700;
+            letter-spacing: 8px;
+            text-shadow: 0 0 30px rgba(255, 0, 255, 0.9), 0 0 60px rgba(255, 0, 255, 0.8);
+            z-index: 2;
+        }
+        .loader-vortex-text {
+            position: absolute;
+            bottom: 15%;
+            color: transparent;
+            font-size: 4rem;
+            font-family: 'Audiowide', cursive;
+            font-weight: 700;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #FF00FF, #00FFFF, #FFFFFF, #FF00FF); /* Multiverse spectrum */
+            background-size: 600%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: entropyWave 4s linear infinite;
+            z-index: 2;
+        }
+        @keyframes entropyWave {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 600% 50%; }
+        }
+        .content {
+            text-align: center;
+            color: #fff;
+            opacity: 0;
+            transition: opacity 5s cubic-bezier(0.86, 0, 0.07, 1), transform 4s;
+            transform: perspective(2000px) translateZ(-300px) rotateX(-15deg);
+        }
+        .content.visible {
+            opacity: 1;
+            transform: perspective(2000px) translateZ(0) rotateX(0deg);
+        }
+        .content h1 {
+            font-family: 'Audiowide', cursive;
+            font-size: 5.5rem;
+            letter-spacing: 10px;
+            background: linear-gradient(45deg, #FF00FF, #00FFFF); /* Cosmic gradient */
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 35px rgba(255, 0, 255, 0.8);
+        }
+        .content p {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 2rem;
+            letter-spacing: 5px;
+        }
+        svg.filters {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+        .fallback-loader {
+            display: none;
+            font-size: 3.5rem;
+            color: #FF00FF; /* Magenta */
+            font-family: 'Audiowide', cursive;
+            text-align: center;
+            animation: warpGlitch 1s infinite;
+        }
+        .fallback-loader.active {
+            display: block;
+        }
+        @keyframes warpGlitch {
+            0% { opacity: 0.8; transform: skew(0deg); }
+            20% { opacity: 1; transform: skew(5deg); }
+            40% { opacity: 0.8; transform: skew(-5deg); }
+            60% { opacity: 1; transform: skew(5deg); }
+            80% { opacity: 0.8; transform: skew(-5deg); }
+            100% { opacity: 1; transform: skew(0deg); }
+        }
+    </style>
+</head>
+<body>
+<div class="loader-container" id="loader" aria-busy="true">
+    <div id="scene-container"></div>
+    <svg class="filters">
+        <defs>
+            <filter id="cosmicGlow">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 30 -15" result="glow" />
+                <feBlend in="SourceGraphic" in2="glow" mode="overlay" />
+            </filter>
+        </defs>
+    </svg>
+    <svg class="progress-vortex" viewBox="0 0 400 400">
+        <defs>
+            <linearGradient id="cosmicGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#FF00FF;stop-opacity:1" /> <!-- Magenta -->
+                <stop offset="30%" style="stop-color:#00FFFF;stop-opacity:1" /> <!-- Cyan -->
+                <stop offset="60%" style="stop-color:#FFFFFF;stop-opacity:1" /> <!-- White -->
+                <stop offset="90%" style="stop-color:#00FFFF;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#FF00FF;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+        <circle class="progress-vortex__spiral" stroke-width="15" fill="transparent" r="180" cx="200" cy="200" />
+    </svg>
+    <div class="progress-entropy" id="progress-entropy">0%</div>
+    <div class="loader-vortex-text" id="loader-vortex-text">Igniting Singularity Core...</div>
+    <div class="fallback-loader" id="fallback-loader">Warping...</div>
+</div>
+<div class="content" id="content">
+    <h1>Multiverse Singularity Engaged</h1>
+    <p>Transcend dimensions into infinite realities and cosmic intelligence.</p>
+</div>
+<script>
+    // Enhanced Device Detection with Performance Metrics
+    function detectDevice() {
+        const isMobile = navigator.userAgent.match(/Mobi|Android/i) || window.innerWidth <= 768;
+        const performanceScore = navigator.hardwareConcurrency || 4; // Fallback to 4
+        return performanceScore < 8 || isMobile ? 'responsive_multiverse_mobile.html' : 'cosmic_singularity_core.html';
+    }
+
+    // WebGL2 and Extensions Check
+    function isWebGL2AdvancedSupported() {
+        const canvas = document.createElement('canvas');
+        const gl = canvas.getContext('webgl2');
+        return !!gl && !!gl.getExtension('EXT_color_buffer_float');
+    }
+
+    // Ultra Fallback with Warp Effect
+    function showFallbackLoader(redirectUrl) {
+        console.warn('Engaging fallback warp sequence');
+        document.getElementById('scene-container').style.display = 'none';
+        document.getElementById('progress-vortex').style.display = 'none';
+        document.getElementById('progress-entropy').style.display = 'none';
+        document.getElementById('loader-vortex-text').style.display = 'none';
+        document.getElementById('fallback-loader').classList.add('active');
+        let fallbackProgress = 0;
+        const fallbackInterval = setInterval(() => {
+            fallbackProgress += 1.2;
+            document.getElementById('fallback-loader').textContent = `Entangling... ${Math.round(fallbackProgress)}%`;
+            if (fallbackProgress >= 100) {
+                clearInterval(fallbackInterval);
+                setTimeout(() => {
+                    document.getElementById('loader').classList.add('hidden');
+                    window.location.href = redirectUrl;
+                }, 2000);
+            }
+        }, 30);
+    }
+
+    // Initialize Cosmic Loader
+    const redirectUrl = detectDevice();
+    if (!isWebGL2AdvancedSupported()) {
+        console.warn('Advanced WebGL2 not supported, activating fallback');
+        showFallbackLoader(redirectUrl);
+    } else {
+        try {
+            // Three.js Scene with Post-Processing
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(85, window.innerWidth / window.innerHeight, 0.001, 3000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2.5));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.getElementById('scene-container').appendChild(renderer.domElement);
+
+            // Composer for Post-Effects
+            const composer = new THREE.EffectComposer(renderer);
+            const renderPass = new THREE.RenderPass(scene, camera);
+            composer.addPass(renderPass);
+            const dotScreenPass = new THREE.ShaderPass(THREE.DotScreenShader);
+            dotScreenPass.uniforms['scale'].value = 4;
+            composer.addPass(dotScreenPass);
+            const copyPass = new THREE.ShaderPass(THREE.CopyShader);
+            composer.addPass(copyPass);
+
+            const controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.08;
+            controls.enableZoom = false;
+
+            // Singularity Core (Black Hole Simulation)
+            const coreGeometry = new THREE.DodecahedronGeometry(3, 6); // Ultra high-detail
+            const coreMaterial = new THREE.ShaderMaterial({
+                uniforms: {
+                    uTime: { value: 0 },
+                    uIntensity: { value: 1.5 },
+                    uColorX: { value: new THREE.Color(0xFF00FF) }, // Magenta
+                    uColorY: { value: new THREE.Color(0x00FFFF) } // Cyan
+                },
+                vertexShader: `
+                    varying vec3 vNormal;
+                    uniform float uTime;
+                    void main() {
+                        vNormal = normal;
+                        vec3 pos = position + cos(uTime * 0.8 + position * 3.0) * 0.15; // Singularity warp
+                        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+                    }
+                `,
+                fragmentShader: `
+                    uniform float uTime;
+                    uniform float uIntensity;
+                    uniform vec3 uColorX;
+                    uniform vec3 uColorY;
+                    varying vec3 vNormal;
+                    void main() {
+                        float entropy = cos(uTime * 4.0) * 0.5 + 0.5;
+                        vec3 color = mix(uColorX, uColorY, entropy);
+                        float accretion = pow(1.0 - abs(dot(vNormal, vec3(0,0,1))), 4.0);
+                        gl_FragColor = vec4(color * accretion, uIntensity * (1.0 + 0.5 * entropy));
+                    }
+                `,
+                transparent: true,
+                side: THREE.DoubleSide,
+                wireframe: true,
+                blending: THREE.AdditiveBlending
+            });
+            const core = new THREE.Mesh(coreGeometry, coreMaterial);
+            scene.add(core);
+
+            // Multiverse Particles (Wormholes, Stars, Nebulae)
+            const particleCount = 25000; // Massively increased for premium density
+            const particlesGeometry = new THREE.BufferGeometry();
+            const posArray = new Float32Array(particleCount * 3);
+            const velocities = new Float32Array(particleCount * 3);
+            const scales = new Float32Array(particleCount);
+            const colors = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount * 3; i += 3) {
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                const r = Math.pow(Math.random(), 0.2) * 30; // Spherical distribution
+                posArray[i] = r * Math.sin(phi) * Math.cos(theta);
+                posArray[i + 1] = r * Math.sin(phi) * Math.sin(theta);
+                posArray[i + 2] = r * Math.cos(phi);
+                velocities[i] = (Math.random() - 0.5) * 0.03;
+                velocities[i + 1] = (Math.random() - 0.5) * 0.03 + 0.015;
+                velocities[i + 2] = (Math.random() - 0.5) * 0.03;
+                scales[i / 3] = Math.random() * 0.25 + 0.08;
+                const hue = Math.random() > 0.6 ? [0.83, 1, 0.9] : Math.random() > 0.8 ? [0.5, 1, 0.9] : [0, 1, 1]; // Magentas, cyans, whites
+                colors[i] = hue[0]; colors[i + 1] = hue[1]; colors[i + 2] = hue[2];
+            }
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            particlesGeometry.setAttribute('scale', new THREE.BufferAttribute(scales, 1));
+            const particleMaterial = new THREE.PointsMaterial({
+                size: 0.2,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.98,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            const particles = new THREE.Points(particlesGeometry, particleMaterial);
+            scene.add(particles);
+
+            // Infinite Void Lighting (Event Horizon Illumination)
+            const ambientLight = new THREE.AmbientLight(0x101020, 1.5); // Deep void blue
+            scene.add(ambientLight);
+            const hemisphereLight = new THREE.HemisphereLight(0xFFFFFF, 0x000000, 2.0); // White top, black bottom
+            scene.add(hemisphereLight);
+            const rectAreaLight = new THREE.RectAreaLight(0x00FFFF, 3.5, 10, 10); // Cyan area
+            rectAreaLight.position.set(-15, -10, -15);
+            scene.add(rectAreaLight);
+            camera.position.set(0, 5, 15);
+            camera.lookAt(0, 0, 0);
+
+            // Multi-Input Interaction (Mouse, Touch, Gyro, Keyboard)
+            let inputX = 0, inputY = 0, inputZ = 0;
+            if (window.DeviceMotionEvent) {
+                window.addEventListener('devicemotion', (e) => {
+                    inputX = e.acceleration.x / 9.8 || 0;
+                    inputY = e.acceleration.y / 9.8 || 0;
+                    inputZ = e.acceleration.z / 9.8 || 0;
+                });
+            }
+            document.addEventListener('mousemove', (e) => {
+                inputX = (e.clientX / window.innerWidth) * 2 - 1;
+                inputY = -(e.clientY / window.innerHeight) * 2 + 1;
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') inputX -= 0.1;
+                if (e.key === 'ArrowRight') inputX += 0.1;
+                if (e.key === 'ArrowUp') inputY += 0.1;
+                if (e.key === 'ArrowDown') inputY -= 0.1;
+            });
+
+            // Premium Audio Engine for Multiverse Harmonics
+            let audioCtx;
+            function initAudio() {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                return audioCtx.state === 'running' ? Promise.resolve() : audioCtx.resume();
+            }
+            function synthesizeHarmonic(freqBase, modFreq, type = 'square', duration = 0.8, volume = 0.25) {
+                initAudio().then(() => {
+                    const oscillator = audioCtx.createOscillator();
+                    const modulator = audioCtx.createOscillator();
+                    const gainNode = audioCtx.createGain();
+                    const modGain = audioCtx.createGain();
+                    modulator.frequency.value = modFreq;
+                    modGain.gain.value = freqBase / 2;
+                    modulator.connect(modGain);
+                    modGain.connect(oscillator.frequency);
+                    oscillator.type = type;
+                    oscillator.frequency.value = freqBase;
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+                    gainNode.gain.setValueAtTime(volume, audioCtx.currentTime);
+                    modulator.start();
+                    oscillator.start();
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                    oscillator.stop(audioCtx.currentTime + duration);
+                    modulator.stop(audioCtx.currentTime + duration);
+                }).catch(err => console.warn('Harmonic synthesis error:', err));
+            }
+
+            // Supreme Particle Dynamics (Gravitational Pull, Wormhole Travel)
+            function evolveParticles() {
+                const time = performance.now() * 0.0004; // Optimized for supreme flow
+                const positions = particlesGeometry.attributes.position.array;
+                for (let i = 0; i < particleCount * 3; i += 3) {
+                    positions[i] += velocities[i] + inputX * 0.04 + inputZ * 0.02;
+                    positions[i + 1] += velocities[i + 1] + inputY * 0.04;
+                    positions[i + 2] += velocities[i + 2] + inputZ * 0.04;
+                    const distToCore = Math.sqrt(positions[i]**2 + positions[i+1]**2 + positions[i+2]**2);
+                    if (distToCore < 10) {
+                        const pull = (1 - distToCore / 10) * 0.002;
+                        velocities[i] -= positions[i] / distToCore * pull;
+                        velocities[i + 1] -= positions[i + 1] / distToCore * pull;
+                        velocities[i + 2] -= positions[i + 2] / distToCore * pull;
+                    }
+                    if (distToCore > 40) {
+                        const factor = 10 / distToCore;
+                        positions[i] *= factor;
+                        positions[i + 1] *= factor;
+                        positions[i + 2] *= factor;
+                        velocities[i] *= -0.9; // Intense rebound
+                        velocities[i + 1] *= -0.9;
+                        velocities[i + 2] *= -0.9;
+                    }
+                }
+                particlesGeometry.attributes.position.needsUpdate = true;
+                core.rotation.x += 0.01;
+                core.rotation.y += 0.015;
+                core.rotation.z += 0.005;
+                coreMaterial.uniforms.uTime.value = time;
+                coreMaterial.uniforms.uIntensity.value = 1.2 + Math.cos(time * 2.5) * 0.6;
+            }
+
+            // Vortex Progress with Multiverse Phases
+            const circle = document.querySelector('.progress-vortex__spiral');
+            const radius = circle.r.baseVal.value;
+            const circumference = 2 * Math.PI * radius;
+            circle.style.strokeDasharray = `${circumference} ${circumference}`;
+            circle.style.strokeDashoffset = circumference;
+            function setEntropy(percent) {
+                const offset = circumference - (percent / 100) * circumference;
+                circle.style.strokeDashoffset = offset;
+                document.getElementById('progress-entropy').textContent = `${Math.round(percent)}%`;
+            }
+
+            // Supreme Phase Evolution
+            let progress = 0;
+            const evolutionPhases = [
+                { max: 10, speed: 2.5, text: 'Collapsing Event Horizon...' },
+                { max: 30, speed: 2.0, text: 'Fusing Multiverse Layers...' },
+                { max: 50, speed: 1.7, text: 'Accelerating Wormhole Tunnels...' },
+                { max: 70, speed: 1.4, text: 'Igniting Cosmic Intelligence...' },
+                { max: 90, speed: 1.1, text: 'Transcending Realities...' },
+                { max: 100, speed: 0.8, text: 'Singularity Achieved...' }
+            ];
+            let currentEvolution = 0;
+            console.log('Commencing supreme evolution');
+            const evolutionInterval = setInterval(() => {
+                try {
+                    console.log('Evolution Level:', progress);
+                    progress += evolutionPhases[currentEvolution].speed;
+                    setEntropy(progress);
+                    document.getElementById('loader-vortex-text').textContent = evolutionPhases[currentEvolution].text;
+                    if (progress >= evolutionPhases[currentEvolution].max) {
+                        currentEvolution++;
+                        if (currentEvolution < evolutionPhases.length) {
+                            synthesizeHarmonic(250 + currentEvolution * 150, 5 + currentEvolution, 'square', 0.9, 0.28);
+                        }
+                        if (currentEvolution >= evolutionPhases.length) {
+                            clearInterval(evolutionInterval);
+                            setTimeout(() => {
+                                synthesizeHarmonic(200, 10, 'square', 1.5, 0.32);
+                                document.getElementById('loader').classList.add('hidden');
+                                window.location.href = redirectUrl;
+                            }, 3000);
+                        }
+                    }
+                } catch (err) {
+                    console.error('Evolution anomaly:', err);
+                    clearInterval(evolutionInterval);
+                    showFallbackLoader(redirectUrl);
+                }
+            }, 30);
+
+            // Safeguard Against Temporal Stasis
+            setTimeout(() => {
+                if (progress === 0) {
+                    console.warn('Temporal stasis detected, diverting to fallback');
+                    clearInterval(evolutionInterval);
+                    showFallbackLoader(redirectUrl);
+                }
+            }, 5000);
+
+            // Infinite Render Loop
+            function infiniteLoop() {
+                try {
+                    requestAnimationFrame(infiniteLoop);
+                    evolveParticles();
+                    controls.update();
+                    composer.render();
+                } catch (err) {
+                    console.error('Infinite loop breach:', err);
+                    showFallbackLoader(redirectUrl);
+                }
+            }
+            infiniteLoop();
+
+            // Adaptive Viewport Adjustment
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                composer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // Activate Harmonics on Gesture
+            document.addEventListener('click', () => {
+                initAudio().then(() => {
+                    synthesizeHarmonic(150, 8, 'square', 1.0, 0.28);
+                });
+            }, { once: true });
+        } catch (err) {
+            console.error('Cosmic initialization catastrophe:', err);
+            showFallbackLoader(redirectUrl);
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taru Website</title>
+    <!-- Google Fonts for Inter and Creepster -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Creepster&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 60px 0 0 0; /* Space for navbar */
+            font-family: 'Inter', Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+
+        /* Ganpati Box */
+        .ganpati-box {
+            margin: 2rem auto 0; /* Removed bottom margin */
+            width: fit-content;
+            min-width: 300px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+            padding: 15px 20px;
+            font-family: 'Creepster', cursive;
+            z-index: 101;
+            border: 2px solid #2563eb;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 0; /* Explicitly remove bottom margin */
+        }
+
+        .ganpati-box.glow {
+            box-shadow: 0 0 20px 8px #2563eb, 0 0 48px 16px rgba(59,130,246,0.3);
+        }
+
+        .ganpati-taj {
+            animation: monsterMove 5s infinite ease-in-out;
+        }
+
+        .poster-image {
+            width: 100%;
+            height: auto;
+            max-height: 180px; /* Adjusted to match image poster height */
+            object-fit: contain;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 5px; /* Minimal margin to match image */
+        }
+
+        .ganpati-header {
+            color: crimson;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 0 5px 0; /* Minimal margin to match image */
+            text-align: center;
+        }
+
+        .ganpati-text {
+            color: #000;
+            font-size: 1rem;
+            line-height: 1.3; /* Adjusted to match image text spacing */
+            white-space: normal;
+            animation: shake 0.2s infinite;
+            position: relative;
+            margin: 0;
+        }
+
+        .ganpati-buttons {
+            margin-top: 5px; /* Minimal margin to match image */
+            display: flex;
+            gap: 10px;
+            position: absolute;
+            bottom: -40px; /* Adjusted to match image button placement */
+            left: 20px;
+            right: 20px;
+            background: transparent;
+            padding: 5px 0;
+        }
+
+        .ganpati-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+            box-shadow: 0 2px 12px rgba(59,130,246,0.12);
+            cursor: pointer;
+            min-height: 40px;
+        }
+
+        .ganpati-btn:hover {
+            background: #1e40af;
+            color: #ffe066;
+        }
+
+        .ganpati-btn.secondary {
+            background: #fff;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        .ganpati-btn.secondary:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            25% { transform: translate(-2px, -1px) rotate(-1deg); }
+            50% { transform: translate(2px, 2px) rotate(1deg); }
+            75% { transform: translate(-1px, 1px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        @keyframes deleteRightToLeft {
+            from { width: 100%; }
+            to { width: 0; }
+        }
+
+        @keyframes monsterMove {
+            0% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(20px, -10px) scale(1.05); }
+            50% { transform: translate(-20px, 10px) scale(0.95); }
+            75% { transform: translate(10px, -15px) scale(1.1); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        /* Desktop Home Section */
+        #home {
+            display: block;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        #mobile-home {
+            display: none;
+        }
+
+        /* Mobile-specific styles */
+        .mobile-content-section {
+            padding: 20px;
+            text-align: center;
+            background: #ffffff;
+            min-height: 100vh;
+        }
+
+        .mobile-header {
+            margin-bottom: 20px;
+        }
+
+        .mobile-logo-img {
+            width: 80px;
+            height: auto;
+        }
+
+        .mobile-main-content h2 {
+            font-size: 28px;
+            color: #a41034;
+            margin-bottom: 10px;
+        }
+
+        .mobile-main-content p {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .mobile-cta {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .mobile-cta-btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 20px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .mobile-cta-btn.secondary {
+            background: #fff;
+            color: #3b82f6;
+            border: 2px solid #3b82f6;
+        }
+
+        .mobile-cta-btn:hover {
+            background: #1e40af;
+            color: #fff;
+        }
+
+        .mobile-cta-btn.secondary:hover {
+            background: #3b82f6;
+            color: #fff;
+        }
+
+        .mobile-ganpati {
+            margin-top: 20px;
+        }
+
+        .mobile-ganpati h3 {
+            font-size: 20px;
+            color: #a41034;
+            margin-bottom: 10px;
+            font-family: 'Creepster', cursive;
+        }
+
+        .mobile-ganpati ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mobile-ganpati li {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 900px) {
+            #home {
+                display: none; /* Hide desktop homepage */
+            }
+            #mobile-home {
+                display: block; /* Show mobile homepage */
+            }
+
+            header.modern-navbar {
+                padding: 6px 10px;
+            }
+
+            .navbar-links a {
+                font-size: 10px;
+                padding: 4px 8px;
+            }
+
+            .navbar-blog-btn {
+                padding: 4px 8px;
+                font-size: 10px;
+            }
+
+            .ganpati-box {
+                margin: 1rem auto 0; /* Removed bottom margin */
+                min-width: 200px; /* Matches image width on small screens */
+                padding: 10px; /* Adjusted to fit image layout */
+                margin-bottom: 0; /* Explicitly remove bottom margin */
+            }
+
+            .poster-image {
+                max-height: 120px; /* Matches image poster height */
+            }
+
+            .ganpati-header {
+                font-size: 1.2rem; /* Matches image header size */
+                margin: 0 0 2px 0; /* Minimal margin to match image */
+            }
+
+            .ganpati-text {
+                font-size: 0.8rem; /* Matches image text size */
+                line-height: 1.1; /* Adjusted to match image text spacing */
+            }
+
+            .ganpati-buttons {
+                margin-top: 2px; /* Minimal margin to match image */
+                bottom: -30px; /* Adjusted to match image button placement */
+                left: 10px;
+                right: 10px;
+                gap: 5px; /* Reduced gap to match image */
+            }
+
+            .ganpati-btn {
+                font-size: 0.7rem; /* Matches image button text size */
+                padding: 4px 8px; /* Adjusted to match image button size */
+                min-height: 28px; /* Matches image button height */
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Navbar -->
+<header class="modern-navbar">
+    <div class="navbar-container">
+        <div class="navbar-logo">
+            <span class="logo-arrow left"><</span>
+            <img src="tarulogo.png" alt="Tech Club Logo" />
+            <span>TaruGuardians</span>
+            <span class="logo-arrow right">></span>
+        </div>
+        <div class="navbar-center">
+            <nav class="navbar-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#events">Event</a>
+                <a href="#tech-wheel">Tech Tool</a>
+                <a href="#roadmaps">Software Engineering</a>
+                <a href="#projects">Placement Guide</a>
+                <a href="#team">Team</a>
+            </nav>
+            <a id="nonTechBtn" class="navbar-blog-btn" href="#">Our Blog</a>
+        </div>
+    </div>
+</header>
+
+<!-- Desktop Home Section -->
+<section id="home" class="content-section">
+    <!-- Ganpati Box -->
+    <div class="ganpati-box">
+        <img src="raj.jpg" alt="Event Poster" class="poster-image" />
+        <div class="ganpati-header">ANNOUNCEMENT</div>
+        <div class="ganpati-taj">
+            <div class="ganpati-text" id="ganpatiText"></div>
+        </div>
+        <div class="ganpati-buttons">
+            <a href="#" class="ganpati-btn">VIEW DETAILS</a>
+            <a href="#" class="ganpati-btn secondary">REGISTER NOW</a>
+        </div>
+    </div>
+</section>
+
+<!-- Mobile Home Section -->
+<section id="mobile-home" class="mobile-content-section">
+    <div class="mobile-header">
+        <img src="tarulogo.png" alt="Tech Club Logo" class="mobile-logo-img" />
+    </div>
+    <div class="mobile-main-content">
+        <h2>Welcome to TaruGuardians</h2>
+        <p>Join our vibrant community to explore events, tech tools, and career opportunities!</p>
+    </div>
+    <div class="mobile-cta">
+        <a href="#" class="mobile-cta-btn">View Events</a>
+        <a href="#" class="mobile-cta-btn secondary">Join Now</a>
+    </div>
+    <div class="mobile-ganpati">
+        <h3>ANNOUNCEMENT</h3>
+        <ul id="mobileGanpatiText"></ul>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ganpatiText = document.getElementById('ganpatiText');
+        const mobileGanpatiText = document.getElementById('mobileGanpatiText');
+        const ganpatiBox = document.querySelector('.ganpati-box');
+        const ganpatiTaj = document.querySelector('.ganpati-taj');
+
+        // Text lines to animate, matching the image exactly
+        const texts = [
+            "TaruGuardians New Event Coming Soon",
+            "TaruGuardians Community Meet",
+            "TaruGuardians Charity Event",
+            "Figma Craft 2.0 Winner Announcement",
+            "TaruGuardians 2025 Recruitment Result",
+            "TaruGuardians Hackathon 2025"
+        ];
+
+        function getRandomTexts() {
+            const shuffled = texts.sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, 6); // Fixed to 6 to match image
+        }
+
+        function typeMonsterText(el, container, allTexts, speed = 100, deleteSpeed = 50, pause = 1000, isMobile = false) {
+            if (!el || (!container && !isMobile)) return;
+            let currentTexts = getRandomTexts();
+            let indices = Array(currentTexts.length).fill(0);
+            let isDeleting = false;
+
+            function type() {
+                let allComplete = true;
+                let currentText = '';
+                for (let i = 0; i < currentTexts.length; i++) {
+                    if (indices[i] < currentTexts[i].length) allComplete = false;
+                }
+
+                if (!isDeleting) {
+                    for (let i = 0; i < currentTexts.length; i++) {
+                        if (indices[i] < currentTexts[i].length) {
+                            currentText += isMobile ? `<li>${currentTexts[i].substring(0, indices[i])}</li>` : currentTexts[i].substring(0, indices[i]) + '<br>';
+                            indices[i]++;
+                        } else {
+                            currentText += isMobile ? `<li>${currentTexts[i]}</li>` : currentTexts[i] + '<br>';
+                        }
+                    }
+                    if (allComplete) {
+                        isDeleting = true;
+                        indices = currentTexts.map(t => t.length);
+                        setTimeout(type, pause);
+                        return;
+                    }
+                } else {
+                    for (let i = 0; i < currentTexts.length; i++) {
+                        if (indices[i] > 0) {
+                            const span = document.createElement('span');
+                            span.textContent = currentTexts[i].substring(0, indices[i]);
+                            span.style.overflow = 'hidden';
+                            span.style.display = 'inline-block';
+                            span.style.animation = 'deleteRightToLeft 0.5s forwards';
+                            if (isMobile) {
+                                currentText += `<li>${span.outerHTML}</li>`;
+                            } else {
+                                if (i > 0) currentText += '<br>';
+                                currentText += span.outerHTML;
+                            }
+                            indices[i]--;
+                        } else {
+                            currentText += isMobile ? '<li></li>' : '<br>';
+                        }
+                    }
+                    if (indices.every(i => i === 0)) {
+                        isDeleting = false;
+                        currentTexts = getRandomTexts();
+                        indices = Array(currentTexts.length).fill(0);
+                        setTimeout(type, 500);
+                        return;
+                    }
+                }
+
+                el.innerHTML = currentText.trim();
+                if (!isMobile) {
+                    el.parentElement.parentElement.classList.add('glow');
+                    el.style.height = 'auto';
+                    container.style.height = el.scrollHeight + 'px';
+                }
+
+                setTimeout(type, isDeleting ? deleteSpeed : speed);
+            }
+
+            console.group('Ganpati');
+            console.log(`Starting typewriter for element ${el.id}`);
+            console.log('Initial texts:', allTexts);
+            console.groupEnd();
+            type();
+        }
+
+        if (ganpatiText && ganpatiTaj) typeMonsterText(ganpatiText, ganpatiTaj, texts, 100, 50, 1000, false);
+        if (mobileGanpatiText) typeMonsterText(mobileGanpatiText, null, texts, 100, 50, 1000, true);
+
+        console.log('Page initialization complete');
+    });
+</script>
+</body>
+</html>

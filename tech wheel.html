@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Wheel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .wings-section {
+      background: #181820;
+      min-height: 100vh;
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .wing-title-big {
+      position: absolute;
+      top: 100px;
+      right: 50px;
+      font-size: 4rem;
+      font-weight: 800;
+      color: #ffe066;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      line-height: 1.1;
+      z-index: 10;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .wings-flex {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+    }
+
+    .ascent-1 {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+              to bottom,
+              rgba(0, 0, 0, 0.6),
+              rgba(0, 0, 0, 0.8)
+      );
+      z-index: -1;
+    }
+
+    .tech-wheel-container {
+      position: relative;
+      width: 600px;
+      height: 600px;
+      margin-left: -280px;
+      flex-shrink: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tech-wheel {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) rotate(0deg);
+      transition: transform 0.8s cubic-bezier(0.17, 0.67, 0.21, 0.99);
+      will-change: transform;
+      border: 1px solid rgba(255, 224, 102, 0.3);
+    }
+
+    .tech-wheel-inner {
+      position: absolute;
+      width: 90%;
+      height: 90%;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      top: 5%;
+      left: 5%;
+    }
+
+    .tech-item {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 180px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transform-origin: left center;
+      transition: all 0.3s ease;
+    }
+
+    .tech-item span {
+      display: block;
+      font-size: 1.2em;
+      color: #fff;
+      white-space: nowrap;
+      transition: color 0.3s;
+      margin-left: 15px;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .tech-item.active span {
+      color: #ffe066;
+      font-weight: 700;
+      transform: scale(1.1);
+    }
+
+    .tech-item .dot {
+      width: 10px;
+      height: 10px;
+      background-color: #ffe066;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    .tech-item.active .dot {
+      width: 14px;
+      height: 14px;
+      box-shadow: 0 0 15px rgba(255, 224, 102, 0.8);
+    }
+
+    .content-area {
+      margin-left: 300px;
+      padding: 4rem;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+    }
+
+    .web-dev-text {
+      max-width: 900px;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.85);
+      transition: all 0.5s ease;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .web-dev-text h3 {
+      font-size: 2rem;
+      color: #ffe066;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .read-more {
+      color: #ffe066;
+      font-weight: bold;
+      margin-top: 1rem;
+      display: inline-block;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .read-more:hover {
+      color: #ffcc00;
+      transform: translateX(5px);
+    }
+
+    .progress-indicator {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1rem;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .progress-bar {
+      width: 350px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ffe066, #ffcc00);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 1rem;
+      text-align: center;
+      opacity: 1;
+      transition: opacity 0.3s ease;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .scroll-hint.hidden {
+      opacity: 0;
+    }
+
+    body.scroll-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    @media (min-width: 900px) {
+      .tech-wheel-container {
+        width: 800px;
+        height: 800px;
+        margin-left: -400px;
+      }
+      .content-area {
+        margin-left: 420px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .tech-wheel-container {
+        width: 1000px;
+        height: 1000px;
+        margin-left: -500px;
+      }
+      .content-area {
+        margin-left: 520px;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .tech-wheel-container {
+        width: 400px;
+        height: 400px;
+        margin-left: -200px;
+      }
+      .content-area {
+        margin-left: 220px;
+        padding: 2rem 1rem;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .wings-flex {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+      }
+      .tech-wheel-container {
+        width: 280px;
+        height: 280px;
+        margin: 120px auto 20px auto;
+        position: relative;
+        left: 0;
+        transform: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .content-area {
+        margin-left: 0;
+        padding: 1rem 0.5rem;
+        align-items: center;
+      }
+      .wing-title-big {
+        font-size: 2.2rem;
+        right: 20px;
+        top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<section id="wings-section" class="wings-section">
+  <div class="ascent-1"></div>
+  <div class="wing-title-big" id="wingTitle">Club WINGS</div>
+  <p style="font-size: 1.2rem; color: #fff; margin-top: 110px; text-align: center;">
+    Explore all posts, related works, post leaders, and projects by rotating the circle.
+  </p>
+  <div class="wings-flex">
+    <div class="tech-wheel-container" id="techWheelContainer">
+      <div class="tech-wheel" id="techWheel">
+        <div class="tech-wheel-inner"></div>
+      </div>
+    </div>
+    <div class="content-area" id="contentArea">
+      <div id="webDevText" class="web-dev-text">
+        <h3>Explore Our Wings</h3>
+        <p>Scroll to rotate the wheel and discover the various technical wings of our club.</p>
+        <a class="read-more" href="#" id="learnMoreLink">Learn More →</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div>🔄 Scroll to rotate the wheel</div>
+    <div style="font-size: 0.8rem; margin-top: 5px;">Complete half rotation to continue</div>
+  </div>
+  <div class="progress-indicator">
+    <span>Rotation Progress:</span>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+    <span id="progress-text">0%</span>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const techWheelSection = document.getElementById('wings-section');
+    const techWheel = document.getElementById('techWheel');
+    const webDevText = document.getElementById('webDevText');
+    const progressFill = document.querySelector('.progress-fill');
+    const progressText = document.getElementById('progress-text');
+    const scrollHint = document.querySelector('.scroll-hint');
+    const body = document.body;
+    const navLinks = document.querySelectorAll('.navbar-links a, .navbar-blog-btn');
+    const sections = document.querySelectorAll('section[id], footer[id]');
+
+    const techItems = [
+      { id: 'competitive', name: 'Competitive Coding', desc: 'The Competitive Coding Wing empowers students to improve their problem-solving skills.', url: 'working2.html' },
+      { id: 'design', name: 'Graphics Designer', desc: 'The Design Wing introduces students to UI/UX and graphic design using Figma.', url: 'working2.html' },
+      { id: 'web', name: 'Web Development', desc: 'The Web Development Wing creates awareness about Web Development.', url: 'working2.html' },
+      { id: 'ai', name: 'Content Writer', desc: 'The Content Writing Wing focuses on creating engaging content for various platforms.', url: 'working2.html' },
+      { id: 'cyber', name: 'Video Editor', desc: 'The Video Editing Wing teaches the art of video storytelling using tools like Premiere Pro.', url: 'working2.html' },
+      { id: 'app', name: 'App Development', desc: 'The App Development Wing focuses on building Android and iOS apps.', url: 'working2.html' },
+      { id: 'blockchain', name: 'Blockchain', desc: 'The Blockchain Wing explores decentralized technology and smart contracts.', url: 'working2.html' },
+      { id: 'foss', name: 'FOSS', desc: 'The FOSS Wing promotes open-source software contributions via platforms like GitHub.', url: 'working2.html' }
+    ];
+
+    let currentRotation = 0;
+    let targetRotation = 0;
+    let isWheelActive = false;
+    let scrollLocked = false;
+    let rotationCompleted = false;
+    let isDragging = false;
+    let lastX = 0;
+    let rotationSpeed = 0;
+    let totalRotation = 0;
+    let isNavigating = false;
+    const techItemElements = [];
+    const easing = 0.05;
+    const maxSpeed = 1.5;
+
+    function createTechItems() {
+      techItems.forEach((item, index) => {
+        const techItem = document.createElement('div');
+        techItem.className = 'tech-item';
+        techItem.dataset.id = item.id;
+
+        const dot = document.createElement('div');
+        dot.className = 'dot';
+
+        const span = document.createElement('span');
+        span.textContent = item.name;
+
+        techItem.appendChild(dot);
+        techItem.appendChild(span);
+        techWheel.appendChild(techItem);
+
+        const angle = index * (360 / techItems.length);
+        techItemElements.push({ element: techItem, angle, data: item });
+
+        techItem.addEventListener('click', () => {
+          if (!rotationCompleted) {
+            targetRotation = -angle + 270;
+            updateContent(item);
+          }
+        });
+      });
+    }
+
+    function updateContent(item) {
+      webDevText.innerHTML = `
+                    <h3>${item.name} Wing</h3>
+                    <p>${item.desc}</p>
+                    <a class="read-more" href="${item.url}">Read More →</a>
+                `;
+      const readMoreLink = webDevText.querySelector('.read-more');
+      if (readMoreLink) {
+        readMoreLink.addEventListener('click', (e) => {
+          if (scrollLocked) {
+            scrollLocked = false;
+            body.classList.remove('scroll-locked');
+            setTimeout(() => {
+              if (!rotationCompleted) {
+                scrollLocked = true;
+                body.classList.add('scroll-locked');
+              }
+            }, 1000);
+          }
+        });
+      }
+    }
+
+    function animate() {
+      const delta = targetRotation - currentRotation;
+      const rotationChange = delta * easing;
+
+      if (!isDragging) {
+        rotationSpeed *= 0.92;
+        if (Math.abs(rotationSpeed) < 0.01) rotationSpeed = 0;
+        currentRotation += rotationSpeed;
+        totalRotation += Math.abs(rotationSpeed);
+      }
+
+      currentRotation += rotationChange;
+      totalRotation += Math.abs(rotationChange);
+
+      updateWheel();
+      requestAnimationFrame(animate);
+    }
+
+    function updateWheel() {
+      techWheel.style.transform = `translate(-50%, -50%) rotate(${currentRotation}deg)`;
+
+      techItemElements.forEach(({ element, angle, data }) => {
+        const currentAngle = angle + currentRotation;
+        const normalized = (currentAngle + 360) % 360;
+        const translateX = window.innerWidth < 900 ? 250 : window.innerWidth < 1200 ? 350 : 400;
+
+        element.style.transform = `rotate(${currentAngle}deg) translateX(${translateX}px)`;
+
+        const diff = Math.abs(((normalized - 270 + 360) % 360));
+        if (diff < 30) {
+          element.classList.add('active');
+          if (diff < 15) {
+            updateContent(data);
+          }
+        } else {
+          element.classList.remove('active');
+        }
+      });
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const progress = Math.min((totalRotation / 180) * 100, 100);
+      progressFill.style.width = `${progress}%`;
+      progressText.textContent = `${Math.round(progress)}%`;
+
+      if (progress >= 100 && !rotationCompleted) {
+        rotationCompleted = true;
+        scrollLocked = false;
+        body.classList.remove('scroll-locked');
+        if (scrollHint) scrollHint.classList.add('hidden');
+      }
+    }
+
+    function initWheel() {
+      createTechItems();
+      resetWheelState();
+      animate();
+      setupEventListeners();
+    }
+
+    function resetWheelState() {
+      rotationCompleted = false;
+      scrollLocked = true;
+      isWheelActive = true;
+      body.classList.add('scroll-locked');
+      if (scrollHint) scrollHint.classList.remove('hidden');
+      currentRotation = 0;
+      targetRotation = 0;
+      totalRotation = 0;
+      updateWheel();
+    }
+
+    function setupEventListeners() {
+      techWheelSection.addEventListener('mousedown', startDrag);
+      techWheelSection.addEventListener('touchstart', startDrag, { passive: false });
+
+      window.addEventListener('wheel', handleWheelEvent, { passive: false });
+      window.addEventListener('touchmove', preventDefaultScroll, { passive: false });
+      window.addEventListener('scroll', preventDefaultScroll, { passive: false });
+
+      window.addEventListener('resize', handleResize);
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href').substring(1);
+          if (targetId === 'wings-section') {
+            isNavigating = false;
+          } else {
+            isNavigating = true;
+            scrollLocked = false;
+            body.classList.remove('scroll-locked');
+          }
+          const targetSection = document.getElementById(targetId);
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (targetId !== 'wings-section') {
+              setTimeout(() => {
+                isNavigating = false;
+              }, 1000);
+            }
+          }
+        });
+      });
+    }
+
+    function startDrag(e) {
+      if (!isWheelActive || rotationCompleted) return;
+      isDragging = true;
+      lastX = e.clientX || e.touches[0].clientX;
+      e.preventDefault();
+      document.addEventListener('mousemove', drag);
+      document.addEventListener('touchmove', drag, { passive: false });
+      document.addEventListener('mouseup', endDrag);
+      document.addEventListener('touchend', endDrag);
+    }
+
+    function drag(e) {
+      if (!isDragging) return;
+      const currentX = e.clientX || e.touches[0].clientX;
+      const deltaX = currentX - lastX;
+      lastX = currentX;
+      rotationSpeed = deltaX * 0.15;
+      rotationSpeed = Math.min(Math.max(rotationSpeed, -maxSpeed), maxSpeed);
+      targetRotation += rotationSpeed;
+    }
+
+    function endDrag() {
+      isDragging = false;
+      document.removeEventListener('mousemove', drag);
+      document.removeEventListener('touchmove', drag);
+      document.removeEventListener('mouseup', endDrag);
+      document.removeEventListener('touchend', endDrag);
+    }
+
+    function handleWheelEvent(e) {
+      if (!isWheelActive || rotationCompleted) return;
+      if (scrollLocked && !e.target.classList.contains('read-more')) {
+        e.preventDefault();
+        const delta = e.deltaY > 0 ? 0.3 : -0.3;
+        targetRotation += delta;
+        return false;
+      }
+    }
+
+    function handleHashNavigation() {
+      const hash = window.location.hash;
+      if (hash) {
+        const targetId = hash.substring(1);
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (targetId === 'wings-section') {
+            isNavigating = false;
+            initWheel();
+          } else {
+            isNavigating = true;
+            scrollLocked = false;
+            body.classList.remove('scroll-locked');
+            setTimeout(() => {
+              isNavigating = false;
+            }, 1000);
+          }
+        }
+      }
+    }
+
+    function preventDefaultScroll(e) {
+      if (scrollLocked && !e.target.classList.contains('read-more')) {
+        e.preventDefault();
+        return false;
+      }
+    }
+
+    function handleResize() {
+      updateWheel();
+    }
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && (!isNavigating || window.location.hash === '#wings-section')) {
+          initWheel();
+          if (scrollLocked) {
+            const container = document.getElementById('techWheelContainer');
+            const rect = container.getBoundingClientRect();
+            const offset = window.innerHeight / 2 - rect.height / 2;
+            window.scrollTo({
+              top: rect.top + window.scrollY - offset,
+              behavior: 'smooth'
+            });
+          }
+          isWheelActive = true;
+        } else {
+          isWheelActive = false;
+          scrollLocked = false;
+          body.classList.remove('scroll-locked');
+          if (scrollHint) scrollHint.classList.add('hidden');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    sectionObserver.observe(techWheelSection);
+    handleHashNavigation();
+  });
+</script>
+</body>
+</html>

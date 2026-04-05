@@ -1,0 +1,1022 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>TaruGuardians Post Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        .tab-active { border-bottom: 2px solid #dc2626; color: #dc2626; text-decoration: underline; }
+        .news-card { transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s; }
+        .news-card:hover { transform: scale(1.03); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); background-color: #e0f2fe; }
+        .clickable { transition: transform 0.2s, background-color 0.2s; }
+        .clickable:hover { transform: scale(1.02); background-color: #f3e8ff; }
+        .ticker-anim:hover { animation-play-state: paused; }
+        /*header.modern-navbar {*/
+        /*    position: fixed;*/
+        /*    top: 0;*/
+        /*    left: 0;*/
+        /*    width: 100%;*/
+        /*    z-index: 1000;*/
+        /*    padding: 0;*/
+        /*    background: linear-gradient(*/
+        /*            270deg,*/
+        /*            rgba(255,255,255,0.15),*/
+        /*            rgba(255,255,255,0.05),*/
+        /*            rgba(255,255,255,0.15)*/
+        /*    );*/
+        /*    background-size: 600% 600%;*/
+        /*    animation: waterFlow 15s ease infinite;*/
+        /*    backdrop-filter: blur(10px);*/
+        /*    -webkit-backdrop-filter: blur(10px);*/
+        /*    border-bottom: 1px solid rgba(0,0,0,0.08);*/
+        /*    box-shadow: 0 2px 20px rgba(0,0,0,0.1);*/
+        /*    font-family: 'Inter', sans-serif;*/
+        /*}*/
+        /*@keyframes waterFlow {*/
+        /*    0% { background-position: 0% 50%; }*/
+        /*    50% { background-position: 100% 50%; }*/
+        /*    100% { background-position: 0% 50%; }*/
+        /*}*/
+        /*.navbar-container {*/
+        /*    max-width: 1300px;*/
+        /*    margin: 0 auto;*/
+        /*    display: flex;*/
+        /*    justify-content: space-between;*/
+        /*    align-items: center;*/
+        /*    padding: 14px 40px;*/
+        /*}*/
+        /*.navbar-logo {*/
+        /*    display: flex;*/
+        /*    align-items: center;*/
+        /*    position: relative;*/
+        /*}*/
+        /*.logo-arrow {*/
+        /*    font-size: 38px;*/
+        /*    font-weight: bold;*/
+        /*    color: #3b82f6;*/
+        /*    margin: 0 10px;*/
+        /*    user-select: none;*/
+        /*    line-height: 1;*/
+        /*    display: flex;*/
+        /*    align-items: center;*/
+        /*}*/
+        /*.logo-arrow.left {*/
+        /*    animation: arrowUpDownA 2.2s ease-in-out infinite;*/
+        /*}*/
+        /*.logo-arrow.right {*/
+        /*    animation: arrowUpDownB 2.2s ease-in-out infinite;*/
+        /*}*/
+        /*@keyframes arrowUpDownA {*/
+        /*    0% { transform: translateY(0); }*/
+        /*    20% { transform: translateY(-12px); }*/
+        /*    50% { transform: translateY(0); }*/
+        /*    70% { transform: translateY(12px); }*/
+        /*    100% { transform: translateY(0); }*/
+        /*}*/
+        /*@keyframes arrowUpDownB {*/
+        /*    0% { transform: translateY(0); }*/
+        /*    20% { transform: translateY(12px); }*/
+        /*    50% { transform: translateY(0); }*/
+        /*    70% { transform: translateY(-12px); }*/
+        /*    100% { transform: translateY(0); }*/
+        /*}*/
+        /*.navbar-logo img {*/
+        /*    height: 40px;*/
+        /*    margin: 0 12px;*/
+        /*    animation: upDownLogo 2.2s ease-in-out infinite;*/
+        /*}*/
+        /*@keyframes upDownLogo {*/
+        /*    0% { transform: translateY(0); }*/
+        /*    20% { transform: translateY(-8px); }*/
+        /*    50% { transform: translateY(0); }*/
+        /*    70% { transform: translateY(8px); }*/
+        /*    100% { transform: translateY(0); }*/
+        /*}*/
+        /*.navbar-logo span {*/
+        /*    font-size: 20px;*/
+        /*    font-weight: 600;*/
+        /*    color: #222;*/
+        /*    margin-left: 8px;*/
+        /*}*/
+        /*.navbar-center {*/
+        /*    display: flex;*/
+        /*    flex: 1;*/
+        /*    justify-content: center;*/
+        /*    align-items: center;*/
+        /*}*/
+        /*.navbar-links {*/
+        /*    display: flex;*/
+        /*    gap: 30px;*/
+        /*}*/
+        /*.navbar-links a {*/
+        /*    color: #222;*/
+        /*    text-decoration: none;*/
+        /*    font-size: 15px;*/
+        /*    font-weight: 500;*/
+        /*    padding: 8px 20px;*/
+        /*    transition: color 0.3s;*/
+        /*}*/
+        /*.navbar-links a.active,*/
+        /*.navbar-links a:hover {*/
+        /*    color: #dc2626;*/
+        /*    text-decoration: underline;*/
+        /*}*/
+        .nav-blur {
+            background: #002147;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+        }
+        .announcement-bar {
+            background: #ffd600;
+            color: #002147;
+            font-weight: 600;
+            padding: 0.4rem 0;
+            font-size: 1rem;
+            letter-spacing: 0.01em;
+            text-align: center;
+        }
+        .custom-banner {
+            background: rgba(0, 33, 71, 0.97);
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+            padding: 2.5rem 2rem;
+            max-width: 780px;
+            margin-top: 2.5rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            gap: 0;
+        }
+        .banner-left {
+            flex: 1.3;
+            padding: 1rem 1.5rem 1rem 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .banner-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 33, 71, 0.97);
+            border-radius: 0 1rem 1rem 0;
+            padding: 1rem;
+            overflow: hidden;
+        }
+        .banner-img {
+            width: 100%;
+            height: 100%;
+            max-height: 185px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 4px solid #ffd600;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+        @media (max-width: 900px) {
+            .custom-banner {
+                flex-direction: column;
+                align-items: center;
+                padding: 1.5rem 0.5rem;
+            }
+            .banner-left, .banner-right {
+                padding: 0.5rem 0;
+            }
+            .banner-right {
+                border-radius: 0 0 1rem 1rem;
+            }
+            .banner-img {
+                max-height: 150px;
+            }
+        }
+        header.modern-navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0;
+            background: linear-gradient(
+                    270deg,
+                    rgba(255, 255, 255, 0.15),
+                    rgba(255, 255, 255, 0.05),
+                    rgba(255, 255, 255, 0.15)
+            );
+            background-size: 600% 600%;
+            animation: waterFlow 15s ease infinite;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            font-family: 'Inter', sans-serif;
+            color: #222;
+        }
+        @keyframes waterFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .navbar-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 40px;
+        }
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .logo-arrow {
+            font-size: 38px;
+            font-weight: bold;
+            color: #3b82f6;
+            margin: 0 10px;
+            user-select: none;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+        }
+        .logo-arrow.left {
+            animation: arrowUpDownA 2.2s ease-in-out infinite;
+        }
+        .logo-arrow.right {
+            animation: arrowUpDownB 2.2s ease-in-out infinite;
+        }
+        @keyframes arrowUpDownA {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-12px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(12px); }
+            100% { transform: translateY(0); }
+        }
+        @keyframes arrowUpDownB {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(12px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+        .navbar-logo img {
+            height: 40px;
+            margin: 0 12px;
+            animation: upDownLogo 2.2s ease-in-out infinite;
+        }
+        @keyframes upDownLogo {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-8px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(8px); }
+            100% { transform: translateY(0); }
+        }
+        .navbar-logo span {
+            font-size: 20px;
+            font-weight: 600;
+            color: #222;
+            margin-left: 8px;
+        }
+        .navbar-center {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 30px;
+        }
+        .navbar-links a {
+            color: #222;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .navbar-links a.active,
+        .navbar-links a:hover {
+            background-color: #a41034;
+            color: #fff;
+        }
+        .blog-section {
+            background: #393f46;
+            padding: 28px 0 32px 0;
+            text-align: center;
+        }
+        .blog-title {
+            color: #fff;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+        @media (max-width: 900px) {
+            .taru-navbar {
+                padding: 1rem;
+            }
+            .taru-menu {
+                gap: 1rem;
+                margin: 0 1rem;
+            }
+            .taru-title {
+                font-size: 1.1rem;
+            }
+            .taru-blog-btn {
+                padding: 0.3rem 1rem;
+                font-size: 0.99rem;
+            }
+        }
+        @media (max-width: 700px) {
+            .taru-navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 0.5rem;
+                height: auto;
+            }
+            .taru-menu {
+                flex-wrap: wrap;
+                gap: 0.8rem;
+                margin: 0.5rem 0;
+            }
+            .taru-blog-btn {
+                margin-top: 0.5rem;
+            }
+        }
+        .taru-blog-btn {
+            background: #193d7a;
+            color: #fff !important;
+            font-weight: 600;
+            font-size: 1.07rem;
+            border-radius: 1.7rem;
+            padding: 0.4rem 1.3rem;
+            border: none;
+            transition: background 0.2s, color 0.2s, box-shadow 0.3s;
+            box-shadow: 0 2px 8px rgba(59,130,246,0.08);
+            text-decoration: none; /* Remove underline */
+        }
+        .taru-blog-btn:hover {
+            background: #1e2761;
+            color: #fff !important;
+            box-shadow: 0 0 20px 8px #2563eb, 0 0 48px 16px rgba(59,130,246,0.3);
+        }
+        .footer {
+            background-color: #000;
+            padding: 50px 20px;
+            text-align: center;
+            color: #fff;
+            font-family: 'Georgia', serif;
+        }
+
+        .footer-logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .footer img {
+            width: 100px;
+            border-radius: 50%;
+        }
+        .footer h2 {
+            margin: 0 0 30px;
+            font-weight: bold;
+        }
+        .footer-columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 30px;
+        }
+        .footer-column {
+            max-width: 300px;
+        }
+        .footer-column h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .footer-column p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .footer .blog-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: transparent;
+            border: 2px solid #007BFF;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            margin-top: 10px;
+        }
+        .footer .blog-button:hover {
+            background-color: #007BFF;
+        }
+        .footer .social-icons {
+            margin-top: 20px;
+        }
+        .footer .social-icons a {
+            color: white;
+            font-size: 24px;
+            margin: 0 10px;
+            transition: 0.3s ease;
+        }
+        .footer .social-icons a:hover {
+            color: #007BFF;
+        }
+        .footer small {
+            display: block;
+            padding: 20px 0 10px;
+            font-size: 14px;
+            color: #bbb;
+        }
+        .footer em {
+            font-family: cursive;
+            display: block;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+        #spa-content {
+            margin-top: 15px;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+<!-- Modern Navbar with News Ticker -->
+<header class="modern-navbar">
+    <div class="navbar-container">
+        <div class="navbar-logo">
+            <span class="logo-arrow left"><</span>
+            <img src="tarulogo.png" alt="Tech Club Logo" />
+            <span>TaruGuardians</span>
+            <span class="logo-arrow right">></span>
+        </div>
+        <div class="navbar-center">
+            <div class="navbar-links">
+                <a href="#" class="active">Home</a>
+                <a href="navbarsuccessful.html#tech-wheel">Tech Tool</a>
+                <a href="navbarsuccessful.html#events">Events</a>
+                <a href="navbarsuccessful.html#roadmaps">Roadmaps</a>
+                <a href="navbarsuccessful.html#projects">Projects</a>
+                <a href="navbarsuccessful.html#team">Team</a>
+<!--                <a href="navbarsuccessful.html#alumni">Alumni</a>-->
+<!--                <a href="navbarsuccessful.html#blog" class="navbar-blog-btn">Blog</a>-->
+            </div>
+        </div>
+        <a id="nonTechBtn" class="taru-blog-btn" href="#">Our Blog</a>
+    </div>
+</header>
+
+<!-- Main SPA Content Area -->
+<div id="spa-content">
+    <!-- Home/Main Page (default) -->
+    <div id="page-home">
+        <!-- Hero Carousel -->
+
+
+        <!-- Main Content Grid -->
+
+
+            <!-- Shorts Section -->
+            <div class="bg-white rounded-lg shadow p-6 mt-8 top:'20px">
+                <h3 class="font-bold text-xl mb-4">All Post Of TaruGuardians</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web1.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">7June 2025</span>
+                        <div class="font-semibold text-sm">Trees are the lungs of the earth, purifying the air and soothing the soul."
+<br>This initiative embodies our club's pledge to nurture a sustainable future, fostering a culture of eco-awareness and community involvement. Yesterday's drive further reinforced our dedication to creating a lush, thriving ecosystem.
+
+                        </div>
+                    </div>
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web2.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">5JUNE 2025</span>
+                        <div class="font-semibold text-sm">What we are doing to the forests of the world is a mirror reflection of what we are doing to ourselves and to one another.
+                            — Mahatma Gandhi<br>TaruGuardians encourages and respects every citizen who is determined for the betterment of our environment for our better future and wishes you a very heartfelt World Environment Day🌎.
+
+                        </div>
+                    </div>
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web3.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">31MAY 2025</span>
+                        <div class="font-semibold text-sm">You might think Cigarettes make you Cool!.
+                            But
+                            It's Killing you Foo<br>TaruGuardians values and respects every citizen who's conscious of this topic and is trying to make an impact.Just remember that each and every step of yours can make a huge difference in the world.Say No to Tobacco,Say No to death ☠.
+                        </div>
+                    </div>
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web6.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">12MAY 2025</span>
+                        <div class="font-semibold text-sm">Under the shade of the Bodhi tree, a soul awakened 🌳— and the world was never the same again."✨
+                       <br>Team TaruGuardians extends heartfelt wishes for a peaceful, enlightened, and meaningful Buddha Purnima. And we hope everyone can follow the path guided to us by Lord Buddha .🙏✨
+
+                        </div>
+                    </div>
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web7.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">11MAY 2025</span>
+                        <div class="font-semibold text-sm"> Existence,Confidence, Reliance all come from one.
+                            She already gave us a lot, isn’t it done?,
+                            She is the purest lover,
+                            Yeah SHE is none other than your MOTHER❤.”<br>Team TaruGuardians🌼
+                            wish each and every MOTHER,
+                            A HAPPY MOTHER’S DAY❤.
+
+                        </div>
+                    </div>
+
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card">
+                        <img src="web8.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">9MAY 2025</span>
+                        <div class="font-semibold text-sm">I prefer to sleep on the ground with my people than live in palaces as a traitor." – Maharana Pratap
+                       <br>Today, we remember not just a king 👑, but a legend who lived for honor.
+
+                            <br>Team TaruGuardians wishes everyone a proud and inspiring Maharana Pratap Jayanti!!
+
+                        </div>
+                    </div>
+
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web9.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">9MAY 2025</span>
+                        <div class="font-semibold text-sm">You can't cross the sea merely by standing and staring at the water." — Rabindranath Tagore
+<br>On this day, may we celebrate not just the poet, but the spirit of knowledge, freedom, and unity he stood for.🌸
+
+                        </div>
+                    </div>
+
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web10.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">1MAY 2025</span>
+                        <div class="font-semibold text-sm">The TaruGuardians Orientation Session 2025.🎉<br>The orientation session of TaruGuardians was conducted successfully, marking the beginning of an exciting journey for all the fresh faces of the team. The session started with a warm welcome from the team introducing them to the vision and mission of the club.✨
+
+                        </div>
+                    </div>
+
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web11.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">1MAY 2025</span>
+                        <div class="font-semibold text-sm">✨"All labor that uplifts humanity has dignity and importance and should be undertaken with painstaking excellence." - Martin Luther King Jr.<br>✨Team TaruGuardians wishes everyone a meaningful Labour Day filled with pride, appreciation and renewed determination.
+
+                        </div>
+                    </div>
+
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web12.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">15APRIL 2025</span>
+                        <div class="font-semibold text-sm">A new year, a new light that opens doors to happiness, kindness, and positivity.✨<br>On this auspicious day, Team TaruGuardians wishes you all a very happy Bengali New Year. Let us all celebrate this by leaving behind past sorrows and starting with new positivity, kindness, and togetherness.
+
+                        </div>
+                    </div>
+
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web13.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">6APRIL 2025</span>
+                        <div class="font-semibold text-sm">श्लोक:
+                            रामो विग्रहवान् धर्मः सत्यसन्धो जितेन्द्रियः।
+                            वाशीनां च प्रियं वाक्यं सत्यं केवलं ब्रुवत्॥<br>Team TaruGuardians wishes you a very happy Ram navami. May we all continue to bring the teachings of Prabhu Ram in our lives.🙏
+
+                        </div>
+                    </div>
+
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web14.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">31MARCH 2025</span>
+                        <div class="font-semibold text-sm">TaruGuardians Wishes You Eid Mubarak✨<br>TaruGuardians team wishes everyone and their loved ones a happy and significant Eid. May your days be blessed and hearts be full.🌼
+
+                        </div>
+                    </div>
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web15.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">14MARCH 2025</span>
+
+                        <div class="font-semibold text-sm">Splash into the Colors of Joy! ✨<br>
+                            Team TaruGuardians wish you all a very happy and vibrant holi!🌈 Let's share the love, and turn this festival into a painting of smiles!
+
+                        </div>
+
+                    </div>
+
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web16.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">8MARCH 2025</span>
+                        <div class="font-semibold text-sm">On this International Women's Day, we celebrate the relentless hard work and dedication of women across the globe. From breaking barriers in the workplace to nurturing families and communities, women have consistently demonstrated resilience and strength. 🌍✨
+                        </div>
+                    </div>
+
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web17.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">1MARCH 2025</span>
+                        <div class="font-semibold text-sm">As the crescent moon appears, signaling the start of the holy month of Ramadan, Muslims worldwide embark on a spiritual journey of self-reflection, heightened devotion, and communal unity, marked by the practice of fasting from dawn to dusk</div>
+                    </div>
+
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web18.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">26FEBRUARY 2025</span>
+                        <div class="font-semibold text-sm">ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्।उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात्॥🔱✨
+                        </div>
+                        <div class="font-semibold text-sm">Team TaruGuardians wishes you all a very auspicious Mahashivratri.May Lord Shiva bless everyone with the light of awareness, selflessness, and spiritual wisdom.
+                            ||ॐ नमः शिवाय ||🔱🔥
+                        </div>
+                    </div>
+
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web19.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">14FEBRUARY 2025</span>
+                        <div class="font-semibold text-sm">We may not redeem the lives lost, but we will always bear them in our heart.🫡
+
+                            On this day, February 14, we commemorate the tragic events of the Pulwama attack, where 40 brave CRPF personnel lost their lives while serving our nation🕊💔
+                        </div>
+                    </div>
+
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web20.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">2FEBRUARY 2025</span>
+                        <div class="font-semibold text-sm">वन्दे भक्तया वन्दिता च। ऊं ऐं सरस्वत्यै ऐं नमः। ऊं ऐं ह्रीं क्लीं महासरस्वती देव्यै नमः।
+                        </div>
+                        <div class="font-semibold text-sm">Team TaruGuardians wish everyone a Happy Saraswati Puja .May the divine blessings of Goddess Saraswati illuminate us with knowledge , wisdom and creativity.
+
+                        </div>
+                    </div>
+
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web21.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">26JANUARY 2025</span>
+                        <div class="font-semibold text-sm">At the dawn of history, India started on her unending quest, and trackless centuries are filled with her striving and the grandeur of her successes and her failures."
+                            ~Jawaharlal Nehru
+
+                        </div>
+                    </div>
+
+                    <div class="w-full flex-shrink-0 cursor-pointer news-card" >
+                        <img src="web22.jpg" class="w-full h-32 object-cover rounded-lg mb-2" />
+                        <span class="uppercase text-xs text-red-700 font-bold mb-1">23JANUARY 2025</span>
+                        <div class="font-semibold text-sm">Give me blood, and I shall give you freedom.
+                            ~ Netaji Subhas Chandra Bose
+                        </div>
+                        <div class="font-semibold text-sm">Team TaruGuardians wish everyone a HAPPY 128th NETAJI JAYANTI 🙏
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+
+            <!-- New Section with Three Rows, Three Boxes Per Row -->
+            <div class="container mx-auto mt-8 px-4">
+                <div class="space-y-4">
+                    <!-- Row 1 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white border rounded-lg overflow-hidden shadow p-3 news-card"  style="width: 100%; height: 200px;">
+                            <img src="web23.jpg" class="w-full h-20 object-cover" alt="" />
+                            <span class="text-xs uppercase text-red-700 font-bold">15January 2025</span>
+                            <h3 class="font-semibold text-sm mt-1">Our flag does not fly because the wind moves it; it flies with the last breath of each soldier who died protecting it.  eam TaruGuardians salutes the heroes who embody the essence of duty and honor, inspiring generations to come.
+                            </h3>
+                            <span class="text-xs text-gray-500"></span>
+                        </div>
+                        <div class="bg-white border rounded-lg overflow-hidden shadow p-3 news-card"  style="width: 100%; height: 200px;">
+                            <img src="web24.jpg" class="w-full h-20 object-cover" alt="" />
+                            <span class="text-xs uppercase text-red-700 font-bold">14January 2025</span>
+                            <h3 class="font-semibold text-sm mt-1">Celebrate the harvest, cherish the sun, and fly the kites of hope and ambition."🪁.Makar Sankranti is not just a festival of celebrating harvest but also embracing positivity, enlightenment, and prosperity
+                            </h3>
+                            <span class="text-xs text-gray-500"></span>
+                        </div>
+                        <div class="bg-white border rounded-lg overflow-hidden shadow p-3 news-card"  style="width: 100%; height: 200px;">
+                            <img src="web25.jpg" class="w-full h-20 object-cover" alt="" />
+                            <span class="text-xs uppercase text-red-700 font-bold">12January 2025</span>
+                            <h3 class="font-semibold text-sm mt-1">Arise, awake, and stop not until the goal is reached 🎯."
+                                Swami Vivekananda, born on January 12, 1863, was a visionary spiritual leader who played a pivotal role in introducing the teachings of Vedanta and Yoga 🧘🏽 to the world</h3>
+                            <span class="text-xs text-gray-500"></span>
+                        </div>
+                    </div>
+                    <!-- Row 2 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white border rounded-lg overflow-hidden shadow p-3 news-card"  style="width: 100%; height: 200px;">
+                            <img src="web26.jpg" class="w-full h-20 object-cover" alt="" />
+                            <span class="text-xs uppercase text-red-700 font-bold">10January 2025</span>
+                            <h3 class="font-semibold text-sm mt-1">हिंदी हमारी पहचान है, हमारी संस्कृति की जान है।" 🌟
+
+                                अंतरराष्ट्रीय हिंदी दिवस हमें याद दिलाता है कि हमारी भाषा केवल अभिव्यक्ति का माध्यम नहीं, बल्कि हमारी संस्कृति, विरासत और एकता का प्रतीक है। </h3>
+                            <span class="text-xs text-gray-500"></span>
+                        </div>
+                        <div class="bg-white border rounded-lg overflow-hidden shadow p-3 news-card"  style="width: 100%; height: 200px;">
+                            <img src="web27.jpg" class="w-full h-20 object-cover" alt="" />
+                            <span class="text-xs uppercase text-red-700 font-bold">6January 2025  </span>
+                            <h3 class="font-semibold text-sm mt-1">The greatest comfort and lasting peace are obtained when one eradicate selfishness from within."🌟
+                                ~Guru Gobind Singh Ji 🙏
+
+                                Guru Gobind Singh Jayanti marks the birth anniversary of Guru Gobind Singh Ji</h3>
+                            <span class="text-xs text-gray-500">Reuters</span>
+                        </div>
+<!--                        <div class="bg-white border rounded-lg overflow-hidden shadow p-3 news-card" onclick="navigate('news20')" style="width: 100%; height: 200px;">-->
+<!--                            <img src="web28.jpg" class="w-full h-20 object-cover" alt="" />-->
+<!--                            <span class="text-xs uppercase text-red-700 font-bold">INDIA</span>-->
+<!--                            <h3 class="font-semibold text-sm mt-1">Health Sector Improvements</h3>-->
+<!--                            <span class="text-xs text-gray-500">PTI</span>-->
+<!--                        </div>-->
+                    </div>
+<!--                    &lt;!&ndash; Row 3 &ndash;&gt;-->
+<!--                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">-->
+<!--                        <div class="bg-white border rounded-lg overflow-hidden shadow p-3 news-card" onclick="navigate('news21')" style="width: 100%; height: 200px;">-->
+<!--                            <img src="https://via.placeholder.com/300x100" class="w-full h-20 object-cover" alt="" />-->
+<!--                            <span class="text-xs uppercase text-red-700 font-bold">WORLD</span>-->
+<!--                            <h3 class="font-semibold text-sm mt-1">Global Markets Rally</h3>-->
+<!--                            <span class="text-xs text-gray-500">AP</span>-->
+<!--                        </div>-->
+<!--                        <div class="bg-white border rounded-lg overflow-hidden shadow p-3 news-card" onclick="navigate('news22')" style="width: 100%; height: 200px;">-->
+<!--                            <img src="https://via.placeholder.com/300x100" class="w-full h-20 object-cover" alt="" />-->
+<!--                            <span class="text-xs uppercase text-red-700 font-bold">WORLD</span>-->
+<!--                            <h3 class="font-semibold text-sm mt-1">Tech Innovations Unveiled</h3>-->
+<!--                            <span class="text-xs text-gray-500">Reuters</span>-->
+<!--                        </div>-->
+<!--                        <div class="bg-white border rounded-lg overflow-hidden shadow p-3 news-card" onclick="navigate('news23')" style="width: 100%; height: 200px;">-->
+<!--                            <img src="https://via.placeholder.com/300x100" class="w-full h-20 object-cover" alt="" />-->
+<!--                            <span class="text-xs uppercase text-red-700 font-bold">WORLD</span>-->
+<!--                            <h3 class="font-semibold text-sm mt-1">Space Exploration Milestone</h3>-->
+<!--                            <span class="text-xs text-gray-500">PTI</span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+                    <!-- Row 4 -->
+<!--                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">-->
+<!--                        <div class="bg-white border rounded-lg shadow p-3" style="height: 100px;">-->
+<!--                            <span class="uppercase text-xs text-red-700 font-bold">1January 2025</span>-->
+<!--                            <h3 class="font-semibold text-sm mt-1">TaruGuardians Post On Happy New Year</h3>-->
+<!--                            <p class="text-xs text-gray-500">Click To see More About This post</p>-->
+<!--                        </div>-->
+<!--                        <div class="bg-white border rounded-lg shadow p-3" style="height: 100px;">-->
+<!--                            <span class="uppercase text-xs text-red-700 font-bold">25December 2024</span>-->
+<!--                            <h3 class="font-semibold text-sm mt-1">TaruGuardians Post On Christmas Day</h3>-->
+<!--                            <p class="text-xs text-gray-500">Click To see More About This post</p>-->
+<!--                        </div>-->
+<!--                        <div class="bg-white border rounded-lg shadow p-3" style="height: 100px;">-->
+<!--                            <span class="uppercase text-xs text-red-700 font-bold">16December 2024</span>-->
+<!--                            <h3 class="font-semibold text-sm mt-1">TaruGuardians Post On Vijay Diwas </h3>-->
+<!--                            <p class="text-xs text-gray-500">Click To see More About This post</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+                    <!-- Row 5 -->
+<!--                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">-->
+<!--                        <div class="bg-white border rounded-lg shadow p-3" style="height: 100px;">-->
+<!--                            <span class="uppercase text-xs text-red-700 font-bold">4December 2024</span>-->
+<!--                            <h3 class="font-semibold text-sm mt-1">TaruGuardians Post On  Indian Navy Day</h3>-->
+<!--                            <p class="text-xs text-gray-500">Click To see More</p>-->
+<!--                        </div>-->
+<!--                        <div class="bg-white border rounded-lg shadow p-3" style="height: 100px;">-->
+<!--                            <span class="uppercase text-xs text-red-700 font-bold">15November 2024</span>-->
+<!--                            <h3 class="font-semibold text-sm mt-1">TaruGuardians Post On Guru purnima(Guru Nanaka Jayanti)✨</h3>-->
+<!--                            <p class="text-xs text-gray-500">Click To see More</p>-->
+<!--                        </div>-->
+<!--                        <div class="bg-white border rounded-lg shadow p-3" style="height: 100px;">-->
+<!--                            <span class="uppercase text-xs text-red-700 font-bold">14November 2024</span>-->
+<!--                            <h3 class="font-semibold text-sm mt-1">TaruGuardians Post On Children's Day</h3>-->
+<!--                            <p class="text-xs text-gray-500">Click To see More</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+                    <div class="flex items-center justify-center">
+                        <a href="#" class="text-blue-700 font-semibold hover:underline clickable" onclick="navigate('more')">SEE MORE →</a>
+                    </div>
+                    <!-- Row 6 -->
+<!--                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">-->
+<!--                        <div class="bg-white border rounded-lg shadow p-3" style="height: 100px;">-->
+<!--                            <span class="uppercase text-xs text-red-700 font-bold">INDIA</span>-->
+<!--                            <h3 class="font-semibold text-sm mt-1">Technology Sector Growth Report</h3>-->
+<!--                            <p class="text-xs text-gray-500">AP</p>-->
+<!--                        </div>-->
+<!--                        <div class="bg-white border rounded-lg shadow p-3" style="height: 100px;">-->
+<!--                            <span class="uppercase text-xs text-red-700 font-bold">WORLD</span>-->
+<!--                            <h3 class="font-semibold text-sm mt-1">New Space Mission Scheduled</h3>-->
+<!--                            <p class="text-xs text-gray-500">Reuters</p>-->
+<!--                        </div>-->
+<!--                        <div class="bg-white border rounded-lg shadow p-3" style="height: 100px;">-->
+<!--                            <span class="uppercase text-xs text-red-700 font-bold">INDIA</span>-->
+<!--                            <h3 class="font-semibold text-sm mt-1">Agricultural Reforms Introduced</h3>-->
+<!--                            <p class="text-xs text-gray-500">PTI</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+                </div>
+            </div>
+            <!-- See More Button -->
+            <div class="flex justify-center mt-8">
+<!--                <button-->
+<!--                        class="px-8 py-3 bg-blue-600 text-white rounded-full font-semibold text-lg shadow-lg hover:bg-blue-700 transition clickable"-->
+<!--                        onclick="navigate('more')"-->
+<!--                >-->
+<!--                    See More-->
+<!--                </button>-->
+            </div>
+        </main>
+    </div>
+
+    <!-- Additional Pages for SPA Navigation -->
+<!--    <div id="page-news1" class="hidden">-->
+<!--        <div class="container mx-auto px-4 py-8">-->
+<!--            <button onclick="navigate('home')" class="mb-4 text-blue-600 underline clickable">← Back</button>-->
+<!--            <h1 class="text-3xl font-bold mb-4">India announces Caste Census, calls it a historic decision</h1>-->
+<!--            <img src="https://via.placeholder.com/800x400" class="w-full max-w-2xl rounded-lg mb-4" />-->
+<!--            <p>Government shifts stance and sets up a comprehensive caste census to address social equity and representation. This move is expected to reshape social policies and political strategies across the nation...</p>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <div id="page-news2" class="hidden">-->
+<!--        <div class="container mx-auto px-4 py-8">-->
+<!--            <button onclick="navigate('home')" class="mb-4 text-blue-600 underline clickable">← Back</button>-->
+<!--            <h1 class="text-3xl font-bold mb-4">Ukraine conflict escalates as peace talks stall</h1>-->
+<!--            <img src="https://via.placeholder.com/800x400" class="w-full max-w-2xl rounded-lg mb-4" />-->
+<!--            <p>Fighting intensifies in eastern Ukraine as diplomatic efforts falter. UN calls for urgent ceasefire amidst rising casualties and global concerns...</p>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    &lt;!&ndash; See More Page &ndash;&gt;-->
+<!--    <div id="page-more" class="hidden">-->
+<!--        <div class="container mx-auto px-4 py-8">-->
+<!--            <button onclick="navigate('home')" class="mb-4 text-blue-600 underline clickable">← Back</button>-->
+<!--            <h1 class="text-3xl font-bold mb-4">More World & India News</h1>-->
+<!--            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">-->
+<!--                <article class="flex flex-col news-card">-->
+<!--                    <img src="https://via.placeholder.com/400x200" alt="Deep Analysis" class="rounded-lg mb-3 h-40 object-cover" />-->
+<!--                    <span class="uppercase text-xs text-blue-700 font-bold mb-1">Analysis</span>-->
+<!--                    <h3 class="font-bold text-lg mb-2">In-depth: India's Caste Census Impact</h3>-->
+<!--                    <p class="text-gray-700 flex-1">Experts weigh in on how the caste census could reshape social justice and political equations in India.</p>-->
+<!--                </article>-->
+<!--                <article class="flex flex-col news-card">-->
+<!--                    <img src="https://via.placeholder.com/400x200" alt="Global Economy" class="rounded-lg mb-3 h-40 object-cover" />-->
+<!--                    <span class="uppercase text-xs text-red-700 font-bold mb-1">World</span>-->
+<!--                    <h3 class="font-bold text-lg mb-2">Global Economy: Risks & Opportunities</h3>-->
+<!--                    <p class="text-gray-700 flex-1">A closer look at how global events are impacting markets and what experts predict for the coming year.</p>-->
+<!--                </article>-->
+<!--                <article class="flex flex-col news-card">-->
+<!--                    <img src="https://via.placeholder.com/400x200" alt="Climate" class="rounded-lg mb-3 h-40 object-cover" />-->
+<!--                    <span class="uppercase text-xs text-green-700 font-bold mb-1">Environment</span>-->
+<!--                    <h3 class="font-bold text-lg mb-2">Climate Crisis: What Next?</h3>-->
+<!--                    <p class="text-gray-700 flex-1">UN summit outcomes and what they mean for the fight against climate change.</p>-->
+<!--                </article>-->
+<!--                &lt;!&ndash; Add more articles as needed &ndash;&gt;-->
+<!--            </div>-->
+<!--            <div class="bg-white rounded-lg shadow p-6">-->
+<!--                <h2 class="font-bold text-2xl mb-4">Special Reports</h2>-->
+<!--                <ul class="list-disc pl-6 text-lg">-->
+<!--                    <li>Exclusive: Interview with UN Secretary-General</li>-->
+<!--                    <li>India's new education policy explained</li>-->
+<!--                    <li>Ukraine war: Timeline and future scenarios</li>-->
+<!--                    <li>Women in Tech: Breaking Barriers</li>-->
+<!--                    <li>Space Missions in 2025: What to Expect</li>-->
+<!--                </ul>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+    <footer style="background-color: #000; color: #fff; padding: 40px 20px; font-family: Arial, sans-serif; position: relative; text-align: center;">
+        <!-- Font Awesome CDN for social media icons -->
+        <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+        <!-- Logo and Tagline -->
+        <div style="text-align: center; margin-bottom: 20px;">
+            <img src="circlelogotaru.png" alt="TaruGuardians Logo" style="width: 100px; height: 100px; border-radius: 50%; display: block; margin: 0 auto 5px;">
+            <h3 style="font-size: 18px; color: #fff; margin: 0;">(TURN PASSION INTO PURPOSE)</h3>
+        </div>
+
+        <!-- Footer Content -->
+        <div style="display: flex; justify-content: space-around; flex-wrap: wrap; max-width: 1200px; margin: 0 auto;">
+            <!-- Description Section -->
+            <div style="margin: 20px; min-width: 200px;">
+                <h2 style="font-size: 24px; margin-bottom: 15px;">TaruGuardians</h2>
+                <p style="font-size: 14px; color: #ccc; line-height: 1.6; max-width: 300px;">
+                    Just as trees grow with deep roots, we grow with deep tech. From seeds of code to canopies of change — building a greener, smarter future.
+                </p>
+                <p style="font-size: 12px; color: #ccc; margin-top: 10px;">(ROOTED IN NATURE, DRIVEN BY TECH)</p>
+            </div>
+
+            <!-- Blog Button Section -->
+            <div style="margin: 20px; min-width: 200px; display: flex; align-items: center; justify-content: center;">
+                <a href="#" style="background-color: #1e90ff; color: #fff; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-size: 16px;">Our Blog</a>
+            </div>
+
+            <!-- Contact Section -->
+            <div style="margin: 20px; min-width: 200px;">
+                <h3 style="font-size: 18px; margin-bottom: 15px;">Contact</h3>
+                <p style="font-size: 14px; color: #ccc;">Taru.Guardians@gmail.com</p>
+            </div>
+
+            <!-- Follow Us Section -->
+<!--            <div style="margin: 20px; min-width: 200px;">-->
+<!--                <h3 style="font-size: 18px; margin-bottom: 15px;">Follow Us</h3>-->
+<!--                <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 10px;">-->
+<!--                    <a href="#" style="color: #ff69b4; font-size: 20px;"><i class="fab fa-instagram"></i></a>-->
+<!--                    <a href="#" style="color: #1e90ff; font-size: 20px;"><i class="fab fa-linkedin"></i></a>-->
+<!--                    <a href="#" style="color: #3b5998; font-size: 20px;"><i class="fab fa-facebook"></i></a>-->
+<!--                    <a href="#" style="color: #ff0000; font-size: 20px;"><i class="fab fa-youtube"></i></a>-->
+<!--                </div>-->
+<!--                <p style="font-size: 12px; color: #ccc; font-style: italic;">Stay updated with our latest posts, events, and workshops</p>-->
+<!--            </div>-->
+            <div style="margin: 20px; min-width: 200px;">
+                <h3 style="font-size: 18px; margin-bottom: 15px;">Follow Us</h3>
+                <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 10px;">
+                    <!--                <a href="#" style="color: #ff69b4; font-size: 20px;"><i class="fab fa-instagram"></i></a>-->
+                    <!--                <a href="#" style="color: #1e90ff; font-size: 20px;"><i class="fab fa-linkedin"></i></a>-->
+                    <!--                <a href="#" style="color: #3b5998; font-size: 20px;"><i class="fab fa-facebook"></i></a>-->
+                    <!--                <a href="#" style="color: #ff0000; font-size: 20px;"><i class="fab fa-youtube"></i></a>-->
+                    <a href="#"><img src="instag.png" alt="Instagram" class="w-7" /></a>
+                    <a href="#"><img src="linkden.png" alt="LinkedIn" class="w-7" /></a>
+                    <a href="#"><img src="facebook.png" alt="Facebook" class="w-7" /></a>
+                    <a href="#"><img src="youtube.webp" alt="YouTube" class="w-7" /></a>
+                </div>
+                <p style="font-size: 13px; color: #ccc; font-style: italic;">Stay updated with our latest posts, events, and workshops</p>
+            </div>
+        </div>
+
+        <!-- Copyright Notice -->
+        <div style="text-align: center; margin-top: 20px; font-size: 12px; color: #ccc;">
+            © 2025 TaruGuardians. All rights reserved.
+        </div>
+    </footer>
+<!--    </footer>-->
+<!-- Footer -->
+<!--<footer class="footer">-->
+<!--    <div class="footer-logo-container">-->
+<!--        <img src="tarulogo.png" alt="TaruGuardians Logo">-->
+<!--    </div>-->
+<!--    <h2>(Turn Passion Into Purpose)</h2>-->
+<!--    <div class="footer-columns">-->
+<!--        <div class="footer-column">-->
+<!--            <h3>TaruGuardians</h3>-->
+<!--            <p>As trees grow with deep roots, we grow with deep tech. From seeds of code to canopies of change — building a greener, smarter future.</p>-->
+<!--            <p>(ROOTED IN NATURE, DRIVEN BY TECH)</p>-->
+<!--        </div>-->
+<!--        <div class="footer-column">-->
+<!--&lt;!&ndash;            <button class="blog-button">Our Blog</button>&ndash;&gt;-->
+<!--            <button-->
+<!--                    class="px-8 py-3 bg-blue-600 text-white rounded-full  text-lg shadow-lg hover:bg-blue-700 transition clickable"-->
+<!--                    onclick="navigate('more')"-->
+<!--            >-->
+<!--                See More-->
+<!--            </button>-->
+<!--        </div>-->
+<!--        <div class="footer-column">-->
+<!--            <h3>Contact</h3>-->
+<!--            <p>TaruGuardians@gmail.com</p>-->
+<!--        </div>-->
+<!--        <div class="footer-column">-->
+<!--            <h3>Follow Us</h3>-->
+<!--            <div class="social-icons">-->
+<!--                <a href="#"><i class="fab fa-instagram"></i></a>-->
+<!--                <a href="#"><i class="fab fa-linkedin"></i></a>-->
+<!--                <a href="#"><i class="fab fa-facebook"></i></a>-->
+<!--                <a href="#"><i class="fab fa-youtube"></i></a>-->
+<!--            </div>-->
+<!--            <em>Stay updated with our latest<br>posts, events, and Workshops!</em>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <small>© 2025 TaruGuardians. All rights reserved.</small>-->
+<!--</footer>-->
+
+<script src="https://kit.fontawesome.com/4c8b6c8a6e.js" crossorigin="anonymous"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const navLinks = document.querySelectorAll('.navbar-links a, .navbar-blog-btn');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                window.location.href = href; // Redirect to index.html with hash
+            });
+        });
+    });
+    // Tabs for Top/Latest News
+    function showTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelector('.tab-btn[data-tab="'+tab+'"]').classList.add('tab-active');
+        document.querySelectorAll('.tab-content').forEach(tc => tc.classList.add('hidden'));
+        document.getElementById('tab-' + tab).classList.remove('hidden');
+    }
+
+    // SPA Navigation
+    function navigate(page) {
+        document.querySelectorAll('#spa-content > div').forEach(div => div.classList.add('hidden'));
+        let sel = '#page-' + page;
+        let el = document.querySelector(sel);
+        if (el) {
+            el.classList.remove('hidden');
+        } else {
+            document.getElementById('page-home').classList.remove('hidden');
+        }
+        window.scrollTo(0,0);
+    }
+
+    // Default: show home
+    navigate('home');
+</script>
+</body>
+</html>

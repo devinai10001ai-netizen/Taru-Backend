@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra Neural Parallax Quantum Intelligence Nexus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #000000, #001133);
+            color: #ffffff;
+            overflow-x: hidden;
+            overflow-y: scroll;
+            cursor: none;
+            transition: background 5s ease;
+        }
+
+        .neural-cursor {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #ffd700 0%, rgba(255, 215, 0, 0.5) 50%, transparent 100%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 15000;
+            mix-blend-mode: screen;
+            filter: blur(2px) drop-shadow(0 0 15px #ffd700);
+            transition: transform 0.05s ease, opacity 0.2s ease;
+        }
+
+        .cursor-trail {
+            position: fixed;
+            pointer-events: none;
+            z-index: 14999;
+        }
+
+        .cursor-trail-particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.8) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: fadeOut 1s ease-out forwards;
+        }
+
+        .cursor-cluster {
+            position: fixed;
+            pointer-events: none;
+            z-index: 14998;
+        }
+
+        .cursor-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 215, 0, 0.9);
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(1px);
+            animation: orbit 5s linear infinite;
+        }
+
+        .neural-connection {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffd700, #00ffff, transparent);
+            transform-origin: 0 0;
+            pointer-events: none;
+            z-index: 200;
+            animation: energyFlow 2s linear infinite;
+        }
+
+        .fluid-distortion {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(0, 255, 255, 0.15) 0%,
+            rgba(255, 215, 0, 0.1) 30%,
+            transparent 60%);
+            pointer-events: none;
+            z-index: 100;
+            mix-blend-mode: overlay;
+            transition: background 0.2s ease;
+        }
+
+        .ai-generated-layer {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.2) 0%, transparent 80%);
+            filter: blur(30px) drop-shadow(0 0 20px rgba(0, 255, 255, 0.3));
+            animation: quantumPulse 3s infinite alternate ease-in-out;
+        }
+
+        .quantum-particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #00ffff;
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: quantumDrift 10s linear infinite;
+        }
+
+        .portal-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 5%, #000033 60%, #000000 100%);
+            z-index: 1200;
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(3) rotate(0deg);
+            filter: blur(10px);
+        }
+
+        .section {
+            position: relative;
+            min-height: 120vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+            z-index: 300;
+            background: rgba(0, 0, 51, 0.2);
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+
+        .section-content {
+            max-width: 1000px;
+            text-align: center;
+            z-index: 400;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+        }
+
+        h1 {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #ffd700, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(0, 255, 255, 0.6), 0 0 60px rgba(255, 0, 255, 0.4);
+            animation: textGlow 2s infinite alternate;
+        }
+
+        p {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        .neural-pulse {
+            animation: ultraNeuralPulse 1.5s infinite;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(40px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(40px) rotate(-360deg); }
+        }
+
+        @keyframes energyFlow {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        @keyframes quantumPulse {
+            0% { transform: scale(0.8); opacity: 0.4; filter: blur(30px); }
+            100% { transform: scale(1.3); opacity: 0.8; filter: blur(40px); }
+        }
+
+        @keyframes quantumDrift {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(calc(50vw * var(--drift-x)), calc(50vh * var(--drift-y))); }
+            100% { transform: translate(0, 0); }
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 40px rgba(0, 255, 255, 0.6), 0 0 60px rgba(255, 0, 255, 0.4); }
+            100% { text-shadow: 0 0 60px rgba(0, 255, 255, 0.8), 0 0 80px rgba(255, 0, 255, 0.6); }
+        }
+
+        @keyframes ultraNeuralPulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.8); }
+            50% { box-shadow: 0 0 0 30px rgba(0, 255, 255, 0.2); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0); }
+        }
+
+        .debug-panel {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(0, 0, 51, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            z-index: 1300;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        canvas#quantumCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 50;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+    </style>
+</head>
+<body>
+<!-- Neural Cursor System -->
+<div class="neural-cursor" id="neuralCursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+<div class="cursor-cluster" id="cursorCluster"></div>
+
+<!-- Fluid Distortion Layer -->
+<div class="fluid-distortion" id="fluidDistortion"></div>
+
+<!-- Quantum Canvas for Advanced Effects -->
+<canvas id="quantumCanvas"></canvas>
+
+<!-- Parallax Container -->
+<div class="parallax-container" id="parallaxContainer">
+    <!-- AI-Generated Layers and Quantum Particles will be added dynamically -->
+</div>
+
+<!-- Portal Transition -->
+<div class="portal-transition" id="portalTransition"></div>
+
+<!-- Content Sections with Enhanced Themes -->
+<section class="section" id="section1">
+    <div class="section-content neural-pulse">
+        <h1>Ultra Neural Parallax Quantum Intelligence Nexus</h1>
+        <p>Your cursor evolves into a quantum neural entity, commanding a multidimensional cosmos of intelligent responses and luxurious interactions.</p>
+        <p>Gesture with precision to summon ethereal layers, scroll through quantum portals, and witness the nexus adapt to your essence.</p>
+    </div>
+</section>
+
+<section class="section" id="section2">
+    <div class="section-content neural-pulse">
+        <h1>Omniscient Adaptive Realm</h1>
+        <p>The nexus deciphers your quantum patterns, evolving in hyper-real time with luxurious fluidity and profound depth.</p>
+        <p>Every quantum interaction forges unbreakable neural synapses across infinite dimensions.</p>
+    </div>
+</section>
+
+<section class="section" id="section3">
+    <div class="section-content neural-pulse">
+        <h1>Hyper-Quantum Entanglement Symphony</h1>
+        <p>Immerse in a symphony of interconnected quantum physics, where actions cascade as luxurious ripples through the multiverse.</p>
+        <p>Unleash quantum detonations that harmonize through the nexus, birthing new realities.</p>
+    </div>
+</section>
+
+<section class="section" id="section4">
+    <div class="section-content neural-pulse">
+        <h1>Cosmic Harmony Integration</h1>
+        <p>Seamless fusion with cosmic energies, adapting to temporal cycles and user aura for an unparalleled luxurious experience.</p>
+        <p>Voice the void to summon ethereal waves, or gesture to weave quantum tapestries.</p>
+    </div>
+</section>
+
+<!-- Debug Panel Enhanced -->
+<div class="debug-panel" id="debugPanel">
+    <div>Layers: <span id="layerCount">0</span></div>
+    <div>Connections: <span id="connectionCount">0</span></div>
+    <div>Particles: <span id="particleCount">0</span></div>
+    <div>Cursor Velocity: <span id="cursorSpeed">0</span></div>
+    <div>Quantum Entropy: <span id="entropyLevel">0</span></div>
+</div>
+
+<script>
+    // Ultra Neural Parallax Quantum Intelligence Nexus System
+    class UltraNeuralParallaxSystem {
+        constructor() {
+            this.parallaxContainer = document.getElementById('parallaxContainer');
+            this.neuralCursor = document.getElementById('neuralCursor');
+            this.cursorTrail = document.getElementById('cursorTrail');
+            this.cursorCluster = document.getElementById('cursorCluster');
+            this.fluidDistortion = document.getElementById('fluidDistortion');
+            this.portalTransition = document.getElementById('portalTransition');
+            this.debugPanel = document.getElementById('debugPanel');
+            this.quantumCanvas = document.getElementById('quantumCanvas');
+            this.ctx = this.quantumCanvas.getContext('2d');
+
+            this.layers = [];
+            this.connections = [];
+            this.cursorParticles = [];
+            this.trailParticles = [];
+            this.quantumParticles = [];
+            this.mouseX = 0;
+            this.mouseY = 0;
+            this.lastMouseX = 0;
+            this.lastMouseY = 0;
+            this.cursorSpeed = 0;
+            this.scrollProgress = 0;
+            this.layerCount = 0;
+            this.connectionCount = 0;
+            this.particleCount = 0;
+            this.entropyLevel = 0;
+            this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            this.oscillator = null;
+
+            this.init();
+        }
+
+        init() {
+            this.resizeCanvas();
+            window.addEventListener('resize', () => this.resizeCanvas());
+            this.setupEventListeners();
+            this.generateInitialLayers();
+            this.generateQuantumParticles(50);
+            this.animate();
+
+            // Hyper-Adaptive AI Simulation
+            setInterval(() => this.hyperAdaptBehavior(), 3000);
+            setInterval(() => this.updateEntropy(), 1000);
+        }
+
+        resizeCanvas() {
+            this.quantumCanvas.width = window.innerWidth;
+            this.quantumCanvas.height = window.innerHeight * 2; // For scrolling
+        }
+
+        setupEventListeners() {
+            // Enhanced Mouse Movement with Touch Support
+            const moveHandler = (e) => {
+                const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+                const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+                if (clientX === undefined || clientY === undefined) return;
+
+                this.mouseX = clientX;
+                this.mouseY = clientY;
+
+                this.cursorSpeed = Math.sqrt(
+                    Math.pow(this.mouseX - this.lastMouseX, 2) +
+                    Math.pow(this.mouseY - this.lastMouseY, 2)
+                ) * 2; // Amplified
+
+                this.lastMouseX = this.mouseX;
+                this.lastMouseY = this.mouseY;
+
+                this.updateCursor();
+                this.updateFluidDistortion();
+                this.createTrailParticle();
+
+                if (this.cursorSpeed > 10 && Math.random() < 0.2) {
+                    this.generateAILayer();
+                    this.playQuantumSound(440 + this.cursorSpeed, 0.2);
+                }
+            };
+
+            document.addEventListener('mousemove', moveHandler);
+            document.addEventListener('touchmove', moveHandler, { passive: false });
+
+            // Quantum Click Detonation
+            const clickHandler = (e) => {
+                const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+                const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+                this.createQuantumExplosion(clientX, clientY);
+                this.playQuantumSound(220, 0.5);
+            };
+
+            document.addEventListener('click', clickHandler);
+            document.addEventListener('touchstart', clickHandler, { passive: false });
+
+            // Hyper-Scroll Portal
+            document.addEventListener('wheel', (e) => this.handleHyperScroll(e), { passive: false });
+            document.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 2) {
+                    e.preventDefault();
+                    this.handleHyperScroll({ deltaY: (e.touches[0].clientY - this.lastMouseY) * 2 });
+                }
+            }, { passive: false });
+
+            // Voice Command Simulation Enhanced
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'v' || e.key === 'V') {
+                    this.simulateQuantumVoiceInput();
+                }
+            });
+        }
+
+        updateCursor() {
+            this.neuralCursor.style.left = `${this.mouseX - 15}px`;
+            this.neuralCursor.style.top = `${this.mouseY - 15}px`;
+            this.neuralCursor.style.transform = `scale(${1 + this.cursorSpeed / 100})`;
+            this.updateCursorCluster();
+        }
+
+        createTrailParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'cursor-trail-particle';
+            particle.style.left = `${this.mouseX - 4}px`;
+            particle.style.top = `${this.mouseY - 4}px`;
+            particle.style.background = `radial-gradient(circle, rgba(0, 255, 255, ${0.8 - this.cursorSpeed / 200}) 0%, transparent 70%)`;
+            this.cursorTrail.appendChild(particle);
+            this.trailParticles.push(particle);
+            this.particleCount++;
+
+            setTimeout(() => {
+                particle.remove();
+                this.trailParticles = this.trailParticles.filter(p => p !== particle);
+                this.particleCount--;
+            }, 1000);
+        }
+
+        updateCursorCluster() {
+            this.cursorCluster.innerHTML = '';
+            const particleCount = 30 + Math.floor(this.cursorSpeed / 1.5);
+
+            for (let i = 0; i < particleCount; i++) {
+                const angle = (i / particleCount) * Math.PI * 2 + (Date.now() / 1000);
+                const distance = 50 + (Math.random() * 60) + (this.cursorSpeed / 2);
+                const size = 4 + (Math.random() * 6);
+
+                const particle = document.createElement('div');
+                particle.className = 'cursor-particle';
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${this.mouseX + Math.cos(angle) * distance - size/2}px`;
+                particle.style.top = `${this.mouseY + Math.sin(angle) * distance - size/2}px`;
+                particle.style.opacity = 0.6 + (Math.random() * 0.4);
+                particle.style.background = `rgba(0, 255, 255, ${0.4 + Math.random() * 0.6})`;
+                particle.style.animationDelay = `-${Math.random() * 5}s`;
+
+                this.cursorCluster.appendChild(particle);
+                this.cursorParticles.push(particle);
+                this.particleCount++;
+            }
+        }
+
+        updateFluidDistortion() {
+            this.fluidDistortion.style.setProperty('--mouse-x', `${(this.mouseX / window.innerWidth) * 100}%`);
+            this.fluidDistortion.style.setProperty('--mouse-y', `${(this.mouseY / window.innerHeight) * 100}%`);
+
+            if (this.cursorSpeed > 20) {
+                this.createHyperRipple(this.mouseX, this.mouseY, this.cursorSpeed / 5);
+            }
+        }
+
+        createHyperRipple(x, y, intensity) {
+            const ripple = document.createElement('div');
+            ripple.style.position = 'absolute';
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            ripple.style.width = '0px';
+            ripple.style.height = '0px';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'radial-gradient(circle, rgba(0, 255, 255, 0.4) 0%, rgba(255, 215, 0, 0.2) 50%, transparent 80%)';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.zIndex = '90';
+            ripple.style.filter = 'blur(5px)';
+
+            document.body.appendChild(ripple);
+
+            const animation = ripple.animate([
+                { width: '0px', height: '0px', opacity: 0.9 },
+                { width: `${300 * intensity}px`, height: `${300 * intensity}px`, opacity: 0 }
+            ], {
+                duration: 1500,
+                easing: 'ease-out'
+            });
+
+            animation.onfinish = () => {
+                document.body.removeChild(ripple);
+            };
+        }
+
+        generateInitialLayers() {
+            for (let i = 0; i < 10; i++) {
+                this.generateAILayer();
+            }
+        }
+
+        generateAILayer() {
+            const layer = document.createElement('div');
+            layer.className = 'parallax-layer ai-generated-layer';
+
+            const size = 150 + Math.random() * 400;
+            const left = Math.random() * 100;
+            const top = Math.random() * 200; // Extended for scroll
+
+            layer.style.width = `${size}px`;
+            layer.style.height = `${size}px`;
+            layer.style.left = `${left}%`;
+            layer.style.top = `${top}%`;
+
+            const hue = (this.mouseX / window.innerWidth) * 360 + Math.random() * 60;
+            const saturation = 80 + (this.cursorSpeed / 5);
+            const lightness = 40 + (Math.random() * 50);
+
+            layer.style.background = `radial-gradient(circle,
+                hsla(${hue}, ${saturation}%, ${lightness}%, 0.4) 0%,
+                transparent 80%)`;
+            layer.style.animationDelay = `-${Math.random() * 3}s`;
+
+            this.parallaxContainer.appendChild(layer);
+
+            const layerData = {
+                element: layer,
+                x: left,
+                y: top,
+                size: size,
+                depth: Math.random() * 15,
+                id: this.layerCount++,
+                velocityX: (Math.random() - 0.5) * 2,
+                velocityY: (Math.random() - 0.5) * 2
+            };
+
+            this.layers.push(layerData);
+            this.createNeuralConnections(layerData);
+            this.updateDebugInfo();
+
+            return layerData;
+        }
+
+        createNeuralConnections(newLayer) {
+            const maxDistance = 300;
+
+            this.layers.forEach(layer => {
+                if (layer.id === newLayer.id) return;
+
+                const distance = Math.sqrt(
+                    Math.pow(newLayer.x - layer.x, 2) +
+                    Math.pow(newLayer.y - layer.y, 2)
+                );
+
+                if (distance < maxDistance) {
+                    this.createConnection(newLayer, layer);
+                }
+            });
+        }
+
+        createConnection(layer1, layer2) {
+            const connection = document.createElement('div');
+            connection.className = 'neural-connection';
+
+            const updateConnection = () => {
+                const x1 = (layer1.x / 100) * window.innerWidth + (layer1.size / 2);
+                const y1 = (layer1.y / 100) * window.innerHeight + (layer1.size / 2);
+                const x2 = (layer2.x / 100) * window.innerWidth + (layer2.size / 2);
+                const y2 = (layer2.y / 100) * window.innerHeight + (layer2.size / 2);
+
+                const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+                const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+
+                connection.style.width = `${length}px`;
+                connection.style.left = `${x1}px`;
+                connection.style.top = `${y1}px`;
+                connection.style.transform = `rotate(${angle}deg)`;
+            };
+
+            updateConnection();
+
+            const strength = Math.max(0.2, 1 - (Math.random() / 400)) * (0.6 + (this.cursorSpeed / 80));
+            connection.style.opacity = strength;
+            connection.style.height = `${2 + strength * 3}px`;
+            connection.style.backgroundSize = '200% 100%';
+
+            document.body.appendChild(connection);
+
+            this.connections.push({
+                element: connection,
+                layer1: layer1.id,
+                layer2: layer2.id,
+                strength: strength,
+                update: updateConnection
+            });
+
+            this.connectionCount++;
+            this.updateDebugInfo();
+        }
+
+        generateQuantumParticles(count) {
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'quantum-particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 200}%`;
+                particle.style.--drift-x = (Math.random() - 0.5) * 2;
+                particle.style.--drift-y = (Math.random() - 0.5) * 2;
+                particle.style.animationDelay = `-${Math.random() * 10}s`;
+                this.parallaxContainer.appendChild(particle);
+                this.quantumParticles.push(particle);
+                this.particleCount++;
+            }
+        }
+
+        createQuantumExplosion(x, y) {
+            const explosion = document.createElement('div');
+            explosion.style.position = 'fixed';
+            explosion.style.left = `${x}px`;
+            explosion.style.top = `${y}px`;
+            explosion.style.width = '0px';
+            explosion.style.height = '0px';
+            explosion.style.borderRadius = '50%';
+            explosion.style.background = 'radial-gradient(circle, rgba(0, 255, 255, 0.9) 0%, rgba(255, 215, 0, 0.7) 40%, transparent 80%)';
+            explosion.style.transform = 'translate(-50%, -50%)';
+            explosion.style.zIndex = '150';
+            explosion.style.boxShadow = '0 0 80px 30px rgba(0, 255, 255, 0.6), 0 0 120px 50px rgba(255, 215, 0, 0.4)';
+            explosion.style.filter = 'blur(5px)';
+
+            document.body.appendChild(explosion);
+
+            const animation = explosion.animate([
+                { width: '0px', height: '0px', opacity: 1 },
+                { width: '800px', height: '800px', opacity: 0 }
+            ], {
+                duration: 1500,
+                easing: 'ease-out'
+            });
+
+            animation.onfinish = () => {
+                document.body.removeChild(explosion);
+            };
+
+            this.propagateQuantumExplosion(x, y);
+
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const angle = (i / 5) * Math.PI * 2 + Math.random();
+                    const distance = 150 + Math.random() * 300;
+                    const newX = x + Math.cos(angle) * distance;
+                    const newY = y + Math.sin(angle) * distance;
+
+                    const percentX = (newX / window.innerWidth) * 100;
+                    const percentY = (newY / window.innerHeight) * 100;
+
+                    const layer = this.generateAILayer();
+                    layer.element.style.left = `${percentX}%`;
+                    layer.element.style.top = `${percentY}%`;
+                    layer.x = percentX;
+                    layer.y = percentY;
+                }, i * 150);
+            }
+        }
+
+        propagateQuantumExplosion(originX, originY) {
+            this.connections.forEach(connection => {
+                const connectionRect = connection.element.getBoundingClientRect();
+                const connectionX = connectionRect.left + connectionRect.width / 2;
+                const connectionY = connectionRect.top + connectionRect.height / 2;
+
+                const distance = Math.sqrt(
+                    Math.pow(connectionX - originX, 2) +
+                    Math.pow(connectionY - originY, 2)
+                );
+
+                if (distance < 800) {
+                    const originalOpacity = connection.element.style.opacity;
+                    const originalHeight = connection.element.style.height;
+
+                    connection.element.animate([
+                        { opacity: connection.strength, height: `${2 + connection.strength * 3}px`, filter: 'blur(0px)' },
+                        { opacity: 1, height: `${6 + connection.strength * 6}px`, filter: 'blur(3px)' },
+                        { opacity: connection.strength, height: `${2 + connection.strength * 3}px`, filter: 'blur(0px)' }
+                    ], {
+                        duration: 1200,
+                        easing: 'ease-out'
+                    });
+                }
+            });
+        }
+
+        handleHyperScroll(e) {
+            const scrollSpeed = Math.abs(e.deltaY);
+            const adaptiveSpeed = 1.5 + (this.cursorSpeed / 50) * (scrollSpeed / 5);
+
+            window.scrollBy({
+                top: e.deltaY * adaptiveSpeed,
+                behavior: 'auto'
+            });
+
+            if (scrollSpeed > 30) {
+                this.triggerQuantumPortal();
+                this.playQuantumSound(880, 0.3);
+            }
+
+            this.updateParallax();
+        }
+
+        updateParallax() {
+            const scrollY = window.scrollY;
+            const mouseFactorX = (this.mouseX / window.innerWidth - 0.5) * 3;
+            const mouseFactorY = (this.mouseY / window.innerHeight - 0.5) * 3;
+
+            this.layers.forEach(layer => {
+                // Add physics simulation
+                layer.x += layer.velocityX * 0.05;
+                layer.y += layer.velocityY * 0.05 + (scrollY * 0.01);
+
+                if (layer.x < -20) layer.velocityX = Math.abs(layer.velocityX);
+                if (layer.x > 120) layer.velocityX = -Math.abs(layer.velocityX);
+                if (layer.y < -20) layer.velocityY = Math.abs(layer.velocityY);
+                if (layer.y > 220) layer.velocityY = -Math.abs(layer.velocityY);
+
+                const depth = layer.depth;
+                const xMove = mouseFactorX * depth * 15 + layer.x;
+                const yMove = mouseFactorY * depth * 15 + layer.y + (scrollY * depth * 0.1);
+
+                layer.element.style.left = `${layer.x}%`;
+                layer.element.style.top = `${layer.y}%`;
+                layer.element.style.transform = `translate(${xMove}px, ${yMove}px) rotate(${depth * 5}deg)`;
+            });
+
+            // Update connections dynamically
+            this.connections.forEach(conn => conn.update());
+        }
+
+        triggerQuantumPortal() {
+            this.portalTransition.style.opacity = '1';
+            this.portalTransition.style.transform = 'scale(1) rotate(180deg)';
+
+            this.portalTransition.animate([
+                { opacity: 0, transform: 'scale(3) rotate(0deg)', filter: 'blur(10px)' },
+                { opacity: 1, transform: 'scale(1) rotate(180deg)', filter: 'blur(0px)' },
+                { opacity: 0, transform: 'scale(0.3) rotate(360deg)', filter: 'blur(20px)' }
+            ], {
+                duration: 1500,
+                easing: 'ease-in-out'
+            });
+        }
+
+        hyperAdaptBehavior() {
+            const targetLayers = 10 + Math.floor(this.cursorSpeed / 5) + Math.floor(this.entropyLevel / 10);
+
+            while (this.layers.length < targetLayers) {
+                this.generateAILayer();
+            }
+
+            while (this.layers.length > targetLayers + 5) {
+                const oldLayer = this.layers.shift();
+                this.parallaxContainer.removeChild(oldLayer.element);
+
+                this.connections = this.connections.filter(conn =>
+                    conn.layer1 !== oldLayer.id && conn.layer2 !== oldLayer.id
+                );
+
+                document.querySelectorAll('.neural-connection').forEach(el => {
+                    if (!this.connections.some(conn => conn.element === el)) {
+                        el.remove();
+                    }
+                });
+            }
+
+            // Temporal Cycle Adaptation
+            const hour = new Date().getHours();
+            const isNight = hour > 18 || hour < 6;
+            const baseOpacity = isNight ? 0.4 : 0.8;
+            const bgGradient = isNight ? 'linear-gradient(135deg, #000000, #000033)' : 'linear-gradient(135deg, #001133, #003366)';
+
+            document.body.style.background = bgGradient;
+
+            this.connections.forEach(conn => {
+                conn.element.style.opacity = Math.min(conn.strength, baseOpacity);
+                conn.element.style.background = isNight ?
+                    'linear-gradient(90deg, transparent, #00ffff, #ffd700, transparent)' :
+                    'linear-gradient(90deg, transparent, #ffd700, #ff00ff, transparent)';
+            });
+
+            // Adapt particle count
+            const targetParticles = 50 + Math.floor(this.cursorSpeed / 2);
+            while (this.quantumParticles.length < targetParticles) {
+                this.generateQuantumParticles(1);
+            }
+
+            this.updateDebugInfo();
+        }
+
+        simulateQuantumVoiceInput() {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    this.createHyperRipple(x, y, 1.5 + Math.random() * 2);
+                    this.playQuantumSound(440 + Math.random() * 440, 0.3);
+                }, i * 150);
+            }
+        }
+
+        playQuantumSound(frequency, duration) {
+            if (this.oscillator) this.oscillator.stop();
+            this.oscillator = this.audioContext.createOscillator();
+            this.oscillator.type = 'sine';
+            this.oscillator.frequency.setValueAtTime(frequency, this.audioContext.currentTime);
+
+            const gainNode = this.audioContext.createGain();
+            gainNode.gain.setValueAtTime(0.1, this.audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, this.audioContext.currentTime + duration);
+
+            this.oscillator.connect(gainNode);
+            gainNode.connect(this.audioContext.destination);
+
+            this.oscillator.start();
+            setTimeout(() => this.oscillator.stop(), duration * 1000);
+        }
+
+        updateEntropy() {
+            this.entropyLevel = Math.floor(Math.random() * 100 + this.cursorSpeed / 2);
+            if (this.entropyLevel > 80) {
+                this.generateAILayer();
+                this.generateQuantumParticles(10);
+            }
+            this.updateDebugInfo();
+        }
+
+        updateDebugInfo() {
+            document.getElementById('layerCount').textContent = this.layers.length;
+            document.getElementById('connectionCount').textContent = this.connections.length;
+            document.getElementById('particleCount').textContent = this.particleCount;
+            document.getElementById('cursorSpeed').textContent = Math.round(this.cursorSpeed);
+            document.getElementById('entropyLevel').textContent = this.entropyLevel;
+        }
+
+        animateCanvas() {
+            this.ctx.clearRect(0, 0, this.quantumCanvas.width, this.quantumCanvas.height);
+
+            // Draw dynamic quantum field
+            const time = Date.now() / 1000;
+            const gridSize = 50;
+            for (let x = 0; x < this.quantumCanvas.width; x += gridSize) {
+                for (let y = 0; y < this.quantumCanvas.height; y += gridSize) {
+                    const distToMouse = Math.sqrt(Math.pow(x - this.mouseX, 2) + Math.pow(y - this.mouseY - window.scrollY, 2));
+                    const offset = Math.sin(time + (x + y) / 200) * 10 + (1000 / (distToMouse + 1)) * 0.5;
+                    this.ctx.fillStyle = `rgba(0, 255, 255, ${0.05 + offset / 100})`;
+                    this.ctx.fillRect(x + offset / 2, y + offset / 2, gridSize + offset, gridSize + offset);
+                }
+            }
+        }
+
+        animate() {
+            this.updateParallax();
+            this.animateCanvas();
+            requestAnimationFrame(() => this.animate());
+        }
+    }
+
+    // Initialize the Ultra System
+    document.addEventListener('DOMContentLoaded', () => {
+        const ultraNeuralSystem = new UltraNeuralParallaxSystem();
+
+        // Initial Quantum Burst
+        setTimeout(() => {
+            ultraNeuralSystem.createQuantumExplosion(
+                window.innerWidth / 2,
+                window.innerHeight / 2
+            );
+            ultraNeuralSystem.playQuantumSound(440, 0.5);
+        }, 1500);
+    });
+</script>
+</body>
+</html>

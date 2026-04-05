@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Parallax Intelligence System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        .neural-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ffe066 0%, rgba(255, 224, 102, 0.3) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+        }
+
+        .cursor-cluster {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .cursor-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 224, 102, 0.7);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .parallax-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .parallax-layer {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            will-change: transform;
+            transition: transform 0.1s ease-out;
+        }
+
+        .neural-connection {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ffe066, transparent);
+            transform-origin: 0 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .fluid-distortion {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(59, 130, 246, 0.1) 0%,
+            transparent 50%);
+            pointer-events: none;
+            z-index: 50;
+            transition: background 0.3s ease;
+        }
+
+        .ai-generated-layer {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 224, 102, 0.1) 0%, transparent 70%);
+            filter: blur(20px);
+            animation: pulse 4s infinite alternate;
+        }
+
+        .portal-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 10%, #000 70%);
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(2);
+        }
+
+        .section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            z-index: 10;
+        }
+
+        .section-content {
+            max-width: 800px;
+            text-align: center;
+            z-index: 20;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #ffe066, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .neural-pulse {
+            animation: neuralPulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        @keyframes neuralPulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 224, 102, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 224, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 224, 102, 0); }
+        }
+
+        .debug-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+<!-- Neural Cursor System -->
+<div class="neural-cursor" id="neuralCursor"></div>
+<div class="cursor-cluster" id="cursorCluster"></div>
+
+<!-- Fluid Distortion Layer -->
+<div class="fluid-distortion" id="fluidDistortion"></div>
+
+<!-- Parallax Container -->
+<div class="parallax-container" id="parallaxContainer">
+    <!-- AI-Generated Layers will be added here dynamically -->
+</div>
+
+<!-- Portal Transition -->
+<div class="portal-transition" id="portalTransition"></div>
+
+<!-- Content Sections -->
+<section class="section" id="section1">
+    <div class="section-content">
+        <h1>Neural Parallax Intelligence</h1>
+        <p>Where your cursor becomes a neural impulse and the world responds with intelligent depth.</p>
+        <p>Move your cursor to generate new parallax layers. Scroll to experience dimensional transitions.</p>
+    </div>
+</section>
+
+<section class="section" id="section2">
+    <div class="section-content">
+        <h1>Self-Aware Environment</h1>
+        <p>The system learns your movement patterns and adapts in real-time.</p>
+        <p>Each interaction creates neural connections between parallax layers.</p>
+    </div>
+</section>
+
+<section class="section" id="section3">
+    <div class="section-content">
+        <h1>Quantum Layer Linking</h1>
+        <p>Experience interconnected physics where every action creates ripples across dimensions.</p>
+        <p>Click to trigger neural explosions that propagate through the parallax system.</p>
+    </div>
+</section>
+
+<!-- Debug Panel -->
+<div class="debug-panel" id="debugPanel">
+    <div>Layers: <span id="layerCount">0</span></div>
+    <div>Connections: <span id="connectionCount">0</span></div>
+    <div>Cursor Speed: <span id="cursorSpeed">0</span></div>
+</div>
+
+<script>
+    // Neural Parallax Intelligence System
+    class NeuralParallaxSystem {
+        constructor() {
+            this.parallaxContainer = document.getElementById('parallaxContainer');
+            this.neuralCursor = document.getElementById('neuralCursor');
+            this.cursorCluster = document.getElementById('cursorCluster');
+            this.fluidDistortion = document.getElementById('fluidDistortion');
+            this.portalTransition = document.getElementById('portalTransition');
+            this.debugPanel = document.getElementById('debugPanel');
+
+            this.layers = [];
+            this.connections = [];
+            this.cursorParticles = [];
+            this.mouseX = 0;
+            this.mouseY = 0;
+            this.lastMouseX = 0;
+            this.lastMouseY = 0;
+            this.cursorSpeed = 0;
+            this.scrollProgress = 0;
+            this.layerCount = 0;
+            this.connectionCount = 0;
+
+            this.init();
+        }
+
+        init() {
+            this.setupEventListeners();
+            this.generateInitialLayers();
+            this.animate();
+
+            // Simulate AI behavior adaptation
+            setInterval(() => this.adaptBehavior(), 5000);
+        }
+
+        setupEventListeners() {
+            // Mouse movement
+            document.addEventListener('mousemove', (e) => {
+                this.mouseX = e.clientX;
+                this.mouseY = e.clientY;
+
+                // Calculate cursor speed for behavioral adaptation
+                this.cursorSpeed = Math.sqrt(
+                    Math.pow(this.mouseX - this.lastMouseX, 2) +
+                    Math.pow(this.mouseY - this.lastMouseY, 2)
+                );
+
+                this.lastMouseX = this.mouseX;
+                this.lastMouseY = this.mouseY;
+
+                this.updateCursor();
+                this.updateFluidDistortion();
+
+                // Generate new layers based on cursor movement pattern
+                if (this.cursorSpeed > 5 && Math.random() < 0.1) {
+                    this.generateAILayer();
+                }
+            });
+
+            // Click for neural explosion
+            document.addEventListener('click', (e) => {
+                this.createNeuralExplosion(e.clientX, e.clientY);
+            });
+
+            // Scroll for portal transitions
+            document.addEventListener('wheel', (e) => {
+                this.handleScroll(e);
+            });
+
+            // Voice input simulation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'v' || e.key === 'V') {
+                    this.simulateVoiceInput();
+                }
+            });
+        }
+
+        updateCursor() {
+            // Update main cursor
+            this.neuralCursor.style.left = `${this.mouseX - 10}px`;
+            this.neuralCursor.style.top = `${this.mouseY - 10}px`;
+
+            // Update cursor cluster (neural replication)
+            this.updateCursorCluster();
+        }
+
+        updateCursorCluster() {
+            // Clear existing particles
+            this.cursorCluster.innerHTML = '';
+
+            // Create micro cursors that orbit the main cursor
+            const particleCount = 20 + Math.floor(this.cursorSpeed / 2);
+
+            for (let i = 0; i < particleCount; i++) {
+                const angle = (i / particleCount) * Math.PI * 2;
+                const distance = 30 + (Math.random() * 40);
+                const size = 2 + (Math.random() * 4);
+
+                const particle = document.createElement('div');
+                particle.className = 'cursor-particle';
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${this.mouseX + Math.cos(angle) * distance - size/2}px`;
+                particle.style.top = `${this.mouseY + Math.sin(angle) * distance - size/2}px`;
+                particle.style.opacity = 0.5 + (Math.random() * 0.5);
+                particle.style.background = `rgba(255, 224, 102, ${0.3 + Math.random() * 0.7})`;
+
+                this.cursorCluster.appendChild(particle);
+            }
+        }
+
+        updateFluidDistortion() {
+            // Update fluid distortion based on cursor position
+            this.fluidDistortion.style.setProperty('--mouse-x', `${this.mouseX}px`);
+            this.fluidDistortion.style.setProperty('--mouse-y', `${this.mouseY}px`);
+
+            // Add ripple effect based on cursor speed
+            if (this.cursorSpeed > 10) {
+                this.createRipple(this.mouseX, this.mouseY, this.cursorSpeed / 10);
+            }
+        }
+
+        createRipple(x, y, intensity) {
+            const ripple = document.createElement('div');
+            ripple.style.position = 'absolute';
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            ripple.style.width = '0px';
+            ripple.style.height = '0px';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%)';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.zIndex = '45';
+
+            document.body.appendChild(ripple);
+
+            // Animate ripple
+            const animation = ripple.animate([
+                { width: '0px', height: '0px', opacity: 0.7 },
+                { width: `${200 * intensity}px`, height: `${200 * intensity}px`, opacity: 0 }
+            ], {
+                duration: 1000,
+                easing: 'ease-out'
+            });
+
+            animation.onfinish = () => {
+                document.body.removeChild(ripple);
+            };
+        }
+
+        generateInitialLayers() {
+            // Create initial parallax layers
+            for (let i = 0; i < 5; i++) {
+                this.generateAILayer();
+            }
+        }
+
+        generateAILayer() {
+            // Simulate AI-generated parallax layer
+            const layer = document.createElement('div');
+            layer.className = 'parallax-layer ai-generated-layer';
+
+            // Random position and size
+            const size = 100 + Math.random() * 300;
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+
+            layer.style.width = `${size}px`;
+            layer.style.height = `${size}px`;
+            layer.style.left = `${left}%`;
+            layer.style.top = `${top}%`;
+
+            // Random color based on cursor position and speed
+            const hue = (this.mouseX / window.innerWidth) * 360;
+            const saturation = 70 + (this.cursorSpeed / 10);
+            const lightness = 30 + (Math.random() * 40);
+
+            layer.style.background = `radial-gradient(circle,
+                    hsla(${hue}, ${saturation}%, ${lightness}%, 0.3) 0%,
+                    transparent 70%)`;
+
+            // Add to container
+            this.parallaxContainer.appendChild(layer);
+
+            // Store layer data
+            const layerData = {
+                element: layer,
+                x: left,
+                y: top,
+                size: size,
+                depth: Math.random() * 10,
+                id: this.layerCount++
+            };
+
+            this.layers.push(layerData);
+
+            // Create neural connections to nearby layers
+            this.createNeuralConnections(layerData);
+
+            // Update debug info
+            this.updateDebugInfo();
+
+            return layerData;
+        }
+
+        createNeuralConnections(newLayer) {
+            // Find nearby layers to connect to
+            const maxDistance = 200; // pixels
+
+            this.layers.forEach(layer => {
+                if (layer.id === newLayer.id) return;
+
+                const distance = Math.sqrt(
+                    Math.pow(newLayer.x - layer.x, 2) +
+                    Math.pow(newLayer.y - layer.y, 2)
+                );
+
+                if (distance < maxDistance) {
+                    this.createConnection(newLayer, layer);
+                }
+            });
+        }
+
+        createConnection(layer1, layer2) {
+            const connection = document.createElement('div');
+            connection.className = 'neural-connection';
+
+            // Calculate position and rotation
+            const x1 = (layer1.x / 100) * window.innerWidth + (layer1.size / 2);
+            const y1 = (layer1.y / 100) * window.innerHeight + (layer1.size / 2);
+            const x2 = (layer2.x / 100) * window.innerWidth + (layer2.size / 2);
+            const y2 = (layer2.y / 100) * window.innerHeight + (layer2.size / 2);
+
+            const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+            const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+
+            connection.style.width = `${length}px`;
+            connection.style.left = `${x1}px`;
+            connection.style.top = `${y1}px`;
+            connection.style.transform = `rotate(${angle}deg)`;
+
+            // Connection strength based on proximity and cursor speed
+            const strength = Math.max(0.1, 1 - (length / 500)) * (0.5 + (this.cursorSpeed / 100));
+            connection.style.opacity = strength;
+            connection.style.height = `${1 + strength * 2}px`;
+
+            document.body.appendChild(connection);
+
+            this.connections.push({
+                element: connection,
+                layer1: layer1.id,
+                layer2: layer2.id,
+                strength: strength
+            });
+
+            this.connectionCount++;
+            this.updateDebugInfo();
+        }
+
+        createNeuralExplosion(x, y) {
+            // Create explosion effect at click position
+            const explosion = document.createElement('div');
+            explosion.style.position = 'fixed';
+            explosion.style.left = `${x}px`;
+            explosion.style.top = `${y}px`;
+            explosion.style.width = '0px';
+            explosion.style.height = '0px';
+            explosion.style.borderRadius = '50%';
+            explosion.style.background = 'radial-gradient(circle, rgba(255, 224, 102, 0.8) 0%, rgba(59, 130, 246, 0.6) 30%, transparent 70%)';
+            explosion.style.transform = 'translate(-50%, -50%)';
+            explosion.style.zIndex = '100';
+            explosion.style.boxShadow = '0 0 50px 20px rgba(255, 224, 102, 0.5)';
+
+            document.body.appendChild(explosion);
+
+            // Animate explosion
+            const animation = explosion.animate([
+                { width: '0px', height: '0px', opacity: 1 },
+                { width: '500px', height: '500px', opacity: 0 }
+            ], {
+                duration: 1000,
+                easing: 'ease-out'
+            });
+
+            animation.onfinish = () => {
+                document.body.removeChild(explosion);
+            };
+
+            // Send ripple through connections
+            this.propagateExplosion(x, y);
+
+            // Generate new layers from explosion
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const angle = (i / 3) * Math.PI * 2;
+                    const distance = 100 + Math.random() * 200;
+                    const newX = x + Math.cos(angle) * distance;
+                    const newY = y + Math.sin(angle) * distance;
+
+                    // Convert to percentage for layer positioning
+                    const percentX = (newX / window.innerWidth) * 100;
+                    const percentY = (newY / window.innerHeight) * 100;
+
+                    const layer = this.generateAILayer();
+                    layer.element.style.left = `${percentX}%`;
+                    layer.element.style.top = `${percentY}%`;
+                    layer.x = percentX;
+                    layer.y = percentY;
+                }, i * 200);
+            }
+        }
+
+        propagateExplosion(originX, originY) {
+            // Send energy through neural connections
+            this.connections.forEach(connection => {
+                // Calculate distance from explosion to connection
+                const connectionRect = connection.element.getBoundingClientRect();
+                const connectionX = connectionRect.left + connectionRect.width / 2;
+                const connectionY = connectionRect.top + connectionRect.height / 2;
+
+                const distance = Math.sqrt(
+                    Math.pow(connectionX - originX, 2) +
+                    Math.pow(connectionY - originY, 2)
+                );
+
+                if (distance < 500) {
+                    // Pulse the connection
+                    const originalOpacity = connection.element.style.opacity;
+                    const originalHeight = connection.element.style.height;
+
+                    connection.element.animate([
+                        { opacity: connection.strength, height: `${1 + connection.strength * 2}px` },
+                        { opacity: 1, height: `${5 + connection.strength * 5}px` },
+                        { opacity: connection.strength, height: `${1 + connection.strength * 2}px` }
+                    ], {
+                        duration: 800,
+                        easing: 'ease-out'
+                    });
+                }
+            });
+        }
+
+        handleScroll(e) {
+            // Adaptive scrolling based on user behavior
+            const scrollSpeed = Math.abs(e.deltaY);
+            const adaptiveSpeed = 1 + (this.cursorSpeed / 100) * (scrollSpeed / 10);
+
+            // Apply scroll with adaptive behavior
+            window.scrollBy({
+                top: e.deltaY * adaptiveSpeed,
+                behavior: 'auto'
+            });
+
+            // Portal transition on significant scroll
+            if (scrollSpeed > 50) {
+                this.triggerPortalTransition();
+            }
+
+            // Update parallax based on scroll
+            this.updateParallax();
+        }
+
+        updateParallax() {
+            // Update layer positions based on scroll and cursor
+            const scrollY = window.scrollY;
+            const mouseFactorX = (this.mouseX / window.innerWidth - 0.5) * 2;
+            const mouseFactorY = (this.mouseY / window.innerHeight - 0.5) * 2;
+
+            this.layers.forEach(layer => {
+                const depth = layer.depth;
+                const xMove = mouseFactorX * depth * 10;
+                const yMove = mouseFactorY * depth * 10 + (scrollY * depth * 0.05);
+
+                layer.element.style.transform = `translate(${xMove}px, ${yMove}px)`;
+            });
+        }
+
+        triggerPortalTransition() {
+            // Visual portal transition effect
+            this.portalTransition.style.opacity = '1';
+            this.portalTransition.style.transform = 'scale(1)';
+
+            this.portalTransition.animate([
+                { opacity: 0, transform: 'scale(2)' },
+                { opacity: 1, transform: 'scale(1)' },
+                { opacity: 0, transform: 'scale(0.5)' }
+            ], {
+                duration: 1000,
+                easing: 'ease-in-out'
+            });
+        }
+
+        adaptBehavior() {
+            // Simulate AI behavioral adaptation
+            // Adjust system parameters based on user interaction patterns
+
+            // Adjust layer generation frequency based on cursor speed
+            const targetLayers = 5 + Math.floor(this.cursorSpeed / 10);
+
+            if (this.layers.length < targetLayers) {
+                this.generateAILayer();
+            } else if (this.layers.length > targetLayers + 3) {
+                // Remove oldest layer
+                const oldLayer = this.layers.shift();
+                this.parallaxContainer.removeChild(oldLayer.element);
+
+                // Remove connections to this layer
+                this.connections = this.connections.filter(conn =>
+                    conn.layer1 !== oldLayer.id && conn.layer2 !== oldLayer.id
+                );
+
+                // Update connection elements in DOM
+                document.querySelectorAll('.neural-connection').forEach(el => {
+                    if (!this.connections.some(conn => conn.element === el)) {
+                        el.remove();
+                    }
+                });
+            }
+
+            // Adjust connection visibility based on time of day
+            const hour = new Date().getHours();
+            const isNight = hour > 18 || hour < 6;
+            const baseOpacity = isNight ? 0.3 : 0.7;
+
+            this.connections.forEach(conn => {
+                conn.element.style.opacity = Math.min(conn.strength, baseOpacity);
+            });
+
+            this.updateDebugInfo();
+        }
+
+        simulateVoiceInput() {
+            // Simulate voice-activated ripples
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    this.createRipple(x, y, 1 + Math.random());
+                }, i * 200);
+            }
+        }
+
+        updateDebugInfo() {
+            // Update debug panel
+            document.getElementById('layerCount').textContent = this.layers.length;
+            document.getElementById('connectionCount').textContent = this.connections.length;
+            document.getElementById('cursorSpeed').textContent = Math.round(this.cursorSpeed);
+        }
+
+        animate() {
+            // Main animation loop
+            this.updateParallax();
+            requestAnimationFrame(() => this.animate());
+        }
+    }
+
+    // Initialize the system when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+        const neuralSystem = new NeuralParallaxSystem();
+
+        // Add some initial interaction guidance
+        setTimeout(() => {
+            neuralSystem.createNeuralExplosion(
+                window.innerWidth / 2,
+                window.innerHeight / 2
+            );
+        }, 2000);
+    });
+</script>
+</body>
+</html>

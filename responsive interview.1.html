@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Campus Placement Roadmap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Caveat:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+    <style>
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            font-family: 'Inter', serif;
+            scroll-behavior: smooth;
+            background-color: #1a1a1a;
+        }
+
+        .scene {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(to top, #8fd3f4, #ffffff);
+            overflow: hidden;
+        }
+        .nav-blur {
+            background: #002147;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+        }
+        .announcement-bar {
+            background: #ffd600;
+            color: #002147;
+            font-weight: 600;
+            padding: 0.4rem 0;
+            font-size: 1rem;
+            letter-spacing: 0.01em;
+            text-align: center;
+        }
+        .custom-banner {
+            background: rgba(0, 33, 71, 0.97);
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+            padding: 2.5rem 2rem;
+            max-width: 780px;
+            margin: 2.5rem auto;
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            gap: 0;
+        }
+        .banner-left {
+            flex: 1.3;
+            padding: 1rem 1.5rem 1rem 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .banner-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 33, 71, 0.97);
+            border-radius: 0 1rem 1rem 0;
+            padding: 1rem;
+            overflow: hidden;
+        }
+        .banner-img {
+            width: 100%;
+            height: 100%;
+            max-height: 185px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 4px solid #ffd600;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+        header.modern-navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0;
+            background: linear-gradient(
+                    270deg,
+                    rgba(255, 255, 255, 0.15),
+                    rgba(255, 255, 255, 0.05),
+                    rgba(255, 255, 255, 0.15)
+            );
+            background-size: 600% 600%;
+            animation: waterFlow 15s ease infinite;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            font-family: 'Inter', sans-serif;
+            color: #222;
+        }
+        @keyframes waterFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .navbar-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 40px;
+        }
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .logo-arrow {
+            font-size: 38px;
+            font-weight: bold;
+            color: #3b82f6;
+            margin: 0 10px;
+            user-select: none;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+        }
+        .logo-arrow.left {
+            animation: arrowUpDownA 2.2s ease-in-out infinite;
+        }
+        .logo-arrow.right {
+            animation: arrowUpDownB 2.2s ease-in-out infinite;
+        }
+        @keyframes arrowUpDownA {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-12px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(12px); }
+            100% { transform: translateY(0); }
+        }
+        @keyframes arrowUpDownB {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(12px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+        .navbar-logo img {
+            height: 40px;
+            margin: 0 12px;
+            animation: upDownLogo 2.2s ease-in-out infinite;
+        }
+        @keyframes upDownLogo {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-8px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(8px); }
+            100% { transform: translateY(0); }
+        }
+        .navbar-logo span {
+            font-size: 20px;
+            font-weight: 600;
+            color: #222;
+            margin-left: 8px;
+        }
+        .navbar-center {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 30px;
+        }
+        .navbar-links a {
+            color: #222;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .navbar-links a.active,
+        .navbar-links a:hover {
+            background: linear-gradient(135deg, #D4AF37, #FFD700, #B8860B);
+            color: #fff;
+        }
+        .taru-blog-btn {
+            background: #193d7a;
+            color: #fff !important;
+            font-weight: 600;
+            font-size: 17px;
+            border-radius: 28px;
+            padding: 12px 34px;
+            border: none;
+            margin-left: 24px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: background 0.2s, color 0.2s, box-shadow 0.3s;
+            box-shadow: 0 2px 8px rgba(59,130,246,0.08);
+        }
+        .taru-blog-btn:hover {
+            background: #1e2761;
+            color: #fff !important;
+            box-shadow: 0 0 20px 8px #2563eb, 0 0 48px 16px rgba(59,130,246,0.3);
+        }
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #222;
+            padding: 8px;
+            font-family: 'Arial', sans-serif;
+        }
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 68px;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+        }
+        .mobile-menu.active {
+            display: flex;
+        }
+        .mobile-menu a {
+            color: #222;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 12px 20px;
+            width: 100%;
+            text-align: center;
+            transition: background 0.3s, color 0.3s;
+        }
+        .mobile-menu a:hover {
+            background: linear-gradient(135deg, #D4AF37, #FFD700, #B8860B);
+            color: #fff;
+        }
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: green;
+            z-index: 2;
+            box-shadow: 0 -3px 6px rgba(0,0,0,0.2) inset;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .cloud {
+            position: absolute;
+            top: 5%;
+            width: 180px;
+            height: 100px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 60px 10px 0 #f5f5f5, 120px 10px 0 #eaeaea;
+            opacity: 0.9;
+            animation: cloudMove 90s linear infinite;
+        }
+        @keyframes cloudMove {
+            0% { transform: translateX(-300px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(110vw); opacity: 0; }
+        }
+        @keyframes birdFly {
+            0% { transform: translateX(-100px); opacity: 0; }
+            5% { opacity: 1; }
+            100% { transform: translateX(110vw); opacity: 0; }
+        }
+        @keyframes smokeUp {
+            0% { opacity: 0; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-30px); }
+            100% { opacity: 0; transform: translateY(-60px); }
+        }
+        .smoke {
+            position: absolute;
+            width: 30px;
+            height: 60px;
+            top: 10vh;
+            left: 70vw;
+            background: radial-gradient(circle, rgba(100,100,100,0.6) 0%, rgba(255,255,255,0) 70%);
+            animation: smokeUp 8s linear infinite;
+        }
+        .bird-container {
+            position: absolute;
+            top: 20%;
+            left: -100px;
+            width: 80px;
+            height: 60px;
+            animation: birdFly 25s linear infinite;
+        }
+        .tree-container {
+            position: absolute;
+            bottom: 100px;
+            height: 200px;
+            width: auto;
+        }
+        .character-container {
+            position: absolute;
+            bottom: 0;
+            width: 120px;
+            height: 240px;
+        }
+        .character-container.walking {
+            animation: moveCharacter 30s linear infinite;
+        }
+        @keyframes moveCharacter {
+            0% { transform: translateX(-80px); }
+            100% { transform: translateX(110vw); }
+        }
+        .activity-container {
+            position: absolute;
+            bottom: 100px;
+            width: 150px;
+            height: 200px;
+            z-index: 3;
+        }
+        .table-container {
+            position: absolute;
+            bottom: 100px;
+            width: 200px;
+            height: 150px;
+            z-index: 3;
+        }
+        .interview-container {
+            position: absolute;
+            bottom: 100px;
+            width: 180px;
+            height: 180px;
+            z-index: 3;
+        }
+        .nontech-container {
+            position: absolute;
+            bottom: 100px;
+            width: 150px;
+            height: 200px;
+            z-index: 3;
+        }
+        .shop-container {
+            position: absolute;
+            bottom: 100px;
+            width: 200px;
+            height: 200px;
+            z-index: 3;
+            animation: shopSequence 60s linear infinite;
+        }
+        .home-container {
+            position: absolute;
+            bottom: 100px;
+            width: 150px;
+            height: 200px;
+            z-index: 3;
+            animation: homeSequence 15s linear infinite;
+        }
+        @keyframes shopSequence {
+            0% { transform: translateX(0); opacity: 1; }
+            40% { transform: translateX(0); opacity: 1; }
+            50% { transform: translateX(100vw); opacity: 1; }
+            60% { transform: translateX(100vw); opacity: 0; }
+            100% { transform: translateX(0); opacity: 0; }
+        }
+        @keyframes homeSequence {
+            0% { transform: translateX(-150px) scale(1); }
+            50% { transform: translateX(50vw) scale(1.1); }
+            100% { transform: translateX(100vw) scale(1); }
+        }
+        lottie-player {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .search-container {
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+            background-color: #1a1a1a;
+        }
+        .search-box {
+            width: 50%;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 25px;
+            outline: none;
+            background-color: #fff;
+            color: #333;
+        }
+        .roadmap-container {
+            padding: 20px;
+            display: grid;
+            gap: 40px;
+        }
+        .row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+        }
+        .box {
+            position: relative;
+            min-height: 200px;
+            box-sizing: border-box;
+            border-radius: 10px;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px rgba(212,175,55,0.35);
+        }
+        .box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: none;
+            z-index: 1;
+            transition: background 0.3s ease;
+        }
+        .box:hover::before {
+            background: none;
+        }
+        .box-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .box-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .box-description {
+            font-size: 14px;
+            margin-bottom: 10px;
+            flex-grow: 1;
+        }
+        .box-description span {
+            text-transform: uppercase;
+        }
+        .box-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .box-button {
+            background-color: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+        .box-link {
+            font-size: 12px;
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            text-align: center;
+            background: linear-gradient(135deg, #D4AF37, #FFD700, #B8860B);
+
+            border-radius: 20px;
+            padding: 10px 20px;
+            transition: transform 0.3s ease;
+        }
+        .box-link:hover {
+            transform: scale(1.05);
+        }
+        #box1 { background-image: url('121.jpg'); }
+        #box2 { background-image: url('122.jpg'); }
+        #box3 { background-image: url('123.jpg'); }
+        #box4 { background-image: url('124.jpg'); }
+        #box5 { background-image: url('125.jpg'); }
+        #box6 { background-image: url('126.jpg'); }
+        #box7 { background-image: url('127.jpg'); }
+        #box8 { background-image: url('128.jpg'); }
+        #box9 { background-image: url('129.jpg'); }
+        #box10 { background-image: url('130.jpg'); }
+        #box11 { background-image: url('131.jpg'); }
+        #box12 { background-image: url('132.jpg'); }
+        #box13 { background-image: url('133.jpg'); }
+        #box14 { background-image: url('134.jpg'); }
+        #box15 { background-image: url('135.jpg'); }
+        #box16 { background-image: url('201.jpg'); }
+        #box17 { background-image: url('netflix.jpg'); }
+        #box18 { background-image: url('facebook.jpg'); }
+        #box19 { background-image: url('302.jpg'); }
+        #box20 { background-image: url('304.jpg'); }
+        #box21 { background-image: url('305.jpg'); }
+        #box22 { background-image: url('walmart3.jpg'); }
+        #box23 { background-image: url('303.jpg'); }
+        #box24 { background-image: url('310.jpg'); }
+        #box25 { background-image: url('video-maker-editing-montage-clips-coloring-software-home.jpg'); }
+        #box26 { background-image: url('content writer.jpg'); }
+        #box27 { background-image: url('freelance photo.jpg'); }
+        #box28 { background-image: url('graphics.jpg'); }
+        #box29 { background-image: url('uiux.jpg'); }
+        #box30 { background-image: url('motiongraphics.jpg'); }
+        #box31 { background-image: url('videoe.jpg'); }
+        #box32 { background-image: url('illustrator.jpg'); }
+        #box33 { background-image: url('content3.jpg'); }
+        #box34 { background-image: url('script.jpg'); }
+        #box35 { background-image: url('performance marketer.jpg'); }
+        #box36 { background-image: url('brand25.jpg'); }
+        .nav {
+            background: #0066FF;
+            border-radius: 30px;
+            padding: 14px 30px;
+            display: flex;
+            gap: 40px;
+            font-weight: bold;
+            font-size: 16px;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .nav a {
+            text-decoration: none;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 20px;
+            transition: background-color 0.3s;
+        }
+        .nav a.active {
+            background: #ffffff;
+            color: #0066FF;
+        }
+        .section {
+            min-height: 100vh;
+        }
+        .tech-section, .nontech-section, .taruplacement-section {
+            display: grid;
+            gap: 50px;
+        }
+        .nontech-section {
+            margin-top: 1in;
+        }
+        .taruplacement-section {
+            margin-top: 1in;
+        }
+        .blog-section {
+            background: #393f46;
+            padding: 28px 0 32px 0;
+            text-align: center;
+        }
+        .blog-title {
+            color: #fff;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+        footer {
+            background-color: #000;
+            padding: 40px 20px;
+            text-align: center;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+        .footer-logo-container {
+            margin-bottom: 20px;
+        }
+        footer img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 5px;
+        }
+        footer h3 {
+            font-size: 18px;
+            margin: 0;
+        }
+        .footer-columns {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+        .footer-column {
+            min-width: 200px;
+            margin: 20px;
+        }
+        .footer-column h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .footer-column p {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+        .footer .blog-button {
+            background-color: #1e90ff;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 16px;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+        .footer .blog-button:hover {
+            background-color: #007BFF;
+        }
+        .footer .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .footer .social-icons a {
+            color: #fff;
+            font-size: 20px;
+            transition: color 0.3s ease;
+        }
+        .footer .social-icons a:hover {
+            color: #ff69b4;
+        }
+        .footer small {
+            font-size: 12px;
+            color: #ccc;
+            display: block;
+            margin-top: 20px;
+        }
+        #spa-content {
+            margin-top: 80px;
+            padding-top: 20px;
+        }
+        /* Responsive Adjustments */
+        @media (max-width: 1024px) {
+            .navbar-container {
+                padding: 14px 20px;
+            }
+            .navbar-links {
+                gap: 20px;
+            }
+            .taru-blog-btn {
+                padding: 10px 24px;
+                font-size: 15px;
+                margin-left: 16px;
+            }
+            .custom-banner {
+                max-width: 90%;
+                padding: 2rem 1.5rem;
+            }
+            .row {
+                gap: 40px;
+            }
+            .box {
+                min-height: 180px;
+                padding: 15px;
+            }
+            .box-title {
+                font-size: 16px;
+            }
+            .box-description {
+                font-size: 13px;
+            }
+            .box-button {
+                font-size: 11px;
+                padding: 4px 8px;
+            }
+            .box-link {
+                font-size: 11px;
+                padding: 8px 16px;
+            }
+            .cloud {
+                width: 140px;
+                height: 80px;
+                box-shadow: 40px 8px 0 #f5f5f5, 80px 8px 0 #eaeaea;
+            }
+            .bird-container {
+                width: 60px;
+                height: 45px;
+            }
+            .tree-container {
+                height: 150px;
+            }
+            .character-container {
+                width: 90px;
+                height: 180px;
+            }
+            .activity-container, .nontech-container {
+                width: 120px;
+                height: 160px;
+            }
+            .table-container {
+                width: 150px;
+                height: 120px;
+            }
+            .interview-container {
+                width: 140px;
+                height: 140px;
+            }
+            .shop-container, .home-container {
+                width: 150px;
+                height: 160px;
+            }
+            .ground {
+                height: 80px;
+            }
+        }
+        @media (max-width: 768px) {
+            .navbar-container {
+                padding: 14px 20px;
+            }
+            .navbar-center {
+                display: none;
+            }
+            .taru-blog-btn {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .mobile-menu {
+                top: 68px;
+            }
+            .custom-banner {
+                flex-direction: column;
+                align-items: center;
+                padding: 1.5rem 0.5rem;
+            }
+            .banner-left, .banner-right {
+                padding: 0.5rem 0;
+            }
+            .banner-right {
+                border-radius: 0 0 1rem 1rem;
+            }
+            .banner-img {
+                max-height: 150px;
+            }
+            .row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .box {
+                min-height: 160px;
+                padding: 12px;
+            }
+            .search-box {
+                width: 90%;
+                padding: 8px;
+                font-size: 14px;
+            }
+            .nav {
+                gap: 20px;
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            .nav a {
+                padding: 8px 12px;
+            }
+            .cloud {
+                width: 100px;
+                height: 60px;
+                box-shadow: 30px 6px 0 #f5f5f5, 60px 6px 0 #eaeaea;
+            }
+            .bird-container {
+                width: 50px;
+                height: 35px;
+            }
+            .tree-container {
+                height: 120px;
+            }
+            .character-container {
+                width: 70px;
+                height: 140px;
+            }
+            .activity-container, .nontech-container {
+                width: 100px;
+                height: 130px;
+            }
+            .table-container {
+                width: 120px;
+                height: 100px;
+            }
+            .interview-container {
+                width: 110px;
+                height: 110px;
+            }
+            .shop-container, .home-container {
+                width: 120px;
+                height: 130px;
+            }
+            .ground {
+                height: 60px;
+            }
+            .footer-columns {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+        @media (max-width: 480px) {
+            .navbar-logo span {
+                font-size: 16px;
+            }
+            .logo-arrow {
+                font-size: 24px;
+            }
+            .navbar-logo img {
+                height: 30px;
+            }
+            .hamburger {
+                font-size: 20px;
+            }
+            .mobile-menu a {
+                font-size: 14px;
+                padding: 10px 15px;
+            }
+            .custom-banner {
+                padding: 1rem 0.5rem;
+            }
+            .banner-img {
+                max-height: 120px;
+            }
+            .box-title {
+                font-size: 14px;
+            }
+            .box-description {
+                font-size: 12px;
+            }
+            .box-button {
+                font-size: 10px;
+                padding: 3px 6px;
+            }
+            .box-link {
+                font-size: 10px;
+                padding: 6px 12px;
+            }
+            .search-box {
+                width: 95%;
+                font-size: 12px;
+            }
+            .nav {
+                gap: 10px;
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+            .nav a {
+                padding: 6px 10px;
+            }
+            .cloud {
+                width: 80px;
+                height: 50px;
+                box-shadow: 20px 5px 0 #f5f5f5, 40px 5px 0 #eaeaea;
+            }
+            .bird-container {
+                width: 40px;
+                height: 30px;
+            }
+            .tree-container {
+                height: 100px;
+            }
+            .character-container {
+                width: 60px;
+                height: 120px;
+            }
+            .activity-container, .nontech-container {
+                width: 80px;
+                height: 100px;
+            }
+            .table-container {
+                width: 100px;
+                height: 80px;
+            }
+            .interview-container {
+                width: 90px;
+                height: 90px;
+            }
+            .shop-container, .home-container {
+                width: 100px;
+                height: 100px;
+            }
+            .ground {
+                height: 50px;
+            }
+            footer img {
+                width: 80px;
+                height: 80px;
+            }
+            .footer-column h2 {
+                font-size: 20px;
+            }
+            .footer-column p {
+                font-size: 12px;
+            }
+            .footer .blog-button {
+                font-size: 14px;
+                padding: 8px 16px;
+            }
+            .footer .social-icons a {
+                font-size: 18px;
+            }
+        }
+        .navbar-links {
+            gap: 20px; /* Reduced gap for tighter spacing */
+        }
+
+        .navbar-links a {
+            font-size: 14px; /* Slightly smaller font size */
+            padding: 8px 16px; /* Reduced padding for compact links */
+            white-space: nowrap; /* Prevent text wrapping */
+        }
+
+        /* Add blog button style in footer similar to navbar */
+        .footer .blog-button {
+            background: #193d7a;
+            color: #fff;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 28px;
+            padding: 10px 28px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: background 0.2s, color 0.2s, box-shadow 0.3s;
+            box-shadow: 0 2px 8px rgba(59,130,246,0.08);
+            display: inline-block;
+        }
+
+        .footer .blog-button:hover {
+            background: #1e2761;
+            color: #fff;
+            box-shadow: 0 0 20px 8px #2563eb, 0 0 48px 16px rgba(59,130,246,0.3);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .navbar-links {
+                gap: 15px;
+            }
+
+            .navbar-links a {
+                font-size: 13px;
+                padding: 8px 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu a {
+                font-size: 14px;
+                padding: 10px 15px;
+                white-space: nowrap; /* Ensure mobile menu links stay in single line */
+            }
+        }
+
+    </style>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@1.7.1/dist/lottie-player.js"></script>
+</head>
+<body>
+<header class="modern-navbar">
+    <div class="navbar-container">
+        <div class="navbar-logo">
+            <span class="logo-arrow left"><</span>
+            <img src="tarulogo.png" alt="TaruGuardians Logo" />
+            <span>TaruGuardians</span>
+            <span class="logo-arrow right">></span>
+        </div>
+        <nav class="navbar-center">
+            <div class="navbar-links">
+                <a href="TARUGUARDIANS FIRST PAGE.html#home" class="active">Home</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#events">Event</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#tech-wheel">TARU WINGS</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#roadmaps">Roadmap</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#projects">Placement Guide</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#team">Team</a>
+            </div>
+        </nav>
+        <a id="nonTechBtn" class="taru-blog-btn" href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about">Our Blog</a>
+        <div class="hamburger">≡</div>
+    </div>
+    <div class="mobile-menu">
+        <div class="navbar-links">
+            <a href="TARUGUARDIANS FIRST PAGE.html#home" class="active">Home</a>
+            <a href="TARUGUARDIANS FIRST PAGE.html#events">Event</a>
+            <a href="TARUGUARDIANS FIRST PAGE.html#tech-wheel">TARU WINGS</a>
+            <a href="TARUGUARDIANS FIRST PAGE.html#roadmaps">Roadmap</a>
+            <a href="TARUGUARDIANS FIRST PAGE.html#projects">Placement Guide</a>
+            <a href="TARUGUARDIANS FIRST PAGE.html#team">Team</a>
+        </div>
+        <a href="#" class="taru-blog-btn">Our Blog</a>
+    </div>
+</header>
+<div class="scene section" id="home">
+    <div class="cloud" style="top: 5%; animation-delay: 0s;"></div>
+    <div class="cloud" style="top: 5%; animation-delay: 5s;"></div>
+    <div class="cloud" style="top: 5%; animation-delay: 10s;"></div>
+    <div class="bird-container" style="top: 20%; left: -100px; animation-delay: 0s;">
+        <lottie-player src="bird2.json" background="transparent" speed="1" loop autoplay></lottie-player>
+    </div>
+    <div class="bird-container" style="top: 21%; left: -150px; animation-delay: 0.5s;">
+        <lottie-player src="Animation - 1744827928378.json" background="transparent" speed="1" loop autoplay></lottie-player>
+    </div>
+    <div class="bird-container" style="top: 22%; left: -200px; animation-delay: 1s;">
+        <lottie-player src="Animation - 1744827928378.json" background="transparent" speed="1" loop autoplay></lottie-player>
+    </div>
+    <div class="bird-container" style="top: 24%; left: -300px; animation-delay: 2s;">
+        <lottie-player src="Animation - 1744827928378.json" background="transparent" speed="1" loop autoplay></lottie-player>
+    </div>
+    <div class="bird-container" style="top: 25%; left: -350px; animation-delay: 2.5s;">
+        <lottie-player src="bird2.json" background="transparent" speed="1" loop autoplay></lottie-player>
+    </div>
+    <div class="bird-container" style="top: 26%; left: -400px; animation-delay: 3s;">
+        <lottie-player src="Animation - 1744827928378.json" background="transparent" speed="1" loop autoplay></lottie-player>
+    </div>
+    <div class="tree-container" style="left: 5vw;">
+        <lottie-player src="Animation - 1744827567361.json" background="transparent" speed="1" loop autoplay></lottie-player>
+    </div>
+    <div class="tree-container" style="left: 25vw; animation-delay: 1s;">
+        <lottie-player src="Animation - 1744827567361.json" background="transparent" speed="1" loop autoplay></lottie-player>
+    </div>
+    <div class="tree-container" style="left: 50vw; animation-delay: 2s;">
+        <lottie-player src="Animation - 1744827567361.json" background="transparent" speed="1" loop autoplay></lottie-player>
+    </div>
+    <div class="tree-container" style="left: 75vw; animation-delay: 2.5s;">
+        <lottie-player src="Animation - 1744827567361.json" background="transparent" speed="1" loop autoplay></lottie-player>
+    </div>
+    <div class="tree-container" style="left: 100vw; animation-delay: 3s;">
+        <lottie-player src="Animation - 1744827567361.json" background="transparent" speed="1" loop autoplay></lottie-player>
+    </div>
+    <div class="tree-container" style="left: 125vw; animation-delay: 3s;">
+        <lottie-player src="Animation - 1744827567361.json" background="transparent" speed="1" loop autoplay></lottie-player>
+    </div>
+    <!--    <div class="character-container walking" style="left: -100px; animation-delay: 0s;">-->
+    <!--        <lottie-player src="Animation - 1744827761776.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="character-container walking" style="left: -200px; animation-delay: 2s;">-->
+    <!--        <lottie-player src="Animation - 1744827761776.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="character-container walking" style="left: -300px; animation-delay: 4s;">-->
+    <!--        <lottie-player src="Animation - 1744827761776.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="character-container walking" style="left: -400px; animation-delay: 6s;">-->
+    <!--        <lottie-player src="Animation - 1744827761776.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="character-container walking" style="left: -500px; animation-delay: 8s;">-->
+    <!--        <lottie-player src="Animation - 1744827761776.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="activity-container" style="left: 10vw;">-->
+    <!--        <lottie-player src="child_coding.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="activity-container" style="left: 15vw;">-->
+    <!--        <lottie-player src="child_tea.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="activity-container" style="left: 20vw;">-->
+    <!--        <lottie-player src="child_water.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="table-container" style="left: 30vw;">-->
+    <!--        <lottie-player src="friends_pizza.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="table-container" style="left: 40vw;">-->
+    <!--        <lottie-player src="friends_joking.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="interview-container" style="left: 50vw;">-->
+    <!--        <lottie-player src="interview.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="interview-container" style="left: 60vw;">-->
+    <!--        <lottie-player src="interview_prep.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="nontech-container" style="left: 70vw;">-->
+    <!--        <lottie-player src="graphics_design.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="nontech-container" style="left: 80vw;">-->
+    <!--        <lottie-player src="video_editing.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="shop-container" style="left: 90vw; animation-delay: 5s;">-->
+    <!--        <lottie-player src="friends_shop.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="home-container" style="left: -150px; animation-delay: 0s;">-->
+    <!--        <lottie-player src="friends_home.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="home-container" style="left: -150px; animation-delay: 5s;">-->
+    <!--        <lottie-player src="friends_home.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <!--    <div class="home-container" style="left: -150px; animation-delay: 10s;">-->
+    <!--        <lottie-player src="friends_home.json" background="transparent" speed="1" loop autoplay></lottie-player>-->
+    <!--    </div>-->
+    <div class="smoke"></div>
+    <div class="ground"></div>
+</div>
+<div class="search-container">
+    <input type="text" class="search-box" id="searchBox" placeholder="Search for a tech stack (e.g., DSA, Development, Quant Aptitude)" oninput="filterBoxes()">
+</div>
+<div class="roadmap-container" id="spa-content">
+    <div class="tech-section section" id="tech">
+        <div class="row">
+            <div class="box" id="box1" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements  typically includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="https://preplaced.in/blog/how-to-get-placed-in-a-product-based-company-with-roadmap?utm_source=chatgpt.com" class="box-button">DSA</a>
+                        <a href="https://preplaced.in/blog/how-to-get-placed-in-a-product-based-company-with-roadmap?utm_source=chatgpt.com" class="box-button">Development</a>
+                        <a href="https://preplaced.in/blog/how-to-get-placed-in-a-product-based-company-with-roadmap?utm_source=chatgpt.com" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="https://preplaced.in/blog/how-to-get-placed-in-a-product-based-company-with-roadmap?utm_source=chatgpt.com" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box2" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements typically includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">DSA</a>
+                        <a href="#" class="box-button">Development</a>
+                        <a href="#" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="https://preplaced.in/blog/how-to-get-placed-in-a-product-based-company-with-roadmap?utm_source=chatgpt.com" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box3" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements typically includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="https://preplaced.in/blog/how-to-get-placed-in-a-product-based-company-with-roadmap?utm_source=chatgpt.com" class="box-button">DSA</a>
+                        <a href="https://preplaced.in/blog/how-to-get-placed-in-a-product-based-company-with-roadmap?utm_source=chatgpt.com" class="box-button">Development</a>
+                        <a href="https://preplaced.in/blog/how-to-get-placed-in-a-product-based-company-with-roadmap?utm_source=chatgpt.com" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="box" id="box4" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements typically includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="https://preplaced.in/blog/how-to-get-placed-in-a-product-based-company-with-roadmap?utm_source=chatgpt.com" class="box-button">DSA</a>
+                        <a href="#" class="box-button">Development</a>
+                        <a href="#" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="https://preplaced.in/blog/how-to-get-placed-in-a-product-based-company-with-roadmap?utm_source=chatgpt.com" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box5" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements typically includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">DSA</a>
+                        <a href="#" class="box-button">Development</a>
+                        <a href="#" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box6" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">DSA</a>
+                        <a href="#" class="box-button">Development</a>
+                        <a href="#" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="box" id="box7" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements typically includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">DSA</a>
+                        <a href="#" class="box-button">Development</a>
+                        <a href="#" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box8" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements typically includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">DSA</a>
+                        <a href="#" class="box-button">Development</a>
+                        <a href="#" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box9" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements involves includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">DSA</a>
+                        <a href="#" class="box-button">Development</a>
+                        <a href="#" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="box" id="box10" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements typically includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">DSA</a>
+                        <a href="#" class="box-button">Development</a>
+                        <a href="#" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box11" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements typically includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">DSA</a>
+                        <a href="#" class="box-button">Development</a>
+                        <a href="#" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box12" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements typically includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">DSA</a>
+                        <a href="#" class="box-button">Development</a>
+                        <a href="#" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="box" id="box13" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements typically includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">DSA</a>
+                        <a href="#" class="box-button">Development</a>
+                        <a href="#" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box14" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">DSA</a>
+                        <a href="#" class="box-button">Development</a>
+                        <a href="#" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box15" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">On Campus Placement Roadmap</div>
+                    <div class="box-description">Cracking on-campus placements typically includes a predefined process organized <span>BY</span> college.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">DSA</a>
+                        <a href="#" class="box-button">Development</a>
+                        <a href="#" class="box-button">Quant Aptitude</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="nontech-section section" id="nontech">
+        <div class="row">
+            <div class="box" id="box16" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Roadmap To Crack Off Campus Placement</div>
+                    <div class="box-description">Cracking an off-campus placement requires a strategic blend of preparation, networking, and consistency.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Resume Building</a>
+                        <a href="#" class="box-button">Interview Prep</a>
+                        <a href="#" class="box-button">Mock Tests</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box17" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Roadmap To Crack Off Campus Placement</div>
+                    <div class="box-description">Cracking an off-campus placement requires a strategic blend of preparation, networking, and consistency.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Resume Building</a>
+                        <a href="#" class="box-button">Interview Prep</a>
+                        <a href="#" class="box-button">Mock Tests</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box18" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Roadmap To Crack Off Campus Placement</div>
+                    <div class="box-description">Cracking an off-campus placement requires a strategic blend of preparation, networking, and consistency.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Resume Building</a>
+                        <a href="#" class="box-button">Interview Prep</a>
+                        <a href="#" class="box-button">Mock Tests</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="box" id="box19" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Roadmap To Crack Off Campus Placement</div>
+                    <div class="box-description">Cracking an off-campus placement requires a strategic blend of preparation, networking, and consistency.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Resume Building</a>
+                        <a href="#" class="box-button">Interview Prep</a>
+                        <a href="#" class="box-button">Mock Tests</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box20" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Roadmap To Crack Off Campus Placement</div>
+                    <div class="box-description">Cracking an off-campus placement requires a strategic blend of preparation, networking, and consistency.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Resume Building</a>
+                        <a href="#" class="box-button">Interview Prep</a>
+                        <a href="#" class="box-button">Mock Tests</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box21" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Roadmap To Crack Off Campus Placement</div>
+                    <div class="box-description">Cracking an off-campus placement requires a strategic blend of preparation, networking, and consistency.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Resume Building</a>
+                        <a href="#" class="box-button">Interview Prep</a>
+                        <a href="#" class="box-button">Mock Tests</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="box" id="box22" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Roadmap To Crack Off Campus Placement</div>
+                    <div class="box-description">Cracking an off-campus placement requires a strategic blend of preparation, networking, and consistency.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Resume Building</a>
+                        <a href="#" class="box-button">Interview Prep</a>
+                        <a href="#" class="box-button">Mock Tests</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box23" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Roadmap To Crack Off Campus Placement</div>
+                    <div class="box-description">Cracking an off-campus placement requires a strategic blend of preparation, networking, and consistency.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Resume Building</a>
+                        <a href="#" class="box-button">Interview Prep</a>
+                        <a href="#" class="box-button">Mock Tests</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box24" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Roadmap To Crack Off Campus Placement</div>
+                    <div class="box-description">Cracking an off-campus placement requires a strategic blend of preparation, networking, and consistency.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Resume Building</a>
+                        <a href="#" class="box-button">Interview Prep</a>
+                        <a href="#" class="box-button">Mock Tests</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="box" id="box25" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Video Editor – Freelancing</div>
+                    <div class="box-description">Master editing tools, storytelling, and reels optimization using Premiere Pro, After Effects & trendy transitions.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Communication</a>
+                        <a href="#" class="box-button">Skills</a>
+                        <a href="#" class="box-button">Time Management</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box26" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Content Writer – Freelancing</div>
+                    <div class="box-description">Strong grammar, SEO basics, and niche writing samples with tools like Grammarly & Ubersuggest are must-haves.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Communication</a>
+                        <a href="#" class="box-button">Skills</a>
+                        <a href="#" class="box-button">Time Management</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box27" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Photography & Photo Editing – Freelancing</div>
+                    <div class="box-description">Start by editing photos for friends/family and showcase the results as your portfolio on Fiverr or Behance.</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Communication</a>
+                        <a href="#" class="box-button">Skills</a>
+                        <a href="#" class="box-button">Time Management</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="taruplacement-section section" id="taruplacement">
+        <div class="row">
+            <div class="box" id="box28" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Graphics Designer</div>
+                    <div class="box-description">Roadmap to Logos, social media posts, branding</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Canva</a>
+                        <a href="#" class="box-button">Adobe Illustrator</a>
+                        <a href="#" class="box-button">Figma</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box29" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">UI/UX Designer</div>
+                    <div class="box-description">Roadmap To UI/UX Designer</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Figma</a>
+                        <a href="#" class="box-button">Adobe XD</a>
+                        <a href="#" class="box-button">Sketch</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box30" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Motion Graphics Roadmap</div>
+                    <div class="box-description">Roadmap To Motion Graphics Artist</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Blender</a>
+                        <a href="#" class="box-button">Adobe Animate</a>
+                        <a href="#" class="box-button">Vyond</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="box" id="box31" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Video Editor</div>
+                    <div class="box-description">Roadmap To YouTube, reels, event footage</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Adobe Premiere Pro</a>
+                        <a href="#" class="box-button">Final Cut Pro</a>
+                        <a href="#" class="box-button">CapCut</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box32" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Roadmap To Illustrator</div>
+                    <div class="box-description">Roadmap To Comics, children's books, merchandise art</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Procreate (iPad)</a>
+                        <a href="#" class="box-button">Adobe Illustrator</a>
+                        <a href="#" class="box-button">Krita</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box33" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Content Writer</div>
+                    <div class="box-description">Roadmap To Writing Blogs, newsletters, articles</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Google Docs</a>
+                        <a href="#" class="box-button">Grammarly</a>
+                        <a href="#" class="box-button">MS Word</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="box" id="box34" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Script Writer</div>
+                    <div class="box-description">Roadmap To Script Writer For YouTube, reels, animations</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">YouTube video scripts</a>
+                        <a href="#" class="box-button">vloggers</a>
+                        <a href="#" class="box-button">educators</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box35" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Performance Marketer (Google/Facebook Ads)</div>
+                    <div class="box-description">Roadmap To Performance Marketer (Google/Facebook Ads)</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Google Ads</a>
+                        <a href="#" class="box-button">Meta Ads Manager</a>
+                        <a href="#" class="box-button">LinkedIn Ads</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+            <div class="box" id="box36" onclick="openDetailsPage()">
+                <div class="box-content">
+                    <div class="box-title">Brand Strategist</div>
+                    <div class="box-description">Roadmap To Google Analytics, Looker Studio, Hotjar</div>
+                    <div class="box-buttons">
+                        <a href="#" class="box-button">Graphics Design</a>
+                        <a href="#" class="box-button">Video Editing</a>
+                        <a href="#" class="box-button">Content Creation</a>
+                    </div>
+                    <a href="#" class="box-link" onclick="openDetailsPage()">Visit to See More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="nav" id="navbar">
+    <a href="#home" class="nav-link active">Home</a>
+    <a href="#tech" class="nav-link">On Campus Placement</a>
+    <a href="#nontech" class="nav-link">Off Campus</a>
+    <a href="#taruplacement" class="nav-link">Nontech Skills</a>
+</div>
+<footer>
+    <div class="footer-logo-container">
+        <img src="circlelogotaru.png" alt="TaruGuardians Logo">
+        <h3>(TURN PASSION INTO PURPOSE)</h3>
+    </div>
+    <div class="footer-columns">
+        <div class="footer-column">
+            <h2>TaruGuardians</h2>
+            <p>Just as trees grow with deep roots, we grow with deep tech. From seeds of code to canopies of change — building a greener, smarter future.</p>
+            <p>(ROOTED IN NATURE, DRIVEN BY TECH)</p>
+        </div>
+        <div class="footer-column">
+            <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" class="blog-button">Our Blog</a>
+        </div>
+        <div class="footer-column">
+            <h3>Contact</h3>
+            <p>Taru.Guardians@gmail.com</p>
+        </div>
+        <div class="footer-column">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p style="font-style: italic;">Stay updated with our latest posts, events, and workshops</p>
+        </div>
+    </div>
+    <small>© 2025 TaruGuardians. All rights reserved.</small>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const navLinks = document.querySelectorAll('.navbar-links a, .navbar-blog-btn');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                window.location.href = href; // Redirect to index.html with hash
+            });
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelectorAll('.navbar-links a, .mobile-menu a');
+        const blogButtons = document.querySelectorAll('.taru-blog-btn');
+        const bottomNavLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.section');
+
+        // Toggle mobile menu
+        hamburger.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+            hamburger.textContent = mobileMenu.classList.contains('active') ? '×' : '≡';
+        });
+
+        // Handle blog button clicks separately
+        // blogButtons.forEach(button => {
+        //     button.addEventListener('click', function(e) {
+        //         e.preventDefault();
+        //         window.open('https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about', '_blank');
+        //     });
+        // });
+
+        // Handle internal navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Skip SPA navigation for blog button
+                if (this.classList.contains('taru-blog-btn')) {
+                    window.open('https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about', '_blank');
+                    return;
+                }
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                const sectionId = this.getAttribute('href').substring(1);
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                }
+                if (mobileMenu.classList.contains('active')) {
+                    mobileMenu.classList.remove('active');
+                    hamburger.textContent = '≡';
+                }
+            });
+        });
+
+        // Search filter for boxes
+        function filterBoxes() {
+            const searchBox = document.getElementById('searchBox');
+            const filter = searchBox.value.toLowerCase();
+            const boxes = document.querySelectorAll('.box');
+
+            boxes.forEach(box => {
+                const title = box.querySelector('.box-title').textContent.toLowerCase();
+                const description = box.querySelector('.box-description').textContent.toLowerCase();
+                const buttons = box.querySelectorAll('.box-button');
+                let buttonText = '';
+                buttons.forEach(button => {
+                    buttonText += button.textContent.toLowerCase() + ' ';
+                });
+
+                if (title.includes(filter) || description.includes(filter) || buttonText.includes(filter)) {
+                    box.style.display = '';
+                } else {
+                    box.style.display = 'none';
+                }
+            });
+        }
+
+        // Placeholder for details page navigation
+        function openDetailsPage() {
+            console.log('Opening details page...');
+        }
+
+        // Debounce function to limit scroll event frequency
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Scroll event listener for bottom navigation highlighting
+        const updateActiveNav = debounce(() => {
+            let currentSection = '';
+            let minDistance = Infinity;
+
+            // Check if at the top of the page (for homepage)
+            if (window.scrollY < 100) {
+                currentSection = 'home';
+            } else {
+                // Check other sections
+                sections.forEach(section => {
+                    const rect = section.getBoundingClientRect();
+                    const distance = Math.abs(rect.top);
+                    // Consider section if it's near the top or partially visible
+                    if (distance < minDistance && rect.top <= window.innerHeight * 0.3) {
+                        minDistance = distance;
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+            }
+
+            // Update active class for bottom navigation links
+            bottomNavLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        }, 50); // Debounce with 50ms delay
+
+        window.addEventListener('scroll', updateActiveNav);
+
+        // Initial call to set active link on page load
+        updateActiveNav();
+
+        // Expose functions to global scope for oninput event
+        window.filterBoxes = filterBoxes;
+        window.openDetailsPage = openDetailsPage;
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Our tech club's star members who landed top placements.">
+    <meta name="keywords" content="tech club, placements, student success, technology">
+    <meta name="author" content="Tech Club Crew">
+    <title>Tech Club Placements</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto Mono', monospace;
+        }
+        body {
+            background: #000;
+            color: #E8E8E8;
+            overflow-x: hidden;
+            line-height: 1.5;
+            position: relative;
+            min-height: 100vh;
+        }
+        /* Accessibility */
+        :focus {
+            outline: 2px solid #00FF99;
+            outline-offset: 2px;
+        }
+        /* Main Section - Clean and Techy */
+        #main-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            z-index: 1;
+        }
+        #main-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.85)), url('https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center/cover fixed;
+            background-blend-mode: overlay;
+            opacity: 0.01; /* Only 1% nature vibe */
+            z-index: -1;
+        }
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .content-wrapper h1 {
+            font-size: 3.5rem;
+            letter-spacing: 2px;
+            color: #00FF99;
+            text-shadow: 0 0 8px rgba(0, 255, 153, 0.5);
+            margin-bottom: 15px;
+            position: relative;
+            animation: glitch 1s linear infinite;
+        }
+        .content-wrapper h1::before,
+        .content-wrapper h1::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: #00FF99;
+        }
+        .content-wrapper h1::before {
+            clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+            animation: glitch-before 2s linear infinite;
+            text-shadow: 2px 0 #FF00FF;
+            left: -2px;
+        }
+        .content-wrapper h1::after {
+            clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%);
+            animation: glitch-after 1.5s linear infinite;
+            text-shadow: -2px 0 #00FFFF;
+            left: 2px;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-5px, 5px); }
+            40% { transform: translate(-5px, -5px); }
+            60% { transform: translate(5px, 5px); }
+            80% { transform: translate(5px, -5px); }
+            100% { transform: translate(0); }
+        }
+        @keyframes glitch-before {
+            0% { transform: translate(0); }
+            10% { transform: translate(-3px, 3px); }
+            20% { transform: translate(3px, -3px); }
+            30% { transform: translate(-3px, 3px); }
+            40% { transform: translate(3px, -3px); }
+            100% { transform: translate(0); }
+        }
+        @keyframes glitch-after {
+            0% { transform: translate(0); }
+            10% { transform: translate(3px, -3px); }
+            20% { transform: translate(-3px, 3px); }
+            30% { transform: translate(3px, -3px); }
+            40% { transform: translate(-3px, 3px); }
+            100% { transform: translate(0); }
+        }
+        .content-wrapper p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: #D0D0D0;
+            font-weight: 300;
+            line-height: 1.6;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        /* Placement Grid - Compact and Sleek Cards */
+        .placement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .placement-card {
+            background: rgba(10, 10, 10, 0.95);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 255, 153, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(0, 255, 153, 0.5);
+        }
+        .placement-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 255, 153, 0.4), 0 0 30px rgba(0, 255, 153, 0.5);
+            border-color: rgba(0, 255, 153, 1);
+        }
+        .placement-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            loading: lazy;
+        }
+        .placement-card:hover img {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+        .card-content {
+            padding: 15px;
+            text-align: center;
+            background: linear-gradient(180deg, #0A0A0A, #0F0F0F);
+        }
+        .card-content h3 {
+            font-size: 1.2rem;
+            color: #00FF99;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 5px rgba(0, 255, 153, 0.3);
+        }
+        .card-content p {
+            font-size: 0.9rem;
+            color: #D0D0D0;
+            animation: none;
+            line-height: 1.3;
+            margin: 0;
+        }
+        /* CTA Button - Minimal and Sharp */
+        .cta-button {
+            display: inline-block;
+            padding: 10px 30px;
+            background: linear-gradient(135deg, #00FF99, #00CC77);
+            color: #000;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 30px;
+            transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 255, 153, 0.3), 0 0 15px rgba(0, 255, 153, 0.2);
+        }
+        .cta-button:hover {
+            background: linear-gradient(135deg, #00CC77, #00FF99);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 255, 153, 0.4), 0 0 25px rgba(0, 255, 153, 0.3);
+        }
+        /* Modal - Compact and Clean */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: #0A0A0A;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0, 255, 153, 0.3), 0 0 20px rgba(0, 255, 153, 0.2);
+            animation: fadeInUp 0.3s ease-out;
+            border: 1px solid rgba(0, 255, 153, 0.5);
+        }
+        .modal-content h2 {
+            color: #00FF99;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+            text-shadow: 0 0 5px rgba(0, 255, 153, 0.3);
+        }
+        .modal-content p {
+            color: #D0D0D0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: #00FF99;
+            cursor: pointer;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .close-modal:hover {
+            color: #00CC77;
+            transform: rotate(90deg);
+        }
+        /* Footer - Simple and Professional */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #000;
+            font-size: 0.9rem;
+            color: #A0A0A0;
+            border-top: 1px solid rgba(0, 255, 153, 0.3);
+        }
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Matrix Background */
+        #matrix {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .content-wrapper h1 { font-size: 2.5rem; }
+            .content-wrapper p { font-size: 1rem; }
+            .placement-card img { height: 130px; }
+        }
+        @media (max-width: 768px) {
+            .content-wrapper h1 { font-size: 2rem; }
+            .content-wrapper p { font-size: 0.9rem; }
+            .placement-card img { height: 120px; }
+            .placement-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+<section id="main-section">
+    <canvas id="matrix"></canvas>
+    <div class="content-wrapper">
+        <h1 data-text="Our Placed Stars">Our Placed Stars</h1>
+        <p>Check out our club members who’ve landed awesome roles in the tech world with their skills and hustle.</p>
+        <div class="placement-grid">
+            <!-- Card 1 -->
+            <div class="placement-card">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="John Doe - Club Member" loading="lazy">
+                <div class="card-content">
+                    <h3>John Doe</h3>
+                    <p>Heads up as President</p>
+                    <p>Comp Sci champ</p>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="placement-card">
+                <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jane Smith - Club Member" loading="lazy">
+                <div class="card-content">
+                    <h3>Jane Smith</h3>
+                    <p>Runs the show as VP</p>
+                    <p>Electronics wizard</p>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="placement-card">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Alex Johnson - Club Member" loading="lazy">
+                <div class="card-content">
+                    <h3>Alex Johnson</h3>
+                    <p>Keeps us tight as Secretary</p>
+                    <p>Mech Engg pro</p>
+                </div>
+            </div>
+        </div>
+        <a href="#main-section" class="cta-button" aria-label="See More Placements">See More</a>
+    </div>
+</section>
+<!-- Modal -->
+<div class="modal" id="placement-modal">
+    <div class="modal-content">
+        <span class="close-modal" aria-label="Close Modal">&times;</span>
+        <h2 id="modal-title"></h2>
+        <p id="modal-details"></p>
+    </div>
+</div>
+<footer>
+    &copy; 2025 Tech Club. Built by students with big dreams and bigger code.
+</footer>
+<script>
+    // Matrix Rain for Ultimate Coding Vibe
+    function initMatrix() {
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%"#&().,:;@[]^_{}|~><`?!';
+        const fontSize = 12;
+        const columns = Math.floor(canvas.width / fontSize);
+        const drops = Array(columns).fill(1);
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00FF99';
+            ctx.font = `${fontSize}px 'Roboto Mono', monospace`;
+            drops.forEach((y, i) => {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, y * fontSize);
+                if (y * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            });
+        }
+        setInterval(draw, 35);
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    }
+
+    // Modal Logic
+    const modal = document.getElementById('placement-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDetails = document.getElementById('modal-details');
+    const closeModal = document.querySelector('.close-modal');
+    const grid = document.querySelector('.placement-grid');
+
+    grid.addEventListener('click', (e) => {
+        const card = e.target.closest('.placement-card');
+        if (card) {
+            const title = card.querySelector('h3').textContent;
+            const details = card.querySelector('.card-content').innerHTML;
+            modalTitle.textContent = title;
+            modalDetails.innerHTML = details;
+            modal.style.display = 'flex';
+        }
+    });
+
+    closeModal.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+
+    // Card Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = 1;
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.placement-card').forEach(card => {
+        card.style.opacity = 0;
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
+        observer.observe(card);
+    });
+
+    // Start Matrix Rain
+    initMatrix();
+</script>
+</body>
+</html>

@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaruGuardians Alumini Page</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .video-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      object-fit: cover;
+      z-index: -1;
+    }
+    .nav-blur {
+      background: #002147;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    }
+    .announcement-bar {
+      background: #ffd600;
+      color: #002147;
+      font-weight: 600;
+      padding: 0.4rem 0;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+      text-align: center;
+    }
+    .custom-banner {
+      background: rgba(0, 33, 71, 0.97);
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+      padding: 2.5rem 2rem;
+      max-width: 780px;
+      margin-top: 2.5rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 0;
+    }
+    .banner-left {
+      flex: 1.3;
+      padding: 1rem 1.5rem 1rem 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .banner-right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(120deg, #e0e7ef 70%, #f9fafb 100%);
+      border-radius: 0 1rem 1rem 0;
+      padding: 1rem;
+      overflow: hidden;
+    }
+    .banner-img {
+      width: 100%;
+      height: 100%;
+      max-height: 185px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 4px solid #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      background: #fff;
+    }
+    @media (max-width: 900px) {
+      .custom-banner {
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem 0.5rem;
+      }
+      .banner-left, .banner-right {
+        padding: 0.5rem 0;
+      }
+      .banner-right {
+        border-radius: 0 0 1rem 1rem;
+      }
+      .banner-img {
+        max-height: 150px;
+      }
+    }
+    .taru-navbar {
+      background: #fff;
+      border-bottom: 1.5px solid #e5e7eb;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      position: sticky;
+      top: 0;
+      height: 80px;
+    }
+    .taru-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+    }
+    .taru-left .anim-bracket {
+      font-size: 1.5rem;
+      color: #22223b;
+      position: absolute;
+      transition: transform 1s ease-in-out;
+    }
+    .taru-left .left-bracket {
+      left: -20px;
+    }
+    .taru-left .right-bracket {
+      right: -20px;
+    }
+    @keyframes bracketAnimation {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes inverseBracketAnimation {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+      100% { transform: translateY(0); }
+    }
+    .taru-left .left-bracket {
+      animation: bracketAnimation 2s infinite;
+    }
+    .taru-left .right-bracket {
+      animation: inverseBracketAnimation 2s infinite;
+    }
+    .taru-logo {
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #e5e7eb;
+      background: #fff;
+      z-index: 1;
+    }
+    .taru-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #22223b;
+      margin-left: 0.5rem;
+      z-index: 1;
+    }
+    .taru-menu {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin: 0 2rem;
+    }
+    .taru-menu-item {
+      color: #22223b;
+      font-weight: 500;
+      font-size: 1.02rem;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .taru-menu-item.active, .taru-menu-item:hover {
+      color: #b8001e;
+    }
+    .taru-blog-btn {
+      background: linear-gradient(90deg, #23326a 70%, #183c7e 100%);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.07rem;
+      border-radius: 1.7rem;
+      padding: 0.4rem 1.3rem;
+      border: none;
+      transition: background 0.18s;
+      box-shadow: 0 2px 7px rgba(24,60,126,0.08);
+    }
+    .taru-blog-btn:hover {
+      background: linear-gradient(90deg, #183c7e 70%, #23326a 100%);
+    }
+    @media (max-width: 900px) {
+      .taru-navbar {
+        padding: 1rem;
+      }
+      .taru-menu {
+        gap: 1rem;
+        margin: 0 1rem;
+      }
+      .taru-title {
+        font-size: 1.1rem;
+      }
+      .taru-blog-btn {
+        padding: 0.3rem 1rem;
+        font-size: 0.99rem;
+      }
+    }
+    @media (max-width: 700px) {
+      .taru-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.5rem;
+        height: auto;
+      }
+      .taru-menu {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin: 0.5rem 0;
+      }
+      .taru-blog-btn {
+        margin-top: 0.5rem;
+      }
+    }
+    .admission-enquiry {
+      position: fixed;
+      top: 40%;
+      right: 0;
+      z-index: 20;
+      background: #ffd600;
+      color: #002147;
+      font-weight: bold;
+      padding: 0.7rem 1rem;
+      border-radius: 8px 0 0 8px;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      transition: background 0.2s;
+    }
+    .admission-enquiry:hover {
+      background: #ffe066;
+    }
+    .admissions-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .admissions-container {
+      background: #eaf3fb;
+      border-radius: 2rem;
+      box-shadow: 0 8px 32px rgba(28,69,135,0.09);
+      padding: 3.5rem 3rem 3.5rem 3rem;
+      max-width: 1300px;
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      gap: 3.5rem;
+    }
+    .admissions-images {
+      flex: 1.1;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      align-items: center;
+      justify-content: center;
+    }
+    .admissions-img-group {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-end;
+    }
+    .admissions-img-main {
+      border-radius: 2.2rem;
+      border: 7px solid #fff;
+      box-shadow: 0 6px 24px rgba(28,69,135,0.13);
+      width: 330px;
+      height: 230px;
+      object-fit: cover;
+      background: #fff;
+      transform: rotate(-6deg);
+    }
+    .admissions-img-side {
+      border-radius: 1.5rem;
+      border: 5px solid #fff;
+      box-shadow: 0 4px 18px rgba(28,69,135,0.10);
+      width: 160px;
+      height: 110px;
+      object-fit: cover;
+      background: #fff;
+      transform: rotate(8deg);
+    }
+    .admissions-img-bottom {
+      border-radius: 1.5rem;
+      border: 5px solid #fff;
+      box-shadow: 0 4px 18px rgba(28,69,135,0.10);
+      width: 200px;
+      height: 120px;
+      object-fit: cover;
+      background: #fff;
+      margin-left: 120px;
+      margin-top: -40px;
+      transform: rotate(-4deg);
+    }
+    .admissions-content {
+      flex: 1.3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #002147;
+    }
+    .admissions-content h3 {
+      color: #1c4587;
+      font-weight: 600;
+      font-size: 1.18rem;
+    }
+    .admissions-content h2 {
+      font-size: 2.7rem;
+      font-weight: 800;
+      margin-top: 0.2em;
+      margin-bottom: 0.8em;
+      color: #002147;
+    }
+    .admissions-content p {
+      font-size: 1.08rem;
+      margin-bottom: 1.1em;
+      color: #22223b;
+    }
+    .admissions-options {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2.1em;
+    }
+    .admissions-options button {
+      background: #fff;
+      color: #002147;
+      border: 1.5px solid #002147;
+      border-radius: 999px;
+      font-size: 1.13rem;
+      font-weight: 600;
+      padding: 0.7em 2.2em;
+      box-shadow: 0 2px 8px rgba(28,69,135,0.08);
+      transition: all 0.18s;
+    }
+    .admissions-options button:hover {
+      background: #002147;
+      color: #fff;
+    }
+    .admissions-content .explore-btn {
+      background: #002147;
+      color: #fff;
+      font-size: 1.13rem;
+      font-weight: 600;
+      padding: 0.8em 2.6em;
+      border-radius: 0.7em;
+      margin-top: 0.7em;
+      box-shadow: 0 2px 12px rgba(28,69,135,0.09);
+      border: none;
+      transition: background 0.17s;
+      display: flex;
+      align-items: center;
+      gap: 0.7em;
+      width: fit-content;
+    }
+    .admissions-content .explore-btn:hover {
+      background: #1c4587;
+    }
+    @media (max-width: 1200px) {
+      .admissions-container {
+        flex-direction: column;
+        align-items: center;
+        padding: 2.2rem 0.7rem;
+        gap: 2.2rem;
+      }
+      .admissions-images, .admissions-content {
+        width: 100%;
+        align-items: center;
+      }
+      .admissions-img-bottom {
+        margin-left: 50px;
+      }
+    }
+    @media (max-width: 700px) {
+      .admissions-container {
+        padding: 1rem 0.1rem;
+        gap: 1.5rem;
+      }
+      .admissions-content h2 {
+        font-size: 2rem;
+      }
+      .admissions-img-main {
+        width: 210px; height: 120px;
+      }
+      .admissions-img-side {
+        width: 100px; height: 65px;
+      }
+      .admissions-img-bottom {
+        width: 110px; height: 60px; margin-left: 20px;
+      }
+      .admissions-options button, .admissions-content .explore-btn {
+        font-size: 0.97rem;
+        padding: 0.6em 1.1em;
+      }
+    }
+    .alumni-section {
+      min-height: 140vh; /* Increased to accommodate 130vh grid */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: visible; /* Changed to visible to ensure grid is fully shown */
+      padding: 2rem;
+    }
+    .alumni-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 1200px;
+      height: 130vh; /* Updated to 130vh as requested */
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+    .alumni-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    .alumni-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 4px solid #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .alumni-box img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+    .alumni-name {
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      color: #000;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      text-align: center;
+      width: 80%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .alumni-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #fff;
+      padding: 2rem;
+    }
+    .alumni-content h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    .alumni-content h1 span {
+      font-size: 4.5rem;
+      font-weight: 900;
+      display: block;
+    }
+    .alumni-content p {
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .alumni-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+    .alumni-buttons a {
+      background: #fff;
+      color: #8c1515;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 0.8rem 2rem;
+      border-radius: 5px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, color 0.2s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .alumni-buttons a:hover {
+      background: #8c1515;
+      color: #fff;
+    }
+    .alumni-buttons a svg {
+      width: 20px;
+      height: 20px;
+    }
+    @media (max-width: 992px) {
+      .alumni-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(8, 1fr);
+        height: 130vh; /* Maintain 130vh for consistency */
+      }
+      .alumni-content h1 {
+        font-size: 2.5rem;
+      }
+      .alumni-content h1 span {
+        font-size: 3.5rem;
+      }
+      .alumni-content p {
+        font-size: 1rem;
+      }
+      .alumni-buttons a {
+        font-size: 1rem;
+        padding: 0.6rem 1.5rem;
+      }
+    }
+    @media (max-width: 576px) {
+      .alumni-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(16, 1fr);
+        height: 130vh; /* Maintain 130vh for consistency */
+      }
+      .alumni-content h1 {
+        font-size: 1.8rem;
+      }
+      .alumni-content h1 span {
+        font-size: 2.5rem;
+      }
+      .alumni-content p {
+        font-size: 0.9rem;
+      }
+      .alumni-buttons {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .alumni-buttons a {
+        font-size: 0.9rem;
+        padding: 0.5rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Background Video -->
+<video class="video-bg" autoplay muted loop playsinline>
+  <source src="hithaldia.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+<!-- TaruGuardians Style Navbar -->
+<div class="taru-navbar">
+  <div class="taru-left">
+    <span class="anim-bracket left-bracket"><</span>
+    <img src="tarulogo.png" alt="TaruGuardians Logo" class="taru-logo">
+    <span class="taru-title">TaruGuardians</span>
+    <span class="anim-bracket right-bracket">></span>
+  </div>
+  <div class="taru-menu">
+    <a href="#" class="taru-menu-item active">Home</a>
+    <a href="#" class="taru-menu-item">Event</a>
+    <a href="#" class="taru-menu-item">Tech Tool</a>
+    <a href="#" class="taru-menu-item">Software Engineering</a>
+    <a href="#" class="taru-menu-item">Placement Guide</a>
+    <a href="#" class="taru-menu-item">Team</a>
+  </div>
+  <button class="taru-blog-btn">Our Blog</button>
+</div>
+
+<!-- Admission Enquiry Button -->
+<div class="admission-enquiry" onclick="window.open('https://vit.ac.in/admissions', '_blank')">
+  Admission Enquiry
+</div>
+
+<!-- Main Banner Section (Carousel) -->
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+  <div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000" data-bs-wrap="true">
+    <div class="carousel-inner">
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="tarulogo.png" alt="Taru Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Architecture Programmes @ VIT</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Your Global Architectural Foundation</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Last Date Extended for</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="utsav%20raj.png" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="tarulogo.png" alt="taru Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Design Your Future @ VIT</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Innovate with Architecture</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Apply Now for</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="rohan%20kumar%20singh.jpg" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="Taru.png" alt="Taru Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Build Tomorrow @ VIT</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Shape the World with Design</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Join Our</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="anand%20kumar%20jha.jpg" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+      <!-- Slide 4 -->
+      <div class="carousel-item">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="tarulogo.png" alt="Taru Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">VIT Architecture Excellence</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Craft Your Career</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Enroll in</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="harshita%20sinha.jpg" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+      <!-- Slide 5 -->
+      <div class="carousel-item">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="Taru.png" alt="TARU Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Architect Your Dreams @ VIT</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Global Design Education</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Apply for</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="adarsh%20ranjan.jpg" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+      <!-- Slide 6 -->
+      <div class="carousel-item">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="Taru.png" alt="TARU Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">VIT Architecture Hub</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Build Your Vision</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Enroll Now for</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="Bishnu.jpg" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+      <!-- Slide 7 -->
+      <div class="carousel-item">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="Taru.png" alt="TARU Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">VIT Architecture Hub</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Build Your Vision</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Enroll Now for</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="Adinath.jpg" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+      <!-- Slide 8 -->
+      <div class="carousel-item">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="Taru.png" alt="TARU Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">Shape Spaces @ VIT</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Architecture Innovation</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Apply Today for</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="aryan.jpg" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+      <!-- Slide 9 -->
+      <div class="carousel-item">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="Taru.png" alt="TARU Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">VIT: Architectural Vision</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Create the Future</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Join Our</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="Mohit.jpg" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+      <!-- Slide 10 -->
+      <div class="carousel-item">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="Taru.png" alt="taru Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">VIT Design Academy</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Build Your Legacy</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Enroll in</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="Bhimika%20singh.jpg" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+      <!-- Slide 11 -->
+      <div class="carousel-item">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="Taru.png" alt="taru Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">VIT: Design Innovators</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Shape Your World</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Apply for</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="member.jpg" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+      <!-- Slide 12 -->
+      <div class="carousel-item">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="Taru.png" alt="taru Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">VIT Architecture Path</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Design Your Destiny</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Join Now for</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="Prasoon%20Kumar.jpg" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+      <!-- Slide 13 -->
+      <div class="carousel-item">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="Taru.png" alt="taru Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">VIT: Build Dreams</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Architecture Excellence</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Enroll Today for</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="mediA3.jpg" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+      <!-- Slide 14 -->
+      <div class="carousel-item">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="Taru.png" alt="taru Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">VIT Design Pioneers</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Create Tomorrow</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Apply Now for</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="media24.jpg" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+      <!-- Slide 15 -->
+      <div class="carousel-item">
+        <div class="custom-banner">
+          <div class="banner-left">
+            <div class="mb-2">
+              <img src="Taru.png" alt="taru Logo" style="height: 32px;">
+            </div>
+            <h2 class="text-white fw-bold mb-1" style="font-size: 1.4rem;">VIT: Architectural Futures</h2>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Design Your Path</div>
+            <div class="text-white mb-1" style="font-size: 1rem;">Join</div>
+            <div class="fw-bold mb-2" style="font-size: 2.1rem; background: #ffd600; color: #002147; display: inline-block; padding: 0.2em 0.7em; border-radius: 0.25em;">
+              B.Arch. & M.Arch.
+            </div>
+            <div class="fw-semibold mb-2" style="color: #ffd600; font-size: 1.1rem;">Programmes</div>
+            <button class="btn btn-danger btn-lg rounded-pill px-5 shadow mt-2" onclick="window.open('https://vit.ac.in/schools/v-sparc', '_blank')">
+              Apply Now
+            </button>
+          </div>
+          <div class="banner-right">
+            <img src="pe24.jpg" alt="Student" class="banner-img">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Admission Enquiry Button -->
+<div class="admission-enquiry" onclick="window.open('https://vit.ac.in/admissions', '_blank')">
+  Admission Enquiry
+</div>
+
+<!-- Main Admissions Section -->
+<div class="admissions-section">
+  <div class="admissions-container">
+    <!-- Left Images -->
+    <div class="admissions-images">
+      <div class="admissions-img-group">
+        <img src="rohanbhaiyaiit.png" alt="students" class="admissions-img-main" />
+        <img src="rohanbhaiyaiit2.jpeg" alt="students" class="admissions-img-side" />
+      </div>
+      <img src="rohanbhaiyaiit3.jpeg" alt="students" class="admissions-img-bottom" />
+    </div>
+    <!-- Right Content -->
+    <div class="admissions-content">
+      <h3><span style="font-size:1.5em;vertical-align:middle;">🎓</span> Vellore Institute of Technology</h3>
+      <h2>Admissions</h2>
+      <p>
+        VIT Group of Institutions offer <span style="color:#1c4587;font-weight:600;">71 Undergraduate</span>,
+        <span style="color:#1c4587;font-weight:600;">58 Postgraduate</span>, 15 Integrated,
+        <a href="#" style="color:#1c4587;font-weight:600;text-decoration:underline;">2 Research programmes</a> and 2 M.Tech Industrial Programmes.
+      </p>
+      <p>
+        In addition, full-time Ph.D. in Engineering and Management disciplines, Ph.D. in Science and Languages and
+        Direct Ph.D. programmes in engineering disciplines are offered.
+      </p>
+      <div class="admissions-options">
+        <button>Undergraduate</button>
+        <button>Postgraduate</button>
+        <button>Research</button>
+      </div>
+      <div>
+        <div style="color:#22223b; font-size:1.02rem; margin-bottom:1.2em;">
+          A student admitted should register in one of the schools depending on the degree/ programme selected to pursue.
+        </div>
+        <button class="explore-btn" onclick="window.location.href='https://vit.ac.in/admissions';">
+          Explore More  <span style="font-size:1.3em;">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="alumni-section">
+  <!-- Image Grid -->
+  <div class="alumni-grid">
+    <div class="alumni-box">
+      <img src="presidentrohan.jpg" alt="Alumni 1">
+      <div class="alumni-name">Rohan Kumar Singh</div>
+<!--      <div class="alumni-name">Rohan Kumar Singh</div>-->
+
+    </div>
+    <div class="alumni-box">
+      <img src="programhead2.jpg" alt="Alumni 2">
+      <div class="alumni-name">Jane Smith</div>
+    </div>
+    <div class="alumni-box">
+      <img src="anand%20kumar%20jha.jpg" alt="Alumni 3">
+      <div class="alumni-name">Michael Lee</div>
+    </div>
+    <div class="alumni-box">
+      <img src="Mohit.jpg" alt="Alumni 4">
+      <div class="alumni-name">Sarah Brown</div>
+    </div>
+    <div class="alumni-box">
+      <img src="harshita%20sinha.jpg" alt="Alumni 5">
+      <div class="alumni-name">Robert Davis</div>
+    </div>
+    <div class="alumni-box">
+      <img src="Adinath.jpg" alt="Alumni 6">
+      <div class="alumni-name">Emily Wilson</div>
+    </div>
+    <div class="alumni-box">
+      <img src="utsav%20raj.png" alt="Alumni 7">
+      <div class="alumni-name">David Taylor</div>
+    </div>
+    <div class="alumni-box">
+      <img src="adarsh%20ranjan.jpg" alt="Alumni 8">
+      <div class="alumni-name">Lisa Anderson</div>
+    </div>
+    <div class="alumni-box">
+      <img src="Treas.jpg" alt="Alumni 9">
+      <div class="alumni-name">James Johnson</div>
+    </div>
+    <div class="alumni-box">
+      <img src="Prasoon%20Kumar.jpg" alt="Alumni 10">
+      <div class="alumni-name">Rachel White</div>
+    </div>
+    <div class="alumni-box">
+      <img src="member.jpg" alt="Alumni 11">
+      <div class="alumni-name">Thomas Clark</div>
+    </div>
+    <div class="alumni-box">
+      <img src="sandeep.jpg"Alumni 12">
+      <div class="alumni-name">Mary Jones</div>
+    </div>
+    <div class="alumni-box">
+      <img src="Bhimika%20singh.jpg" alt="Alumni 13">
+      <div class="alumni-name">Christopher Lee</div>
+    </div>
+    <div class="alumni-box">
+      <img src="mediA3.jpg" alt="Alumni 14">
+      <div class="alumni-name">Patricia Miller</div>
+    </div>
+    <div class="alumni-box">
+      <img src="pe24.jpg">
+      <div class="alumni-name">Daniel Harris</div>
+    </div>
+    <div class="alumni-box">
+      <img src="image40.jpg" alt="Alumni 16">
+      <div class="alumni-name">Jennifer Young</div>
+    </div>
+  </div>
+  <!-- Content -->
+</div>
+
+<footer style="
+    font-family: Arial, sans-serif;
+    color: white;
+    margin: 0;
+    padding: 0;
+">
+  <!-- Background Image Section -->
+  <div style="
+        position: relative;
+        width: 100%;
+        height: 90vh;
+        background-image: url('aluminifooter.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    ">
+    <!-- Overlay for readability -->
+    <div style="
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+        "></div>
+
+    <!-- Stanford Alumni Header -->
+    <div style="
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            font-size: 48px;
+            font-weight: bold;
+            z-index: 1;
+        ">TaruGuardians  <span style='font-style: italic;'>Alumni Page</span></div>
+
+    <!-- Footer Content Overlaid on Background -->
+    <div style="
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 100px 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        ">
+      <!-- Contact Info Section -->
+      <div style="
+                flex: 1;
+                min-width: 250px;
+                margin-bottom: 20px;
+            ">
+        <h2 style="
+                    font-size: 18px;
+                    font-weight: bold;
+                    margin-bottom: 10px;
+                ">Stanford Alumni Association</h2>
+        <p style="
+                    margin: 5px 0;
+                ">Frances C. Arrillaga Alumni Center</p>
+        <p style="
+                    margin: 5px 0;
+                ">326 Galvez Street</p>
+        <p style="
+                    margin: 5px 0;
+                ">Stanford, CA 94305-6105</p>
+        <a href="#" style="
+                    color: #8C1515;
+                    text-decoration: none;
+                    font-weight: bold;
+                " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Map →</a>
+      </div>
+
+      <!-- Links Columns -->
+      <div style="
+                display: flex;
+                flex-wrap: wrap;
+                flex: 3;
+                gap: 40px;
+            ">
+        <!-- Column 1 -->
+        <div style="
+                    min-width: 150px;
+                ">
+          <h3 style="
+                        font-size: 14px;
+                        font-weight: bold;
+                        margin-bottom: 10px;
+                        text-transform: uppercase;
+                    ">Get to Know SAA</h3>
+          <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Stanford Magazine</a></p>
+          <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Contact Us</a></p>
+          <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Help</a></p>
+        </div>
+        <!-- Column 2 -->
+        <div style="
+                    min-width: 150px;
+                ">
+          <h3 style="
+                        font-size: 14px;
+                        font-weight: bold;
+                        margin-bottom: 10px;
+                        text-transform: uppercase;
+                    ">Access SAA Member Card</h3>
+          <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Check your alumni email</a></p>
+          <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">My Alumni Account</a></p>
+          <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Give to Stanford</a></p>
+        </div>
+        <!-- Column 3 -->
+        <div style="
+                    min-width: 150px;
+                ">
+          <h3 style="
+                        font-size: 14px;
+                        font-weight: bold;
+                        margin-bottom: 10px;
+                        text-transform: uppercase;
+                    ">Accessibility</h3>
+          <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Privacy Policy</a></p>
+          <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Terms of Use</a></p>
+          <p><a href="#" style="
+                        color: white;
+                        text-decoration: none;
+                    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Code of Conduct</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Media Icons -->
+    <div style="
+            position: relative;
+            z-index: 1;
+            padding: 0 40px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        ">
+      <a href="#" style="
+                margin-right: 20px;
+                text-decoration: none;
+                color: white;
+                font-size: 20px;
+            ">f</a>
+      <a href="#" style="
+                margin-right: 20px;
+                text-decoration: none;
+                color: white;
+                font-size: 20px;
+            ">in</a>
+      <a href="#" style="
+                margin-right: 20px;
+                text-decoration: none;
+                color: white;
+                font-size: 20px;
+            ">○</a>
+      <a href="#" style="
+                text-decoration: none;
+                color: white;
+                font-size: 20px;
+            ">▶</a>
+    </div>
+  </div>
+
+  <!-- Red Section -->
+  <footer style="background-color: #000; color: #fff; padding: 40px 20px; font-family: Arial, sans-serif; position: relative; text-align: center;">
+    <!-- Font Awesome CDN for social media icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <!-- Logo and Tagline -->
+    <div style="text-align: center; margin-bottom: 20px;">
+      <img src="circlelogotaru.png" alt="TaruGuardians Logo" style="width: 100px; height: 100px; border-radius: 50%; display: block; margin: 0 auto 5px;">
+      <h3 style="font-size: 18px; color: #fff; margin: 0;">(TURN PASSION INTO PURPOSE)</h3>
+    </div>
+
+    <!-- Footer Content -->
+    <div style="display: flex; justify-content: space-around; flex-wrap: wrap; max-width: 1200px; margin: 0 auto;">
+      <!-- Description Section -->
+      <div style="margin: 20px; min-width: 200px;">
+        <h2 style="font-size: 24px; margin-bottom: 15px;">TaruGuardians</h2>
+        <p style="font-size: 14px; color: #ccc; line-height: 1.6; max-width: 300px;">
+          Just as trees grow with deep roots, we grow with deep tech. From seeds of code to canopies of change — building a greener, smarter future.
+        </p>
+        <p style="font-size: 12px; color: #ccc; margin-top: 10px;">(ROOTED IN NATURE, DRIVEN BY TECH)</p>
+      </div>
+
+      <!-- Blog Button Section -->
+      <div style="margin: 20px; min-width: 200px; display: flex; align-items: center; justify-content: center;">
+        <a href="#" style="background-color: #1e90ff; color: #fff; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-size: 16px;">Our Blog</a>
+      </div>
+
+      <!-- Contact Section -->
+      <div style="margin: 20px; min-width: 200px;">
+        <h3 style="font-size: 18px; margin-bottom: 15px;">Contact</h3>
+        <p style="font-size: 14px; color: #ccc;">Taru.Guardians@gmail.com</p>
+      </div>
+
+      <!-- Follow Us Section -->
+      <div style="margin: 20px; min-width: 200px;">
+        <h3 style="font-size: 18px; margin-bottom: 15px;">Follow Us</h3>
+        <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 10px;">
+          <a href="#" style="color: #ff69b4; font-size: 20px;"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="color: #1e90ff; font-size: 20px;"><i class="fab fa-linkedin"></i></a>
+          <a href="#" style="color: #3b5998; font-size: 20px;"><i class="fab fa-facebook"></i></a>
+          <a href="#" style="color: #ff0000; font-size: 20px;"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p style="font-size: 12px; color: #ccc; font-style: italic;">Stay updated with our latest posts, events, and workshops</p>
+      </div>
+    </div>
+
+    <!-- Copyright Notice -->
+    <div style="text-align: center; margin-top: 20px; font-size: 12px; color: #ccc;">
+      © 2025 TaruGuardians. All rights reserved.
+    </div>
+  </footer>
+</footer>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

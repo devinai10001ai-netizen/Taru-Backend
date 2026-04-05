@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaruGuardians Supreme</title>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script> <!-- Added OrbitControls for interactive camera -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Exo+2:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #052E05; /* Deeper, more luxurious forest green */
+            font-family: 'Exo 2', sans-serif;
+            overflow: hidden;
+        }
+        .loader-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #0F3A14 0%, #052E05 80%); /* Luxurious green gradient with depth */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 4s cubic-bezier(0.77, 0, 0.175, 1), transform 3s; /* Smoother transition */
+            transform: perspective(1500px) translateZ(0);
+        }
+        .loader-container.hidden {
+            opacity: 0;
+            transform: perspective(1500px) translateZ(-800px);
+            pointer-events: none;
+        }
+        #scene-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .progress-holo {
+            position: relative;
+            width: 300px; /* Larger for premium feel */
+            height: 300px;
+            z-index: 2;
+            filter: drop-shadow(0 0 40px rgba(0, 255, 0, 0.8)); /* Enhanced glow */
+        }
+        .progress-holo__ring {
+            transition: stroke-dashoffset 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            stroke: url(#supremeNatureGradient);
+            stroke-linecap: round;
+            stroke-width: 12; /* Thicker stroke */
+            animation: supremePulseGlow 1.5s infinite;
+        }
+        @keyframes supremePulseGlow {
+            0%, 100% { filter: url(#glow) brightness(1); }
+            50% { filter: url(#glow) brightness(1.8); }
+        }
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #00FF00;
+            font-size: 3rem; /* Larger text */
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            letter-spacing: 6px;
+            text-shadow: 0 0 25px rgba(0, 255, 0, 0.9), 0 0 50px rgba(0, 255, 0, 0.7);
+            z-index: 2;
+        }
+        .loader-text {
+            position: absolute;
+            bottom: 12%;
+            color: transparent;
+            font-size: 3.5rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #006400, #00FF00, #FFD700, #006400); /* Premium nature palette */
+            background-size: 500%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: supremeShimmer 5s linear infinite;
+            z-index: 2;
+        }
+        @keyframes supremeShimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 500% 50%; }
+        }
+        .content {
+            text-align: center;
+            color: #fff;
+            opacity: 0;
+            transition: opacity 4s cubic-bezier(0.77, 0, 0.175, 1), transform 3s;
+            transform: perspective(1500px) translateZ(-200px);
+        }
+        .content.visible {
+            opacity: 1;
+            transform: perspective(1500px) translateZ(0);
+        }
+        .content h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem; /* Larger title */
+            letter-spacing: 8px;
+            background: linear-gradient(45deg, #006400, #00FF00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 0, 0.7);
+        }
+        .content p {
+            font-family: 'Exo 2', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+        }
+        svg.filters {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+        .fallback-loader {
+            display: none;
+            font-size: 3rem;
+            color: #00FF00;
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            animation: supremePulse 1.2s infinite;
+        }
+        .fallback-loader.active {
+            display: block;
+        }
+        @keyframes supremePulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+<div class="loader-container" id="loader" aria-busy="true">
+    <div id="scene-container"></div>
+    <svg class="filters">
+        <defs>
+            <filter id="glow">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 25 -10" result="glow" />
+                <feBlend in="SourceGraphic" in2="glow" mode="normal" />
+            </filter>
+        </defs>
+    </svg>
+    <svg class="progress-holo" viewBox="0 0 300 300"> <!-- Larger viewBox -->
+        <defs>
+            <linearGradient id="supremeNatureGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#006400;stop-opacity:1" /> <!-- Dark green -->
+                <stop offset="15%" style="stop-color:#00FF00;stop-opacity:1" />
+                <stop offset="30%" style="stop-color:#FFD700;stop-opacity:1" />
+                <stop offset="45%" style="stop-color:#00FF00;stop-opacity:1" />
+                <stop offset="60%" style="stop-color:#006400;stop-opacity:1" />
+                <stop offset="75%" style="stop-color:#FFD700;stop-opacity:1" />
+                <stop offset="90%" style="stop-color:#00FF00;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#006400;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+        <circle class="progress-holo__ring" stroke-width="12" fill="transparent" r="140" cx="150" cy="150" /> <!-- Larger ring -->
+    </svg>
+    <div class="progress-text" id="progress-text">0%</div>
+    <div class="loader-text" id="loader-text">Awakening Supreme Guardians...</div>
+    <div class="fallback-loader" id="fallback-loader">Loading...</div>
+</div>
+<div class="content" id="content">
+    <h1>Supreme Nature's Eternity</h1>
+    <p>Immerse in the pinnacle of sustainable luxury and ecological mastery.</p>
+</div>
+<script>
+    // Device Detection
+    function detectDevice() {
+        const isMobile = window.innerWidth <= 1024;
+        return isMobile ? 'responsive part mobile.html' : 'TARUGUARDIANS FIRST PAGE.html';
+    }
+
+    // WebGL Compatibility Check
+    function isWebGLSupported() {
+        const canvas = document.createElement('canvas');
+        return !!(canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
+    }
+
+    // Fallback Loader
+    function showFallbackLoader(redirectUrl) {
+        console.warn('Switching to fallback loader');
+        document.getElementById('scene-container').style.display = 'none';
+        document.getElementById('progress-holo').style.display = 'none';
+        document.getElementById('progress-text').style.display = 'none';
+        document.getElementById('loader-text').style.display = 'none';
+        document.getElementById('fallback-loader').classList.add('active');
+        let fallbackProgress = 0;
+        const fallbackInterval = setInterval(() => {
+            fallbackProgress += 1.5; // Slower for luxury feel
+            document.getElementById('fallback-loader').textContent = `Loading... ${Math.round(fallbackProgress)}%`;
+            if (fallbackProgress >= 100) {
+                clearInterval(fallbackInterval);
+                setTimeout(() => {
+                    document.getElementById('loader').classList.add('hidden');
+                    window.location.href = redirectUrl;
+                }, 1500);
+            }
+        }, 60);
+    }
+
+    // Initialize Loader
+    const redirectUrl = detectDevice();
+    if (!isWebGLSupported()) {
+        console.warn('WebGL not supported, using fallback loader');
+        showFallbackLoader(redirectUrl);
+    } else {
+        try {
+            // Three.js Scene Setup with Enhanced Features
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 2000); // Wider far plane
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Higher pixel ratio
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.getElementById('scene-container').appendChild(renderer.domElement);
+
+            // Orbit Controls for Interactive Viewing
+            const controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.screenSpacePanning = false;
+            controls.minDistance = 5;
+            controls.maxDistance = 20;
+
+            // Supreme Ancient Tree Core with Branches
+            const trunkGeometry = new THREE.CylinderGeometry(0.6, 1.8, 5, 64, 1, true); // Higher resolution
+            const trunkMaterial = new THREE.ShaderMaterial({
+                uniforms: {
+                    uTime: { value: 0 },
+                    uGlow: { value: 0.9 },
+                    uColor1: { value: new THREE.Color(0x004d00) }, // Deeper green
+                    uColor2: { value: new THREE.Color(0x00cc00) }
+                },
+                vertexShader: `
+                    varying vec3 vPosition;
+                    uniform float uTime;
+                    void main() {
+                        vPosition = position;
+                        vec3 pos = position;
+                        pos.x += sin(uTime * 0.5 + position.y * 3.0) * 0.1; // More dynamic sway
+                        pos.z += cos(uTime * 0.5 + position.y * 3.0) * 0.1;
+                        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+                    }
+                `,
+                fragmentShader: `
+                    uniform float uTime;
+                    uniform float uGlow;
+                    uniform vec3 uColor1;
+                    uniform vec3 uColor2;
+                    varying vec3 vPosition;
+                    void main() {
+                        float pulse = sin(uTime * 3.0 + vPosition.y * 2.0) * 0.5 + 0.5;
+                        vec3 color = mix(uColor1, uColor2, pulse);
+                        float rim = 1.0 - abs(dot(normalize(vPosition), vec3(0, 0, 1)));
+                        float barkTexture = sin(vPosition.y * 20.0 + uTime) * 0.2 + 0.8;
+                        gl_FragColor = vec4(color * rim * barkTexture, uGlow * (0.7 + 0.3 * pulse));
+                    }
+                `,
+                transparent: true,
+                side: THREE.DoubleSide,
+                wireframe: false // Solid for luxury
+            });
+            const trunk = new THREE.Mesh(trunkGeometry, trunkMaterial);
+            scene.add(trunk);
+
+            // Add Branches
+            for (let i = 0; i < 5; i++) {
+                const branchGeometry = new THREE.CylinderGeometry(0.2 - i*0.03, 0.4 - i*0.05, 3 - i*0.4, 32);
+                const branch = new THREE.Mesh(branchGeometry, trunkMaterial.clone());
+                branch.position.y = 2 - i*0.8;
+                branch.position.x = Math.sin(i) * (1 + i*0.2);
+                branch.position.z = Math.cos(i) * (1 + i*0.2);
+                branch.rotation.z = Math.PI / 4 * (i % 2 ? 1 : -1);
+                trunk.add(branch);
+            }
+
+            // Enhanced Ecosystem Particles: Leaves, Pollen, Butterflies, Water Mist
+            const particleCount = 10000; // Doubled for supreme density
+            const particlesGeometry = new THREE.BufferGeometry();
+            const posArray = new Float32Array(particleCount * 3);
+            const velocities = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+            const sizes = new Float32Array(particleCount);
+            for (let i = 0; i < particleCount * 3; i += 3) {
+                const theta = Math.random() * Math.PI * 2;
+                const r = Math.random() * 15 + 8;
+                posArray[i] = r * Math.cos(theta);
+                posArray[i + 1] = (Math.random() - 0.5) * 8 + 2; // Higher elevation
+                posArray[i + 2] = r * Math.sin(theta);
+                velocities[i] = (Math.random() - 0.5) * 0.008;
+                velocities[i + 1] = (Math.random() - 0.5) * 0.008 + 0.003;
+                velocities[i + 2] = (Math.random() - 0.5) * 0.008;
+                const type = Math.random();
+                let hue;
+                if (type < 0.4) hue = [0.13, 0.8, 0.3]; // Leaves green
+                else if (type < 0.7) hue = [0.11, 0.5, 0.9]; // Water blue
+                else if (type < 0.9) hue = [1, 0.84, 0.4]; // Pollen yellow
+                else hue = [1, 0, 0.47]; // Butterflies pink accents
+                colors[i] = hue[0];
+                colors[i + 1] = hue[1];
+                colors[i + 2] = hue[2];
+                sizes[i / 3] = Math.random() * 0.15 + 0.05; // Varied sizes
+            }
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            particlesGeometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+            const particleMaterial = new THREE.ShaderMaterial({
+                uniforms: {
+                    uTime: { value: 0 }
+                },
+                vertexShader: `
+                    attribute float size;
+                    varying vec3 vColor;
+                    uniform float uTime;
+                    void main() {
+                        vColor = color;
+                        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+                        gl_PointSize = size * (300.0 / -mvPosition.z); // Perspective sizing
+                        gl_Position = projectionMatrix * mvPosition;
+                    }
+                `,
+                fragmentShader: `
+                    varying vec3 vColor;
+                    void main() {
+                        if (length(gl_PointCoord - vec2(0.5, 0.5)) > 0.475) discard; // Circular points
+                        gl_FragColor = vec4(vColor, 0.95);
+                    }
+                `,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthTest: false
+            });
+            const particles = new THREE.Points(particlesGeometry, particleMaterial);
+            scene.add(particles);
+
+            // Supreme Lighting: Dynamic Sun, Volumetric God Rays Simulation
+            const ambientLight = new THREE.AmbientLight(0x333333, 1.0);
+            scene.add(ambientLight);
+            const directionalLight = new THREE.DirectionalLight(0xFFD700, 3.0); // Stronger sun
+            directionalLight.position.set(10, 15, 10);
+            scene.add(directionalLight);
+            const pointLight = new THREE.PointLight(0x00FF00, 2.2, 20);
+            pointLight.position.set(-8, -5, -8);
+            scene.add(pointLight);
+
+            // Fog for Depth and Luxury Atmosphere
+            scene.fog = new THREE.FogExp2(0x0F3A14, 0.02);
+
+            camera.position.set(0, 4, 10);
+            camera.lookAt(0, 0, 0);
+
+            // Advanced Interaction: Mouse/Touch + Gyro if available
+            let mouseX = 0, mouseY = 0;
+            document.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+            });
+            document.addEventListener('touchmove', (e) => {
+                const touch = e.touches[0];
+                mouseX = (touch.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(touch.clientY / window.innerHeight) * 2 + 1;
+            });
+            if (window.DeviceOrientationEvent) {
+                window.addEventListener('deviceorientation', (e) => {
+                    const tiltX = e.beta / 90; // Normalized
+                    const tiltY = e.gamma / 90;
+                    camera.rotation.x += tiltX * 0.01;
+                    camera.rotation.y += tiltY * 0.01;
+                });
+            }
+
+            // Enhanced Audio: Layered Nature Sounds
+            let audioCtx;
+            function initAudio() {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                return audioCtx.state === 'running' ? Promise.resolve() : audioCtx.resume();
+            }
+            function playLayeredSound(freqBase, layers = 3, type = 'triangle', duration = 0.6, volume = 0.12) {
+                initAudio().then(() => {
+                    for (let l = 0; l < layers; l++) {
+                        const oscillator = audioCtx.createOscillator();
+                        const gainNode = audioCtx.createGain();
+                        oscillator.type = type;
+                        oscillator.frequency.setValueAtTime(freqBase + l * 50, audioCtx.currentTime);
+                        gainNode.gain.setValueAtTime(volume / layers, audioCtx.currentTime);
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioCtx.destination);
+                        oscillator.start();
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration + l * 0.1);
+                        oscillator.stop(audioCtx.currentTime + duration + l * 0.1);
+                    }
+                }).catch(err => console.warn('AudioContext error:', err));
+            }
+
+            // Supreme Particle Animation: Wind, Growth, Clustering
+            function animateParticles() {
+                const time = performance.now() * 0.0006; // Finer control
+                trunkMaterial.uniforms.uTime.value = time;
+                const positions = particlesGeometry.attributes.position.array;
+                for (let i = 0; i < particleCount * 3; i += 3) {
+                    positions[i] += velocities[i] + Math.sin(time + positions[i + 1]) * 0.002; // Wind effect
+                    positions[i + 1] += velocities[i + 1];
+                    positions[i + 2] += velocities[i + 2] + Math.cos(time + positions[i]) * 0.002;
+                    const theta = Math.atan2(positions[i + 2], positions[i]) + 0.006;
+                    const r = Math.sqrt(positions[i] * positions[i] + positions[i + 2] * positions[i + 2]);
+                    positions[i] = r * Math.cos(theta);
+                    positions[i + 2] = r * Math.sin(theta);
+                    const dx = trunk.position.x - positions[i];
+                    const dy = trunk.position.y - positions[i + 1];
+                    const dz = trunk.position.z - positions[i + 2];
+                    const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
+                    if (distance < 6) {
+                        velocities[i] += dx * 0.0006;
+                        velocities[i + 1] += dy * 0.0006 + 0.0002; // Upward growth
+                        velocities[i + 2] += dz * 0.0006;
+                    }
+                    const mx = mouseX * 15 - positions[i];
+                    const my = mouseY * 15 - positions[i + 1];
+                    const mDistance = Math.sqrt(mx * mx + my * my);
+                    if (mDistance < 7) {
+                        velocities[i] += mx * 0.004;
+                        velocities[i + 1] += my * 0.004;
+                    }
+                    if (r > 22) {
+                        const scale = 8 / r;
+                        positions[i] *= scale;
+                        positions[i + 2] *= scale;
+                        velocities[i] *= -0.5;
+                        velocities[i + 2] *= -0.5;
+                    }
+                }
+                particlesGeometry.attributes.position.needsUpdate = true;
+                trunk.rotation.y += 0.004; // Gentle overall rotation
+                controls.update();
+            }
+
+            // Progress Ring with Supreme Effects
+            const circle = document.querySelector('.progress-holo__ring');
+            const radius = circle.r.baseVal.value;
+            const circumference = 2 * Math.PI * radius;
+            circle.style.strokeDasharray = `${circumference} ${circumference}`;
+            circle.style.strokeDashoffset = circumference;
+            function setProgress(percent) {
+                const offset = circumference - (percent / 100) * circumference;
+                circle.style.strokeDashoffset = offset;
+                document.getElementById('progress-text').textContent = `${Math.round(percent)}%`;
+            }
+
+            // Multi-Phase Loading with Luxurious Phases
+            let progress = 0;
+            const phases = [
+                { max: 15, speed: 1.2, text: 'Seeding Eternal Sustainability...' },
+                { max: 35, speed: 1.0, text: 'Cultivating Luxurious Growth...' },
+                { max: 55, speed: 0.8, text: 'Weaving Ecological Mastery...' },
+                { max: 75, speed: 0.6, text: 'Infusing Supreme Harmony...' },
+                { max: 95, speed: 0.4, text: 'Unveiling Nature\'s Pinnacle...' },
+                { max: 100, speed: 0.2, text: 'Ascending to Guardian Realm...' }
+            ];
+            let currentPhase = 0;
+            console.log('Starting progress interval');
+            const progressInterval = setInterval(() => {
+                try {
+                    console.log('Progress:', progress);
+                    progress += phases[currentPhase].speed;
+                    setProgress(progress);
+                    document.getElementById('loader-text').textContent = phases[currentPhase].text;
+                    if (progress >= phases[currentPhase].max) {
+                        currentPhase++;
+                        if (currentPhase < phases.length) {
+                            playLayeredSound(160 + currentPhase * 60, 4, 'triangle', 0.7, 0.15);
+                        }
+                        if (currentPhase >= phases.length) {
+                            clearInterval(progressInterval);
+                            setTimeout(() => {
+                                playLayeredSound(100, 5, 'triangle', 1.2, 0.3);
+                                document.getElementById('loader').classList.add('hidden');
+                                window.location.href = redirectUrl;
+                            }, 2500);
+                        }
+                    }
+                } catch (err) {
+                    console.error('Progress interval error:', err);
+                    clearInterval(progressInterval);
+                    showFallbackLoader(redirectUrl);
+                }
+            }, 40); // Faster updates for smoothness
+
+            // Fallback Timeout
+            setTimeout(() => {
+                if (progress === 0) {
+                    console.warn('Progress stuck at 0%, switching to fallback');
+                    clearInterval(progressInterval);
+                    showFallbackLoader(redirectUrl);
+                }
+            }, 4000);
+
+            // Animation Loop
+            function animate() {
+                try {
+                    requestAnimationFrame(animate);
+                    animateParticles();
+                    renderer.render(scene, camera);
+                } catch (err) {
+                    console.error('Animation loop error:', err);
+                    showFallbackLoader(redirectUrl);
+                }
+            }
+            animate();
+
+            // Resize Handler
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // Initialize Audio on User Interaction
+            document.addEventListener('click', () => {
+                initAudio().then(() => {
+                    playLayeredSound(80, 3, 'triangle', 0.8, 0.2);
+                });
+            }, { once: true });
+        } catch (err) {
+            console.error('Initialization error:', err);
+            showFallbackLoader(redirectUrl);
+        }
+    }
+</script>
+</body>
+</html>

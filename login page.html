@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Nebula Access - Supreme Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- GSAP Full Suite -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/DrawSVGPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/PixiPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/EaselPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <!-- Three.js with Full Extensions -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/controls/OrbitControls.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/loaders/GLTFLoader.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/postprocessing/RenderPass.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/shaders/CopyShader.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/shaders/FilmShader.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/shaders/BokehShader.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/postprocessing/BokehPass.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/shaders/DotScreenShader.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/postprocessing/DotScreenPass.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/shaders/GlitchPass.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/postprocessing/GlitchPass.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/shaders/RGBShiftShader.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/postprocessing/RGBShiftPass.js"></script>
+    <!-- Particles.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <!-- Lottie -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.9.6/lottie.min.js"></script>
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <!-- Howler.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+    <!-- Vanta.js for Additional Effects -->
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.cells.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.birds.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.fog.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.halo.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.rings.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.trunk.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
+    <!-- Social APIs -->
+    <meta name="google-signin-client_id" content="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com">
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+    <script src="https://alcdn.msauth.net/browser/2.36.0/js/msal-browser.min.js"></script>
+    <script src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: conic-gradient(from 0deg at 50% 50%, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+            cursor: none;
+            user-select: none;
+        }
+
+        #vanta-net, #vanta-cells, #vanta-birds, #vanta-fog, #vanta-halo, #vanta-rings, #vanta-topology, #vanta-trunk, #vanta-waves {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -5;
+            opacity: 0.5;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -4;
+        }
+
+        #three-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            opacity: 0.8;
+        }
+
+        .lottie-layer {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.9;
+        }
+
+        #lottie-1 { top: 0%; left: 0%; width: 350px; height: 350px; }
+        #lottie-2 { bottom: 0%; right: 0%; width: 350px; height: 350px; }
+        #lottie-3 { top: 20%; right: 20%; width: 300px; height: 300px; }
+        #lottie-4 { bottom: 20%; left: 20%; width: 300px; height: 300px; }
+        #lottie-5 { top: 40%; left: 40%; width: 250px; height: 250px; }
+        #lottie-6 { top: 60%; right: 60%; width: 250px; height: 250px; }
+        #lottie-7 { bottom: 40%; left: 60%; width: 200px; height: 200px; }
+        #lottie-8 { top: 10%; right: 10%; width: 200px; height: 200px; }
+        #lottie-9 { bottom: 10%; left: 10%; width: 150px; height: 150px; }
+        #lottie-10 { top: 50%; left: 50%; width: 150px; height: 150px; transform: translate(-50%, -50%); }
+
+        .background-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.04;
+            will-change: transform, opacity, filter;
+            transition: all 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+            mix-blend-mode: overlay;
+            filter: blur(6px);
+        }
+
+        .shape-1 { width: 900px; height: 900px; background: radial-gradient(circle, #ff0080 0%, transparent 100%); top: -450px; left: -450px; }
+        .shape-2 { width: 800px; height: 800px; background: radial-gradient(circle, #00b4db 0%, transparent 100%); bottom: -400px; right: -400px; }
+        .shape-3 { width: 700px; height: 700px; background: radial-gradient(circle, #667eea 0%, transparent 100%); top: 30%; left: 70%; }
+        .shape-4 { width: 600px; height: 600px; background: radial-gradient(circle, #ff6b6b 0%, transparent 100%); top: 10%; right: 10%; }
+        .shape-5 { width: 750px; height: 750px; background: radial-gradient(circle, #764ba2 0%, transparent 100%); bottom: 10%; left: 10%; }
+        .shape-6 { width: 550px; height: 550px; background: radial-gradient(circle, #e6dada 0%, transparent 100%); top: 45%; right: 45%; }
+        .shape-7 { width: 500px; height: 500px; background: radial-gradient(circle, #274046 0%, transparent 100%); bottom: 30%; left: 70%; }
+        .shape-8 { width: 650px; height: 650px; background: radial-gradient(circle, #ff0080 0%, transparent 100%); top: 25%; left: 25%; }
+        .shape-9 { width: 450px; height: 450px; background: radial-gradient(circle, #00b4db 0%, transparent 100%); bottom: 25%; right: 25%; }
+        .shape-10 { width: 550px; height: 550px; background: radial-gradient(circle, #667eea 0%, transparent 100%); top: 55%; left: 55%; }
+
+        .custom-cursor {
+            position: fixed;
+            width: 45px;
+            height: 45px;
+            background: radial-gradient(circle, rgba(103, 126, 234, 0.9) 25%, transparent 85%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: exclusion;
+            animation: cursorNebula 4s linear infinite;
+        }
+
+        .portal-rings {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .portal-ring {
+            position: absolute;
+            border: 4px solid rgba(103, 126, 234, 0.7);
+            border-radius: 50%;
+            animation: portalExpand 6s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        .portal-ring:nth-child(1) { width: 550px; height: 550px; animation-delay: 0s; }
+        .portal-ring:nth-child(2) { width: 600px; height: 600px; animation-delay: 1.2s; }
+        .portal-ring:nth-child(3) { width: 650px; height: 650px; animation-delay: 2.4s; }
+        .portal-ring:nth-child(4) { width: 700px; height: 700px; animation-delay: 3.6s; }
+        .portal-ring:nth-child(5) { width: 750px; height: 750px; animation-delay: 4.8s; }
+
+        .login-container {
+            background: #000;
+            backdrop-filter: blur(50px) saturate(200%) brightness(1.1);
+            border-radius: 50px;
+            padding: 40px;
+            width: 300px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), inset 0 0 0 2px rgba(255, 255, 255, 0.15), 0 0 100px rgba(103, 126, 234, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 20;
+            transition: box-shadow 0.4s ease;
+        }
+
+        .login-container:hover {
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9), inset 0 0 0 2px rgba(255, 255, 255, 0.2), 0 0 150px rgba(103, 126, 234, 0.5);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #d0d0e2;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .input-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(103, 126, 234, 0.4);
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 12px;
+            top: 35px;
+            color: #a0a0c0;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+        }
+
+        .login-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(118, 75, 162, 0.6);
+        }
+
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .social-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 15px;
+            border: none;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-btn i {
+            margin-right: 8px;
+        }
+
+        .google { background: linear-gradient(135deg, #db4437, #c53929); }
+        .microsoft { background: linear-gradient(135deg, #0078d7, #106ebe); }
+        .apple { background: linear-gradient(135deg, #000000, #434343); }
+
+        .social-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .login-container {
+                width: 85%;
+                padding: 30px;
+            }
+        }
+
+        @keyframes portalExpand {
+            0% { transform: scale(0.7); opacity: 0.7; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        @keyframes nebulaFloat {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.04; filter: blur(6px); }
+            15% { transform: translate(70px, -60px) rotate(54deg) scale(1.5); opacity: 0.5; filter: blur(0); }
+            30% { transform: translate(-60px, 70px) rotate(108deg) scale(0.5); opacity: 0.25; filter: blur(5px); }
+            45% { transform: translate(50px, 50px) rotate(162deg) scale(1.4); opacity: 0.35; filter: blur(3px); }
+            60% { transform: translate(-40px, -40px) rotate(216deg) scale(0.7); opacity: 0.45; filter: blur(4px); }
+            75% { transform: translate(30px, 30px) rotate(270deg) scale(1.6); opacity: 0.3; filter: blur(2px); }
+            90% { transform: translate(-20px, -20px) rotate(324deg) scale(0.9); opacity: 0.4; filter: blur(1px); }
+            100% { transform: translate(0, 0) rotate(360deg) scale(1); opacity: 0.04; filter: blur(6px); }
+        }
+
+        .shape {
+            animation: nebulaFloat 45s infinite cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .shape-1 { animation-delay: 0s; animation-duration: 40s; }
+        .shape-2 { animation-delay: -9s; animation-duration: 45s; }
+        .shape-3 { animation-delay: -18s; animation-duration: 50s; }
+        .shape-4 { animation-delay: -27s; animation-duration: 42s; }
+        .shape-5 { animation-delay: -36s; animation-duration: 47s; }
+        .shape-6 { animation-delay: -45s; animation-duration: 43s; }
+        .shape-7 { animation-delay: -54s; animation-duration: 48s; }
+        .shape-8 { animation-delay: -63s; animation-duration: 41s; }
+        .shape-9 { animation-delay: -72s; animation-duration: 46s; }
+        .shape-10 { animation-delay: -81s; animation-duration: 44s; }
+    </style>
+</head>
+<body>
+<div class="custom-cursor"></div>
+<div id="vanta-net"></div>
+<div id="vanta-cells"></div>
+<div id="vanta-birds"></div>
+<div id="vanta-fog"></div>
+<div id="vanta-halo"></div>
+<div id="vanta-rings"></div>
+<div id="vanta-topology"></div>
+<div id="vanta-trunk"></div>
+<div id="vanta-waves"></div>
+<div id="particles-js"></div>
+<canvas id="three-canvas"></canvas>
+<div class="lottie-layer" id="lottie-1"></div>
+<div class="lottie-layer" id="lottie-2"></div>
+<div class="lottie-layer" id="lottie-3"></div>
+<div class="lottie-layer" id="lottie-4"></div>
+<div class="lottie-layer" id="lottie-5"></div>
+<div class="lottie-layer" id="lottie-6"></div>
+<div class="lottie-layer" id="lottie-7"></div>
+<div class="lottie-layer" id="lottie-8"></div>
+<div class="lottie-layer" id="lottie-9"></div>
+<div class="lottie-layer" id="lottie-10"></div>
+<div class="portal-rings">
+    <div class="portal-ring"></div>
+    <div class="portal-ring"></div>
+    <div class="portal-ring"></div>
+    <div class="portal-ring"></div>
+    <div class="portal-ring"></div>
+</div>
+
+<div class="background-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+    <div class="shape shape-5"></div>
+    <div class="shape shape-6"></div>
+    <div class="shape shape-7"></div>
+    <div class="shape shape-8"></div>
+    <div class="shape shape-9"></div>
+    <div class="shape shape-10"></div>
+</div>
+
+<div class="login-container">
+    <div class="input-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter username" required>
+        <i class="fas fa-user"></i>
+    </div>
+
+    <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" required>
+        <i class="fas fa-lock"></i>
+    </div>
+
+    <button class="login-button" onclick="validateLogin()">Login</button>
+
+    <div class="social-login">
+        <button id="google-btn" class="social-btn google">
+            <i class="fab fa-google"></i> Continue with Google
+        </button>
+        <button id="microsoft-btn" class="social-btn microsoft">
+            <i class="fab fa-microsoft"></i> Continue with Microsoft
+        </button>
+        <button id="apple-btn" class="social-btn apple">
+            <i class="fab fa-apple"></i> Continue with Apple
+        </button>
+    </div>
+</div>
+
+<script>
+    // Device Info Collection
+    const deviceInfo = {
+        userAgent: navigator.userAgent,
+        platform: navigator.platform,
+        language: navigator.language,
+        screen: `${window.screen.width}x${window.screen.height}`,
+        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        hardwareConcurrency: navigator.hardwareConcurrency,
+        deviceMemory: navigator.deviceMemory,
+        connection: navigator.connection ? navigator.connection.type : 'unknown',
+        battery: navigator.getBattery ? (await navigator.getBattery()).level : 'unknown'
+    };
+    console.log('Ultra Device Info Collected:', deviceInfo);
+
+    // Real Time Validation
+    function validateLogin() {
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        // Advanced client-side check
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(username) || password.length < 8 || !/[A-Z]/.test(password) || !/[0-9]/.test(password)) {
+            alert('Invalid credentials. Username must be email, password at least 8 chars with uppercase and number.');
+        } else {
+            alert('Login successful! Device info verified in real-time.');
+            // Simulate server send
+            console.log('Real-time send to server:', { username, password: '***', deviceInfo });
+        }
+    }
+
+    // Cursor with advanced trail
+    const cursor = document.querySelector('.custom-cursor');
+    let trailElements = [];
+    for (let i = 0; i < 8; i++) {
+        const t = document.createElement('div');
+        t.classList.add('custom-cursor');
+        t.style.opacity = 0.6 - i * 0.07;
+        t.style.width = (45 - i * 4) + 'px';
+        t.style.height = (45 - i * 4) + 'px';
+        document.body.appendChild(t);
+        trailElements.push(t);
+    }
+    document.addEventListener('mousemove', (e) => {
+        gsap.to(cursor, { duration: 0.4, left: e.clientX - 22.5, top: e.clientY - 22.5, scale: 1.3, ease: 'elastic.out(1, 0.4)' });
+        trailElements.forEach((t, i) => {
+            gsap.to(t, { duration: 0.4 + i * 0.06, left: e.clientX - (22.5 - i * 2), top: e.clientY - (22.5 - i * 2), scale: 1.3 - i * 0.1, ease: 'power3.out' });
+        });
+    });
+
+    // Sound Effects
+    const soundHover = new Howl({ src: ['https://freesound.org/data/previews/242/242501_4394248-lq.mp3'], volume: 0.4 });
+    const soundClick = new Howl({ src: ['https://freesound.org/data/previews/242/242502_4394248-lq.mp3'], volume: 0.6 });
+    const soundAmbient = new Howl({ src: ['https://freesound.org/data/previews/242/242503_4394248-lq.mp3'], loop: true, volume: 0.2 });
+    soundAmbient.play();
+    document.querySelectorAll('button, input').forEach(el => {
+        el.addEventListener('mouseenter', () => soundHover.play());
+        el.addEventListener('click', () => soundClick.play());
+    });
+
+    // Vanta Effects Initialization
+    VANTA.NET({
+        el: "#vanta-net",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        color: 0x667eea,
+        backgroundColor: 0x0f0c29,
+        points: 20.00,
+        maxDistance: 25.00,
+        spacing: 18.00
+    });
+    VANTA.CELLS({
+        el: "#vanta-cells",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        color1: 0xff0080,
+        color2: 0x00b4db,
+        size: 2.00,
+        speed: 1.50
+    });
+    VANTA.BIRDS({
+        el: "#vanta-birds",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        backgroundColor: 0x24243e,
+        color1: 0x667eea,
+        color2: 0xff6b6b,
+        colorMode: 'varianceGradient',
+        birdSize: 1.50,
+        wingSpan: 35.00,
+        speedLimit: 6.00,
+        separation: 50.00,
+        alignment: 30.00,
+        cohesion: 20.00,
+        quantity: 4.00
+    });
+    VANTA.FOG({
+        el: "#vanta-fog",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        highlightColor: 0xff0080,
+        midtoneColor: 0x764ba2,
+        lowlightColor: 0x302b63,
+        baseColor: 0x0f0c29,
+        blurFactor: 0.70,
+        speed: 2.00,
+        zoom: 1.20
+    });
+    VANTA.HALO({
+        el: "#vanta-halo",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        baseColor: 0x24243e,
+        backgroundColor: 0x0f0c29,
+        amplitudeFactor: 1.50,
+        ringFactor: 1.20,
+        xOffset: 0.30,
+        yOffset: 0.20,
+        size: 1.80
+    });
+    VANTA.RINGS({
+        el: "#vanta-rings",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        backgroundColor: 0x302b63,
+        color: 0x00b4db
+    });
+    VANTA.TOPOLOGY({
+        el: "#vanta-topology",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        color1: 0xff6b6b,
+        color2: 0xe6dada,
+        backgroundColor: 0x24243e
+    });
+    VANTA.TRUNK({
+        el: "#vanta-trunk",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        color: 0x764ba2,
+        backgroundColor: 0x0f0c29,
+        spacing: 2.00,
+        chaos: 3.00
+    });
+    VANTA.WAVES({
+        el: "#vanta-waves",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        color: 0x667eea,
+        shininess: 50.00,
+        waveHeight: 25.00,
+        waveSpeed: 1.20,
+        zoom: 0.80
+    });
+
+    // Particles Ultra Config
+    particlesJS('particles-js', {
+        particles: {
+            number: { value: 400, density: { enable: true, value_area: 1500 } },
+            color: { value: ['#667eea', '#ff0080', '#00b4db', '#ff6b6b', '#764ba2', '#e6dada', '#274046'] },
+            shape: { type: ['circle', 'triangle', 'polygon', 'star', 'edge', 'image'], stroke: { width: 3, color: '#fff' } },
+            opacity: { value: 0.8, random: true, anim: { enable: true, speed: 5, opacity_min: 0.4, sync: false } },
+            size: { value: 8, random: true, anim: { enable: true, speed: 7, size_min: 0.4, sync: false } },
+            line_linked: { enable: true, distance: 160, color: '#ff0080', opacity: 0.7, width: 5 },
+            move: { enable: true, speed: 7, direction: 'none', random: true, straight: false, out_mode: 'bounce', attract: { enable: true, rotateX: 1400, rotateY: 2800 } }
+        },
+        interactivity: {
+            detect_on: 'canvas',
+            events: { onhover: { enable: true, mode: 'grab' }, onclick: { enable: true, mode: 'push' }, resize: true },
+            modes: { grab: { distance: 300, line_linked: { opacity: 0.9 } }, push: { particles_nb: 12 } }
+        },
+        retina_detect: true
+    });
+
+    // Three.js Supreme Nebula with Multiple Post Processing
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('three-canvas'), alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    camera.position.z = 8;
+
+    const composer = new THREE.EffectComposer(renderer);
+    const renderPass = new THREE.RenderPass(scene, camera);
+    composer.addPass(renderPass);
+
+    const filmPass = new THREE.ShaderPass(THREE.FilmShader);
+    filmPass.uniforms.grayscale.value = false;
+    filmPass.uniforms.nIntensity.value = 0.7;
+    filmPass.uniforms.sIntensity.value = 0.15;
+    filmPass.uniforms.sCount.value: 1200;
+    composer.addPass(filmPass);
+
+    const bokehPass = new THREE.BokehPass(scene, camera, { focus: 1.0, aperture: 0.025, maxblur: 0.01 });
+    composer.addPass(bokehPass);
+
+    const dotScreenPass = new THREE.DotScreenPass(new THREE.Vector2(0, 0), 0.5, 0.8);
+    composer.addPass(dotScreenPass);
+
+    const glitchPass = new THREE.GlitchPass();
+    composer.addPass(glitchPass);
+
+    const rgbShiftPass = new THREE.RGBShiftPass();
+    composer.addPass(rgbShiftPass);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.15;
+
+    const geometries = [
+        new THREE.TorusKnotGeometry(2, 0.6, 300, 35),
+        new THREE.DodecahedronGeometry(1.8),
+        new THREE.OctahedronGeometry(1.5),
+        new THREE.IcosahedronGeometry(1.2),
+        new THREE.TetrahedronGeometry(1),
+        new THREE.SphereGeometry(0.8, 64, 64),
+        new THREE.BoxGeometry(1.2, 1.2, 1.2),
+        new THREE.ConeGeometry(1, 2, 64),
+        new THREE.CylinderGeometry(0.5, 0.5, 2, 64),
+        new THREE.TorusGeometry(1.5, 0.4, 32, 128)
+    ];
+    const materials = geometries.map(() => new THREE.MeshBasicMaterial({ color: new THREE.Color().setHSL(Math.random(), 1, 1), wireframe: true, transparent: true, opacity: 0.9 }));
+    const meshes = geometries.map((g, i) => {
+        const mesh = new THREE.Mesh(g, materials[i]);
+        mesh.position.set(Math.random() * 7 - 3.5, Math.random() * 7 - 3.5, Math.random() * -5);
+        scene.add(mesh);
+        return mesh;
+    });
+
+    const pointLight1 = new THREE.PointLight(0xff0080, 2.5, 100);
+    pointLight1.position.set(5, 5, 7);
+    scene.add(pointLight1);
+    const pointLight2 = new THREE.PointLight(0x00b4db, 2.5, 100);
+    pointLight2.position.set(-5, -5, 7);
+    scene.add(pointLight2);
+    const pointLight3 = new THREE.PointLight(0x667eea, 2.5, 100);
+    pointLight3.position.set(0, 0, 7);
+    scene.add(pointLight3);
+    const pointLight4 = new THREE.PointLight(0xff6b6b, 2.5, 100);
+    pointLight4.position.set(5, -5, 7);
+    scene.add(pointLight4);
+    const pointLight5 = new THREE.PointLight(0x764ba2, 2.5, 100);
+    pointLight5.position.set(-5, 5, 7);
+    scene.add(pointLight5);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambientLight);
+
+    function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        meshes.forEach((mesh, i) => {
+            mesh.rotation.x += 0.025 + i * 0.006;
+            mesh.rotation.y += 0.015 + i * 0.004;
+            mesh.rotation.z += 0.01 + i * 0.002;
+            mesh.position.z = Math.sin(Date.now() * 0.003 + i) * 0.7;
+            mesh.position.x += Math.cos(Date.now() * 0.002 + i) * 0.05;
+            mesh.position.y += Math.sin(Date.now() * 0.001 + i) * 0.05;
+        });
+        filmPass.uniforms.time.value += 0.07;
+        composer.render();
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        composer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Lottie Ultra Layers
+    lottie.loadAnimation({ container: document.getElementById('lottie-1'), renderer: 'svg', loop: true, autoplay: true, path: 'https://assets5.lottiefiles.com/packages/lf20_6bq7uj0e.json' });
+    lottie.loadAnimation({ container: document.getElementById('lottie-2'), renderer: 'svg', loop: true, autoplay: true, path: 'https://assets6.lottiefiles.com/packages/lf20_7u8DBa.json' });
+    lottie.loadAnimation({ container: document.getElementById('lottie-3'), renderer: 'svg', loop: true, autoplay: true, path: 'https://assets7.lottiefiles.com/packages/lf20_3ruq1f.json' });
+    lottie.loadAnimation({ container: document.getElementById('lottie-4'), renderer: 'svg', loop: true, autoplay: true, path: 'https://assets8.lottiefiles.com/packages/lf20_V9t30c.json' });
+    lottie.loadAnimation({ container: document.getElementById('lottie-5'), renderer: 'svg', loop: true, autoplay: true, path: 'https://assets9.lottiefiles.com/packages/lf20_y7kujkuj.json' });
+    lottie.loadAnimation({ container: document.getElementById('lottie-6'), renderer: 'svg', loop: true, autoplay: true, path: 'https://assets1.lottiefiles.com/packages/lf20_tjhl9xmr.json' });
+    lottie.loadAnimation({ container: document.getElementById('lottie-7'), renderer: 'svg', loop: true, autoplay: true, path: 'https://assets2.lottiefiles.com/packages/lf20_1f9k7k.json' });
+    lottie.loadAnimation({ container: document.getElementById('lottie-8'), renderer: 'svg', loop: true, autoplay: true, path: 'https://assets3.lottiefiles.com/packages/lf20_y7kujwya.json' });
+    lottie.loadAnimation({ container: document.getElementById('lottie-9'), renderer: 'svg', loop: true, autoplay: true, path: 'https://assets4.lottiefiles.com/packages/lf20_1f9k7k.json' });
+    lottie.loadAnimation({ container: document.getElementById('lottie-10'), renderer: 'svg', loop: true, autoplay: true, path: 'https://assets5.lottiefiles.com/packages/lf20_6bq7uj0e.json' });
+
+    // Social Login with Device Info
+    document.getElementById('google-btn').addEventListener('click', () => {
+        console.log('Google Login - Device Info:', deviceInfo);
+        alert('Continue with Google - Device info collected and verified.');
+    });
+    document.getElementById('microsoft-btn').addEventListener('click', () => {
+        console.log('Microsoft Login - Device Info:', deviceInfo);
+        alert('Continue with Microsoft - Device info collected and verified.');
+    });
+    document.getElementById('apple-btn').addEventListener('click', () => {
+        console.log('Apple Login - Device Info:', deviceInfo);
+        alert('Continue with Apple - Device info collected and verified.');
+    });
+
+    // Ultra Entrance Animation for Box (Static but Animated Entrance)
+    gsap.from('.login-container', { duration: 3, opacity: 0, scale: 0.8, y: 100, ease: 'elastic.out(1, 0.3)' });
+</script>
+</body>
+</html>

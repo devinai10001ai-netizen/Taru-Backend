@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TaruGuardians Event Section</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Vibrate animation for event cards */
+        @keyframes vibrate {
+            0% { transform: translateX(0); }
+            10% { transform: translateX(-3px); }
+            20% { transform: translateX(3px); }
+            30% { transform: translateX(-3px); }
+            40% { transform: translateX(3px); }
+            50% { transform: translateX(-2px); }
+            60% { transform: translateX(2px); }
+            70% { transform: translateX(-1px); }
+            80% { transform: translateX(1px); }
+            90% { transform: translateX(-1px); }
+            100% { transform: translateX(0); }
+        }
+        .event-card:hover {
+            animation: vibrate 0.4s linear;
+            z-index: 10;
+        }
+        /* Up-down animation for < and >, opposite phase */
+        @keyframes updown {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-10px); }
+            50% { transform: translateY(10px); }
+            80% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        @keyframes updown-reverse {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(10px); }
+            50% { transform: translateY(-10px); }
+            80% { transform: translateY(10px); }
+            100% { transform: translateY(0); }
+        }
+        .updown-animate {
+            display: inline-block;
+            animation: updown 2.5s ease-in-out infinite;
+        }
+        .updown-animate-reverse {
+            display: inline-block;
+            animation: updown-reverse 2.5s ease-in-out infinite;
+        }
+        /* Modern Navbar Styles - Dark Theme */
+        header.modern-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0;
+            background: linear-gradient(270deg, rgba(10, 10, 10, 0.9), rgba(20, 20, 20, 0.85), rgba(10, 10, 10, 0.9));
+            background-size: 600% 600%;
+            animation: waterFlow 15s ease infinite;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            font-family: 'Inter', sans-serif;
+        }
+        @keyframes waterFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .navbar-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            flex-wrap: nowrap;
+            min-height: 60px;
+        }
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            position: relative;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        .logo-arrow {
+            font-size: 32px;
+            font-weight: bold;
+            color: #3b82f6;
+            margin: 0 8px;
+            user-select: none;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+        }
+        .logo-arrow.left {
+            animation: arrowUpDownA 2.2s ease-in-out infinite;
+        }
+        .logo-arrow.right {
+            animation: arrowUpDownB 2.2s ease-in-out infinite;
+        }
+        @keyframes arrowUpDownA {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-10px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(10px); }
+            100% { transform: translateY(0); }
+        }
+        @keyframes arrowUpDownB {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(10px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        .navbar-logo img {
+            height: 36px;
+            margin: 0 10px;
+            animation: upDownLogo 2.2s ease-in-out infinite;
+        }
+        @keyframes upDownLogo {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-6px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(6px); }
+            100% { transform: translateY(0); }
+        }
+        .navbar-logo span {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            margin-left: 6px;
+        }
+        .navbar-center {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+            min-width: 0;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 16px;
+            white-space: nowrap;
+        }
+        .navbar-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 16px;
+            border-radius: 20px;
+            transition: background 0.3s, color 0.3s;
+            white-space: nowrap;
+        }
+        .navbar-links a.active, .navbar-links a:hover {
+            background: linear-gradient(135deg, #D4AF37, #FFD700, #B8860B);
+            color: #fff;
+        }
+        .navbar-blog-btn {
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(135deg, #D4AF37, #FFD700, #B8860B);
+            color: #000 !important;
+            font-weight: 600;
+            border: none;
+            border-radius: 28px;
+            padding: 10px 28px;
+            font-size: 15px;
+            margin-left: 16px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+            outline: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .navbar-blog-btn:hover {
+            background: linear-gradient(135deg, #B8860B, #D4AF37);
+            color: #000 !important;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            transform: translateY(-1px);
+        }
+        /* Hamburger Menu Styles */
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #fff;
+            padding: 8px;
+            font-family: 'Arial', sans-serif;
+            transition: color 0.3s ease;
+        }
+        .hamburger:hover {
+            color: #D4AF37;
+        }
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            flex-direction: column;
+            align-items: center;
+            padding: 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .mobile-menu.active {
+            display: flex;
+            max-height: 500px;
+            padding: 20px 0;
+        }
+        .mobile-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 12px 20px;
+            width: 100%;
+            text-align: center;
+            transition: background 0.3s, color 0.3s;
+        }
+        .mobile-menu a:hover {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #000;
+        }
+        /* Responsive Adjustments */
+        @media (max-width: 1024px) {
+            .navbar-container {
+                padding: 12px 16px;
+            }
+            .navbar-links {
+                gap: 12px;
+            }
+            .navbar-links a {
+                font-size: 13px;
+                padding: 6px 14px;
+            }
+            .navbar-blog-btn {
+                padding: 8px 20px;
+                font-size: 14px;
+                margin-left: 12px;
+            }
+        }
+        @media (max-width: 768px) {
+            .navbar-container {
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 16px;
+            }
+            .navbar-center {
+                display: none;
+            }
+            .navbar-blog-btn {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .mobile-menu {
+                top: 60px;
+            }
+            .event-card img {
+                height: 120px;
+            }
+            .event-card h2, .event-card h3 {
+                font-size: 1rem;
+            }
+            .event-card p, .event-card .text-sm {
+                font-size: 0.75rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .navbar-logo span {
+                font-size: 16px;
+            }
+            .logo-arrow {
+                font-size: 24px;
+                margin: 0 6px;
+            }
+            .navbar-logo img {
+                height: 28px;
+                margin: 0 8px;
+            }
+            .hamburger {
+                font-size: 20px;
+                padding: 6px;
+            }
+            .mobile-menu a {
+                font-size: 14px;
+                padding: 10px 15px;
+            }
+            .event-card img {
+                height: 100px;
+            }
+            .event-card h2, .event-card h3 {
+                font-size: 0.875rem;
+            }
+            .event-card p, .event-card .text-sm {
+                font-size: 0.7rem;
+            }
+            .footer .grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer .flex {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-black text-white font-sans">
+<!-- Modern Navbar -->
+<header class="modern-navbar">
+    <div class="navbar-container">
+        <div class="navbar-logo">
+            <span class="logo-arrow left">&lt;</span>
+            <img src="tarulogo.png" alt="TaruGuardians Logo">
+            <span>TaruGuardians</span>
+            <span class="logo-arrow right">&gt;</span>
+        </div>
+        <div class="navbar-center">
+            <div class="navbar-links">
+                <a href="TARUGUARDIANS FIRST PAGE.html#home" class="active">Home</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#events">Event</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#tech-wheel">TARU WINGS</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#roadmaps">Roadmap</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#projects">Placement Guide</a>
+                <a href="TARUGUARDIANS FIRST PAGE.html#team">Team</a>
+            </div>
+        </div>
+        <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" class="navbar-blog-btn">Our Blog</a>
+        <div class="hamburger">≡</div>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="TARUGUARDIANS FIRST PAGE.html#home" class="active">Home</a>
+        <a href="TARUGUARDIANS FIRST PAGE.html#events">Event</a>
+        <a href="TARUGUARDIANS FIRST PAGE.html#tech-wheel">TARU WINGS</a>
+        <a href="TARUGUARDIANS FIRST PAGE.html#roadmaps">Roadmap</a>
+        <a href="TARUGUARDIANS FIRST PAGE.html#projects">Placement Guide</a>
+        <a href="TARUGUARDIANS FIRST PAGE.html#team">Team</a>
+        <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" class="navbar-blog-btn">Our Blog</a>
+    </div>
+</header>
+<!-- Spacer for sticky navbar -->
+<div class="h-20"></div>
+<div class="max-w-7xl mx-auto px-4">
+    <!-- Upcoming Event Row (Small Cards) -->
+    <h2 class="text-2xl font-semibold mb-4 border-b border-gray-700 pb-2">Upcoming Event</h2>
+    <div id="upcoming-event" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-10"></div>
+    <!-- Ongoing Event Row (Small Cards) -->
+    <h2 class="text-2xl font-semibold mb-4 border-b border-gray-700 pb-2">Ongoing Event</h2>
+    <div id="ongoing-event" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-10"></div>
+    <!-- Completed Events Row (3 cards in one row) -->
+    <h2 class="text-2xl font-semibold mb-4 border-b border-gray-700 pb-2">Completed Events</h2>
+    <div id="completed-events" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-10"></div>
+</div>
+<script>
+    const events = [
+        {
+            id: 1,
+            title: "Something is coming soon",
+            type: "dance & Singing",
+            description: "Get ready to be part of a high-energy, singing & dance experience! ⚡💻",
+            date: "",
+            location: "in person, HIT Haldia",
+            participants: "Form Not Open Till Now",
+            image: "couple dance.jpg",
+            status: "upcoming"
+        },
+        {
+            id: 9,
+            title: "",
+            type: "Poem/shayari,Content writing,Debate,Quiz Competition",
+            description: "offline non-technical event about communication and fun.",
+            date: "2025-09-013",
+            location: "Annex building Room No (205 & 206)",
+            participants: "80",
+            image: "event 2.png",
+            status: "completed"
+        },
+        {
+            id: 2,
+            title: "Pyexpress",
+            type: "Workshop",
+            description: "step into the world where ideas turn into code! 🚀",
+            date: "2025-08-015",
+            location: "CSE Department Ground Floor",
+            participants: "50",
+            image: "Event 1.png",
+            status: "completed"
+        },
+        {
+            id: 3,
+            title: "Taruguardians Tree Plantation Drive",
+            type: "Sustainable Developemnt ",
+            description: "Plant Today For a Greener Tommorow",
+            date: "2025-06-06",
+            location: "Hit Haldia(inside Campus)",
+            participants: "20(taru Members)",
+            image: "plant.png",
+            status: "completed"
+        },
+        {
+            id: 5,
+            title: "GATE & PLACEMENT",
+            type: "Tech Talk",
+            description: "Crack GATE & Placements with Chandan Jha (AVP, GFG) | Mar 23, 2 PM | Free Entry!",
+            date: "2025-03-23",
+            location: "Virtual",
+            participants: "350+ Participants",
+            image: "Gate.jpg",
+            status: "completed"
+        },
+        {
+            id: 6,
+            title: "FIGMA CRAFT 2.0",
+            type: "Workshop",
+            description: "Design, Collaborate, Create By TaruGuardians",
+            date: "2025-03-01",
+            location: "At ECE DEPT. HIT, Haldia",
+            participants: "100+ Participants",
+            image: "FIFMAIMAGE.jpg",
+            status: "completed"
+        },
+        {
+            id: 7,
+            title: "QUIZ-O-MANIA 2.0",
+            type: "Quiz",
+            description: "Build decentralized apps in a 48-hour coding sprint.",
+            date: "2025-12-16",
+            location: "Virtual",
+            participants: "150+ Participants",
+            image: "quiz-o-mmania.png",
+            status: "completed"
+        },
+        {
+            id: 8,
+            title: "HIT-A-THON 2024",
+            type: "Hackathon",
+            description: "Get ready to be part of a high-energy, innovation-packed hackathon experience! ⚡💻",
+            date: "2024-8-12",
+            location: "Hit Haldia",
+            participants: "80+ Participants",
+            image: "hit-hackathon.png",
+            status: "completed"
+        },
+        {
+            id: 9,
+            title: "Tech Talk 2.0 — Bridging the Cloud Gap with AWS!",
+            type: "Tech Talk",
+            description: "Join industry experts on April 21, 1 PM | Free online session with certificates & career insig",
+            date: "2024-04-21",
+            location: "Virtual",
+            participants: "200+ Participants",
+            image: "tech_talk_2160p.png",
+            status: "completed"
+        },
+        {
+            id: 10,
+            title: "TREE PLANTATION",
+            type: "Sustainable Developemnt",
+            description: "Taruguardians planted trees at the P5 hostel ground",
+            date: "2024-03-23",
+            location: "Hit Haldia(inside Campus)",
+            participants: "N/A Participants",
+            image: "nature.png",
+            status: "completed"
+        },
+        {
+            id: 11,
+            title: "FIGMA CRAFT",
+            type: "Workshop",
+            description: "Figma is a powerful web-based design tool that helps you to create anything, website, application, a logo and much more",
+            date: "2023-12-09",
+            location: "Virtual",
+            participants: "100+ Participants",
+            image: "figmna1.jpg",
+            status: "completed"
+        },
+        {
+            id: 12,
+            title: "CodeScape(Taruguardians in collaboration with @GeeksforGeeks)",
+            type: "Workshop",
+            description: "put your skills to the test and compete against other talented coders",
+            date: "2023-08-17",
+            location: "Edusat Lab, 2nd floor",
+            participants: "150+ Participants",
+            image: "codescape.jpg",
+            status: "completed"
+        },
+        {
+            id: 13,
+            title: "Google Summer of Code",
+            type: "Talk",
+            description: "\"BRIDGING THE GAP\"\nTech Talk with Taru, Full guidance regarding GSoC and the plan to crack.",
+            date: "2023-07-30",
+            location: "Virtual",
+            participants: "140+ Participants",
+            image: "gsoc.jpg",
+            status: "completed"
+        },
+        {
+            id: 14,
+            title: "QUIZ-O-MANIA",
+            type: "Quiz",
+            description: "Team 𝙏𝙖𝙧𝙪𝙜𝙪𝙖𝙧𝙙𝙞𝙖𝙣𝙨 is proud to announce \"Quiz-o-mania\",",
+            date: "2023-05-15",
+            location: "Edusat Lab, 2nd floor, Mechanical Department",
+            participants: "180+ Participants",
+            image: "quiz3.jpg",
+            status: "completed"
+        },
+        {
+            id: 15,
+            title: "World Water Day",
+            type: "Sustainable Developemnt",
+            description: "TaruGuardians hosted a plantation drive on World Water Day occasion,",
+            date: "2023-03-23",
+            location: "Hit Haldia P4 Ground",
+            participants: "180+ Participants",
+            image: "23.jpg",
+            status: "completed"
+        },
+        {
+            id: 16,
+            title: "Online Workshop On Crypto Currency",
+            type: "Workshop",
+            description: "Team TaruGuardians are Hosted a free workshop on the latest financial trend \"Cryptocurrency Trading",
+            date: "2023-03-10",
+            location: "Virtual",
+            participants: "130+ Participants",
+            image: "crypto.jpg",
+            status: "completed"
+        },
+        {
+            id: 17,
+            title: "30 Days Coding Challenge(Taruguardians Collaboration With Arsh Goyal)",
+            type: "Coding Challenge",
+            description: "This is an initiative By TaruGuardians to improve a coding culture in our college",
+            date: "2023-01-03",
+            location: "Virtual",
+            participants: "200+ Participants",
+            image: "arsh.jpg",
+            status: "completed"
+        },
+        {
+            id: 18,
+            title: "Taruguardians Tree Plantation Drive",
+            type: "Sustainable Developemnt",
+            description: "We are planting a tree to teach ourselves to gather strength from our deepest roots",
+            date: "2022-06-11",
+            location: "Hit Haldia(inside Campus)",
+            participants: "All Taru members",
+            image: "tree3e.jpg",
+            status: "completed"
+        },
+        {
+            id: 19,
+            title: "Model Display By Taruguardians",
+            type: "Model Display",
+            description: "Model Display by Taruguardians, gear up, and get ready for the first offline event by The TaruGuardians",
+            date: "2022-03-22",
+            location: "MBA Seminar Hall (IT Department, 1st floor)",
+            participants: "110+ Participants",
+            image: "model5.jpg",
+            status: "completed"
+        },
+        {
+            id: 20,
+            title: "workshop on Open-source and GitHub(𝗩𝗶𝘀𝗵𝗮𝗹 𝗥𝗮𝗷𝗽𝘂𝘁, from 𝗡𝗦𝗨𝗧, 𝗗𝗲𝗹𝗵𝗶.)",
+            type: "Workshop",
+            description: "Top Performers will get the Annual Subscription of Scrimba as prizes",
+            date: "2021-6-28",
+            location: "Virtual",
+            participants: "95+ Participants",
+            image: "talk.jpg",
+            status: "completed"
+        },
+        {
+            id: 21,
+            title: "quiz on environment",
+            type: "Quiz",
+            description: "Let's unite and contribute a little to our environs. We will plant a tree for every 100 participation.",
+            date: "2021-06-1",
+            location: "Virtual",
+            participants: "50+ Participants",
+            image: "paryavaryan.jpg",
+            status: "completed"
+        },
+        {
+            id: 22,
+            title: "Taruguardians Tree Plantation Drive",
+            type: "Sustainable Developemnt",
+            description: "We are planting a tree to teach ourselves to gather strength from our deepest roots",
+            date: "2021-05-15",
+            location: "Hit Haldia(inside Campus)",
+            participants: "All Taru members",
+            image: "tre55.jpg",
+            status: "completed"
+        }
+    ];
+
+    function createSmallEventCard(event) {
+        return `
+                <div class="event-card bg-gradient-to-b from-[#f8fafc] to-[#f1f5f9] rounded-xl shadow-md overflow-hidden flex flex-col text-sm">
+                    <div class="h-32 w-full bg-black">
+                        <img src="${event.image}" alt="${event.title}" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-3 flex-1 flex flex-col justify-between">
+                        <span class="inline-block mb-2 px-3 py-1 rounded-full ${["Program", "Talk", "Competition"].includes(event.type) ? "bg-blue-600 text-white" : "bg-blue-900 text-blue-200"} text-xs font-bold uppercase">
+                            ${event.type}
+                        </span>
+                        <h3 class="text-lg font-semibold mb-1 truncate text-gray-900">${event.title}</h3>
+                        <p class="text-gray-700 text-xs mb-2 line-clamp-2">${event.description}</p>
+                        <div class="text-gray-500 text-xs space-y-0.5">
+                            <div class="flex items-center"><span class="mr-1">📅</span> ${event.date ? new Date(event.date).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : 'TBA'}</div>
+                            <div class="flex items-center"><span class="mr-1">📍</span> ${event.location}</div>
+                            <div class="flex items-center"><span class="mr-1">👥</span> ${event.participants}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+    }
+
+    function createEventCard(event) {
+        return `
+                <div class="event-card bg-gradient-to-b from-[#f8fafc] to-[#f1f5f9] rounded-2xl shadow-lg overflow-hidden flex flex-col">
+                    <div class="h-40 w-full bg-black">
+                        <img src="${event.image}" alt="${event.title}" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <span class="inline-block mb-1 px-2 py-0.5 rounded-full ${["Program", "Talk", "Competition"].includes(event.type) ? "bg-blue-600 text-white" : "bg-blue-900 text-blue-200"} text-[10px] font-bold uppercase">
+                            ${event.type}
+                        </span>
+                        <h2 class="text-xl font-bold mb-1 text-gray-900">${event.title}</h2>
+                        <p class="text-gray-700 mb-4">${event.description}</p>
+                        <div class="text-gray-500 text-sm space-y-1 mb-2">
+                            <div class="flex items-center"><span class="mr-2">📅</span> ${new Date(event.date).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+                            <div class="flex items-center"><span class="mr-2">📍</span> ${event.location}</div>
+                            <div class="flex items-center"><span class="mr-2">👥</span> ${event.participants}</div>
+                        </div>
+                        <a href="#" class="inline-block mt-2 text-blue-700 hover:text-blue-900" title="Event Link">
+                            <svg class="h-5 w-5 inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            `;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelectorAll('.navbar-links a, .mobile-menu a, .navbar-blog-btn');
+
+        hamburger.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+            hamburger.textContent = mobileMenu.classList.contains('active') ? '×' : '≡';
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (this.classList.contains('navbar-blog-btn')) {
+                    window.open('https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about', '_blank');
+                    return;
+                }
+                window.location.href = href;
+                mobileMenu.classList.remove('active');
+                hamburger.textContent = '≡';
+            });
+        });
+
+        // Populate event cards
+        const upcomingContainer = document.getElementById('upcoming-event');
+        const ongoingContainer = document.getElementById('ongoing-event');
+        const completedContainer = document.getElementById('completed-events');
+
+        upcomingContainer.innerHTML = '';
+        ongoingContainer.innerHTML = '';
+        completedContainer.innerHTML = '';
+
+        let hasOngoing = false;
+        events.forEach(event => {
+            if (event.status === 'upcoming') {
+                upcomingContainer.innerHTML += createSmallEventCard(event);
+            } else if (event.status === 'ongoing') {
+                ongoingContainer.innerHTML += createSmallEventCard(event);
+                hasOngoing = true;
+            } else if (event.status === 'completed') {
+                completedContainer.innerHTML += createEventCard(event);
+            }
+        });
+
+        if (!hasOngoing) {
+            ongoingContainer.innerHTML = `<div class="col-span-full text-center text-gray-400 py-8 text-lg">Not any ongoing event</div>`;
+        }
+    });
+</script>
+<footer class="bg-black text-white py-10">
+    <div class="flex flex-col items-center mb-10">
+        <img src="tarulogo.png" alt="TaruGuardians Logo" class="w-28 h-28 rounded-full object-cover mb-3 shadow-lg" />
+        <p class="font-bold text-lg">(Turn Passion Into Purpose)</p>
+    </div>
+    <div class="container mx-auto px-6 lg:px-20 grid grid-cols-1 md:grid-cols-4 gap-10 items-start text-center md:text-left">
+        <div>
+            <h2 class="text-2xl font-bold mb-3">TaruGuardians</h2>
+            <p class="font-[cursive] text-sm leading-relaxed">
+                𝔄𝔰 𝔱𝔯𝔢𝔢𝔰 𝔤𝔯𝔬𝔴 𝔴𝔦𝔱𝔥 𝔡𝔢𝔢𝔭 𝔯𝔬𝔬𝔱𝔰, 𝔴𝔢 𝔤𝔯𝔬𝔴 𝔴𝔦𝔱𝔥 𝔡𝔢𝔢𝔭 𝔱𝔢𝔠𝔥. 𝔉𝔯𝔬𝔪 𝔰𝔢𝔢𝔡𝔰 𝔬𝔣 𝔠𝔬𝔡𝔢 𝔱𝔬 𝔠𝔞𝔫𝔬𝔭𝔦𝔢𝔰 𝔬𝔣 𝔠𝔥𝔞𝔫𝔤𝔢 — 𝔟𝔲𝔦𝔩𝔡𝔦𝔫𝔤 𝔞 𝔤𝔯𝔢𝔢𝔫𝔢𝔯, 𝔰𝔪𝔞𝔯𝔱𝔢𝔯 𝔣𝔲𝔱𝔲𝔯𝔢.
+            </p>
+            <p class="mt-3 text-xs font-bold">(𝚁𝙾𝙾𝚃𝙴𝙳 𝙸𝙽 𝙽𝙰𝚃𝚄𝚁𝙴, 𝙳𝚁𝙸𝚅𝙴𝙽 𝙱𝚈 𝚃𝙴𝙲𝙷)</p>
+        </div>
+        <div class="flex justify-center md:justify-start">
+            <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-full transition"> Our Blog </a>
+        </div>
+        <div>
+            <h3 class="text-xl font-semibold mb-2">Contact</h3>
+            <p class="text-sm">TaruGuardians@gmail.com</p>
+        </div>
+        <div class="text-center md:text-left">
+            <h3 class="text-xl font-semibold mb-4">Follow Us</h3>
+            <div class="flex justify-center md:justify-start gap-4 mb-3">
+                <a href="#"><img src="instag.png" alt="Instagram" class="w-7" /></a>
+                <a href="#"><img src="linkden.png" alt="LinkedIn" class="w-7" /></a>
+                <a href="#"><img src="facebook.png" alt="Facebook" class="w-7" /></a>
+                <a href="#"><img src="youtube.webp" alt="YouTube" class="w-7" /></a>
+            </div>
+            <p class="italic text-sm font-[cursive]">
+                𝓢𝓽𝓪𝔂 𝓾𝓹𝓭𝓪𝓽𝓮𝓭 𝔀𝓲𝓽𝓱 𝓸𝓾𝓻 𝓵𝓪𝓽𝓮𝓼𝓽 𝓹𝓸𝓼𝓽𝓼, 𝓮𝓿𝓮𝓷𝓽𝓼, 𝓪𝓷𝓭 𝓦𝓸𝓻𝓴𝓼𝓱𝓸𝓹𝓼!
+            </p>
+        </div>
+    </div>
+    <hr class="my-6 border-gray-700">
+    <div class="text-center text-sm text-gray-400">
+        © 2025 TaruGuardians. All rights reserved.
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaruGuardians - TechVerse</title>
+  <!-- Futuristic Fonts for Immersive Feel -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS for Base Styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- GSAP for Advanced Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Three.js for 3D Elements -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+  <!-- Particles.js for Energy Cloud Effects -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <!-- AOS for On-Scroll Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <!-- Swiper for Sliders -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <!-- Preload key images for faster loading -->
+  <link rel="preload" as="image" href="circlelogotaru.png">
+  <link rel="preload" as="image" href="Event%201.png">
+  <link rel="preload" as="image" href="Event%202.png">
+  <link rel="preload" as="image" href="Event%203.png">
+  <link rel="preload" as="image" href="Event%204.png">
+  <link rel="preload" as="image" href="Event%205.png">
+  <link rel="preload" as="image" href="Event%206.png">
+  <link rel="preload" as="image" href="Event%207.png">
+  <link rel="preload" as="image" href="Event%208.png">
+  <link rel="preload" as="image" href="Event%209.png">
+  <link rel="preload" as="image" href="Event%2010.png">
+  <link rel="preload" as="image" href="durga7.png">
+  <link rel="preload" as="image" href="durga6.png">
+  <link rel="preload" as="image" href="durga5.png">
+  <link rel="preload" as="image" href="durga4.png">
+  <link rel="preload" as="image" href="cp2.jpg">
+  <link rel="preload" as="image" href="cp.jpg">
+  <link rel="preload" as="image" href="ios.jpg">
+  <link rel="preload" as="image" href="code.jpg">
+  <link rel="preload" as="image" href="gamedeveloper2.jpg">
+  <link rel="preload" as="image" href="cyber%20security.jpg">
+  <link rel="preload" as="image" href="new1president.png">
+  <link rel="preload" as="image" href="new2vicepresident.png">
+  <link rel="preload" as="image" href="treasurer.png">
+  <link rel="preload" as="image" href="techhead.png">
+  <link rel="preload" as="image" href="newjs.png">
+  <link rel="preload" as="image" href="adminstrative.png">
+  <link rel="preload" as="image" href="newjs2.png">
+  <link rel="preload" as="image" href="rohan%20kumar%20singh.jpg">
+  <link rel="preload" as="image" href="anand%20kumar%20jha.jpg">
+  <link rel="preload" as="image" href="utsav%20raj.png">
+  <link rel="preload" as="image" href="Gate.jpg">
+  <link rel="preload" as="image" href="FIFMAIMAGE.jpg">
+  <link rel="preload" as="image" href="instag.png">
+  <link rel="preload" as="image" href="linkden.png">
+  <link rel="preload" as="image" href="facebook.png">
+  <link rel="preload" as="image" href="youtube.webp">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: linear-gradient(to bottom, #000000, #1a1a1a); /* Deep void gradient */
+      color: #ffffff;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+      perspective: 2000px;
+      cursor: default;
+    }
+    :root {
+      --void-black: #000000;
+      --cosmic-violet: #6A1B9A;
+      --laser-teal: #00BFA5;
+      --molten-gold: #FFD700;
+      --holographic-shadow: rgba(106, 27, 154, 0.3);
+      --holographic-glow: rgba(0, 191, 165, 0.5);
+      --holographic-gradient: linear-gradient(135deg, #6A1B9A, #00BFA5);
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      color: var(--laser-teal);
+      text-shadow: 0 0 10px var(--holographic-glow);
+    }
+    p, a, li, span {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 400;
+      color: #cccccc;
+      line-height: 1.8;
+    }
+    a, button {
+      cursor: pointer;
+    }
+    a:hover, button:hover {
+      transition: all 0.3s ease;
+      filter: brightness(1.5);
+    }
+    @keyframes glow {
+      0% { box-shadow: 0 0 0 0 var(--holographic-glow); }
+      70% { box-shadow: 0 0 0 15px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+    @keyframes etherealPulse {
+      0% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.8; }
+    }
+    @keyframes latticeSpin {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.05) rotate(180deg); }
+      100% { transform: scale(1) rotate(360deg); }
+    }
+    .premium-btn {
+      background: var(--holographic-gradient);
+      color: #000;
+      padding: 15px 40px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px var(--holographic-shadow);
+      animation: glow 1.5s infinite;
+      border: 2px solid var(--laser-teal);
+      position: relative;
+    }
+    .premium-btn::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: var(--holographic-gradient);
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: -1;
+    }
+    .premium-btn:hover::before {
+      opacity: 0.3;
+    }
+    .premium-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 0 25px var(--holographic-glow);
+      animation: etherealPulse 0.3s ease-in-out;
+    }
+    .purple-btn {
+      background: linear-gradient(135deg, var(--cosmic-violet), var(--molten-gold));
+      color: #000;
+      padding: 15px 40px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px var(--holographic-shadow);
+      animation: glow 1.5s infinite;
+      border: 2px solid var(--molten-gold);
+    }
+    .purple-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 0 25px var(--holographic-glow);
+      animation: etherealPulse 0.3s ease-in-out;
+    }
+    .slot-btn {
+      background: rgba(106, 27, 154, 0.1);
+      border: 2px solid var(--cosmic-violet);
+      color: var(--cosmic-violet);
+      padding: 10px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px var(--holographic-shadow);
+    }
+    .slot-btn:hover {
+      background: rgba(106, 27, 154, 0.2);
+      box-shadow: 0 0 20px var(--holographic-glow);
+      transform: scale(1.05);
+    }
+    .modern-navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--laser-teal);
+      box-shadow: 0 2px 20px var(--holographic-shadow);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .navbar-container {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 30px;
+      flex-wrap: nowrap;
+    }
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      position: relative;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .logo-arrow {
+      font-size: clamp(28px, 6vw, 34px);
+      font-weight: bold;
+      color: var(--laser-teal);
+      margin: 0 8px;
+      text-shadow: 0 0 10px var(--holographic-glow);
+      animation: latticeSpin 3s infinite;
+    }
+    .navbar-logo img {
+      height: clamp(36px, 8vw, 42px);
+      margin: 0 10px;
+      filter: drop-shadow(0 0 10px var(--holographic-glow));
+      animation: glow 2s infinite;
+    }
+    .navbar-links a {
+      color: #cccccc;
+      text-decoration: none;
+      font-size: clamp(14px, 3.5vw, 16px);
+      font-weight: 500;
+      padding: 8px 20px;
+      border-radius: 8px;
+      transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+      white-space: nowrap;
+      border: 1px solid var(--laser-teal);
+    }
+    .navbar-links a.active, .navbar-links a:hover {
+      background: var(--holographic-gradient);
+      color: #000;
+      box-shadow: 0 0 15px var(--holographic-glow);
+    }
+    .taru-blog-btn {
+      background: var(--holographic-gradient);
+      color: #000 !important;
+      font-weight: 600;
+      font-size: clamp(16px, 4vw, 18px);
+      border-radius: 8px;
+      padding: 10px 30px;
+      border: 2px solid var(--laser-teal);
+      margin-left: clamp(15px, 3vw, 20px);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: background 0.2s, color 0.2s, box-shadow 0.3s;
+      box-shadow: 0 0 15px var(--holographic-shadow);
+      animation: glow 2s infinite;
+      white-space: nowrap;
+    }
+    .taru-blog-btn:hover {
+      background: linear-gradient(135deg, var(--molten-gold), var(--cosmic-violet));
+      box-shadow: 0 0 25px var(--holographic-glow);
+    }
+    .hamburger {
+      display: none;
+      font-size: clamp(24px, 6vw, 28px);
+      cursor: pointer;
+      color: var(--laser-teal);
+      padding: 8px;
+      text-shadow: 0 0 10px var(--holographic-glow);
+    }
+    .mobile-menu {
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 2px solid var(--laser-teal);
+    }
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: url('https://images.unsplash.com/photo-1534972195531-da82a0b2b58e?auto=format&fit=crop&w=1920&q=80') no-repeat center/cover; /* Holographic cosmos bg */
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #three-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      opacity: 0.7;
+    }
+    #particles-js {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+    }
+    .parallax-layer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      will-change: transform;
+      z-index: 4;
+    }
+    .layer-bg {
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1447433693256-edc8d8e1a924?auto=format&fit=crop&w=1920&q=80'); /* Energy cloud overlay */
+      transform: translateZ(-2px) scale(3);
+    }
+    .layer-mid {
+      background: linear-gradient(rgba(106, 27, 154, 0.1), transparent);
+      transform: translateZ(-1px) scale(2);
+    }
+    .layer-front {
+      background: linear-gradient(rgba(0, 191, 165, 0.1), transparent);
+      transform: translateZ(0);
+    }
+    .hero-content {
+      position: relative;
+      text-align: center;
+      z-index: 5;
+      max-width: 80%;
+      margin: 0 auto;
+      padding-top: 100px;
+    }
+    .hero-title {
+      font-size: clamp(48px, 10vw, 85px);
+      font-weight: 900;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+      animation: glow 1.5s infinite;
+      text-transform: uppercase;
+      position: relative;
+    }
+    .hero-title::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 200px; height: 200px;
+      border: 2px solid var(--laser-teal);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.3;
+      animation: latticeSpin 3s infinite;
+    }
+    .hero-subtitle {
+      font-size: clamp(14px, 3.5vw, 16px);
+      font-weight: 400;
+      color: #cccccc;
+      margin-bottom: 10px;
+      opacity: 0.9;
+      text-shadow: 0 0 5px var(--holographic-shadow);
+    }
+    .hero-slideshow {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      z-index: 6;
+      background: rgba(0, 0, 0, 0.9);
+      padding: 20px 0;
+      border-top: 2px solid var(--laser-teal);
+    }
+    .swiper.image-swiper {
+      max-width: 648px;
+      margin: 0 auto;
+    }
+    .swiper-slide img {
+      width: auto;
+      height: 192px;
+      border-radius: 10px;
+      object-fit: cover;
+      max-width: 100%;
+      border: 1px solid var(--laser-teal);
+      box-shadow: 0 0 10px var(--holographic-shadow);
+    }
+    .feature-card, .team-card, .event-card, .alumni-card, .instagram-card {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2px solid var(--laser-teal);
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px var(--holographic-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card:hover, .team-card:hover, .event-card:hover, .alumni-card:hover, .instagram-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 0 30px var(--holographic-glow);
+      background: rgba(0, 0, 0, 0.8);
+    }
+    .feature-card::before, .team-card::before, .event-card::before, .alumni-card::before, .instagram-card::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: var(--holographic-gradient);
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: -1;
+      border-radius: 12px;
+    }
+    .feature-card:hover::before, .team-card:hover::before, .event-card:hover::before, .alumni-card:hover::before, .instagram-card:hover::before {
+      opacity: 0.3;
+    }
+    .feature-image, .team-photo, .event-poster, .alumni-photo, .instagram-image {
+      width: auto;
+      height: 144px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border: 1px solid var(--laser-teal);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      max-width: 100%;
+      filter: drop-shadow(0 0 5px var(--holographic-shadow));
+    }
+    .feature-card:hover .feature-image, .team-card:hover .team-photo, .event-card:hover .event-poster, .alumni-card:hover .alumni-photo, .instagram-card:hover .instagram-image {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px var(--holographic-glow);
+    }
+    .premium-features, .premium-events, .premium-instagram, .premium-team, .premium-alumni {
+      padding: 120px 0;
+      background: linear-gradient(to bottom, #1a1a1a, #000000);
+    }
+    .section-title {
+      font-size: clamp(40px, 8vw, 54px);
+      text-align: center;
+      margin-bottom: 60px;
+      letter-spacing: 3px;
+      text-shadow: 0 0 10px var(--holographic-glow);
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px; left: 50%;
+      width: 100px;
+      height: 2px;
+      background: var(--holographic-gradient);
+      transform: translateX(-50%);
+    }
+    .footer {
+      background: var(--void-black);
+      padding: 40px 20px;
+      text-align: center;
+      color: #cccccc;
+      border-top: 2px solid var(--laser-teal);
+    }
+    .footer img {
+      filter: drop-shadow(0 0 10px var(--holographic-glow));
+    }
+    .footer .social-icons img {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .footer .social-icons img:hover {
+      transform: scale(1.2);
+      box-shadow: 0 0 15px var(--holographic-glow);
+    }
+    /* Holographic Overlay Removed */
+    /* Responsive Adjustments */
+    @media (max-width: 1024px) {
+      .navbar-container { padding: 10px 20px; }
+      .navbar-links { gap: 12px; }
+      .taru-blog-btn { padding: 8px 24px; font-size: clamp(14px, 3.5vw, 16px); }
+      .hero-title { font-size: clamp(40px, 8vw, 60px); }
+      .hero-slideshow { position: relative; padding: 15px 0; }
+      .swiper.image-swiper { max-width: 100%; }
+      .swiper-slide img { height: 192px; max-width: 90%; margin: 0 auto; }
+    }
+    @media (max-width: 768px) {
+      .navbar-center { display: none; }
+      .taru-blog-btn { display: none; }
+      .hamburger { display: block; }
+      .mobile-menu { top: 64px; }
+      .hero-title { font-size: clamp(36px, 7vw, 50px); }
+      .hero-subtitle { font-size: clamp(12px, 3vw, 14px); }
+      .hero-content { max-width: 90%; }
+      .hero-slideshow { padding: 10px 0; }
+      .feature-image, .team-photo, .event-poster, .alumni-photo, .instagram-image { height: 130px; max-width: 90%; margin: 0 auto 20px; }
+    }
+    @media (max-width: 480px) {
+      .navbar-logo span { font-size: clamp(16px, 4vw, 18px); }
+      .logo-arrow { font-size: clamp(24px, 5vw, 26px); }
+      .navbar-logo img { height: clamp(30px, 6vw, 34px); }
+      .hamburger { font-size: clamp(20px, 5vw, 24px); }
+      .mobile-menu a { font-size: clamp(14px, 3.5vw, 16px); padding: 10px 15px; }
+      .hero-title { font-size: clamp(32px, 6vw, 44px); }
+      .hero-subtitle { font-size: clamp(10px, 2.5vw, 12px); }
+      .feature-image, .team-photo, .event-poster, .alumni-photo, .instagram-image { height: 120px; max-width: 80%; }
+      .swiper-slide img { height: 192px; max-width: 80%; }
+    }
+    .universe-images {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 40px;
+    }
+    .universe-images img {
+      width: 30%;
+      border-radius: 10px;
+      box-shadow: 0 0 15px var(--holographic-glow);
+    }
+  </style>
+  <script>
+    // Check WebGL Support to Prevent Blue Screen
+    function checkWebGL() {
+      const canvas = document.createElement('canvas');
+      return !!window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
+    }
+    // Fallback if WebGL fails
+    if (!checkWebGL()) {
+      document.querySelector('.scene').style.background = 'url("https://images.unsplash.com/photo-1534972195531-da82a0b2b58e?auto=format&fit=crop&w=1920&q=80") no-repeat center/cover';
+      document.querySelector('#three-canvas').style.display = 'none';
+    }
+    // Initialize AOS
+    AOS.init({ duration: 1200, easing: 'ease-in-out', once: true });
+    // GSAP Parallax
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to('.layer-bg', { y: '20%', ease: 'none', scrollTrigger: { trigger: '.scene', scrub: true } });
+    gsap.to('.layer-mid', { y: '10%', ease: 'none', scrollTrigger: { trigger: '.scene', scrub: true } });
+    // Three.js: 3D Crystalline Structure
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('three-canvas'), alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    camera.position.z = 5;
+    const geometry = new THREE.DodecahedronGeometry(1, 0); // Crystalline shape
+    const material = new THREE.MeshStandardMaterial({ color: 0x00BFA5, emissive: 0x6A1B9A, emissiveIntensity: 0.5, metalness: 0.8 });
+    const crystal = new THREE.Mesh(geometry, material);
+    scene.add(crystal);
+    const ambientLight = new THREE.AmbientLight(0xaaaaaa, 0.5);
+    scene.add(ambientLight);
+    const pointLight = new THREE.PointLight(0xFFD700, 1, 100);
+    pointLight.position.set(5, 5, 5);
+    scene.add(pointLight);
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      crystal.rotation.x += 0.01;
+      crystal.rotation.y += 0.01;
+      renderer.render(scene, camera);
+    }
+    if (checkWebGL()) animate3D();
+    // Particles.js: Energy Cloud Effects
+    function initializeParticles() {
+      if (typeof particlesJS !== 'undefined') {
+        particlesJS('particles-js', {
+          particles: {
+            number: { value: 100, density: { enable: true, value_area: 800 } },
+            color: { value: ["#6A1B9A", "#00BFA5", "#FFD700"] }, /* Prompt colors */
+            shape: { type: ["circle", "image"], image: { src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="10" fill="%236A1B9A"/></svg>' } },
+            opacity: { value: 0.5, random: true },
+            size: { value: 5, random: true },
+            line_linked: { enable: false },
+            move: { enable: true, speed: 3, direction: "top", random: true, straight: false, out_mode: "out", attract: { enable: true, rotateX: 600, rotateY: 1200 } } /* Magnetic motion */
+          },
+          interactivity: {
+            detect_on: "canvas",
+            events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: true, mode: "push" }, resize: true },
+            modes: { repulse: { distance: 100 }, push: { particles_nb: 4 } }
+          },
+          retina_detect: true
+        });
+      } else {
+        console.warn('Particles.js not loaded');
+      }
+    }
+    // Entrance Animation: Crystal Emergence with Energy Clouds
+    window.addEventListener('load', () => {
+      initializeParticles();
+      initializeSwiper();
+      gsap.timeline()
+              .from('.navbar-logo', { y: -200, opacity: 0, duration: 1, ease: "power4.out" })
+              .from('.hero-title', { scale: 0.5, opacity: 0, duration: 1, ease: "power4.out", onStart: () => { particlesJS.load('hero', { particles: { number: { value: 50 }, color: { value: "#00BFA5" }, move: { speed: 10, direction: "top" } } }); } }, "-=0.5")
+              .from('.hero-subtitle', { y: 50, opacity: 0, stagger: 0.2, duration: 0.8, ease: "power2.out" })
+              .from('.premium-btn, .purple-btn, .slot-btn', { scale: 0, rotation: 360, opacity: 0, stagger: 0.1, duration: 0.6, ease: "back.out(1.7)" });
+    });
+    // Scroll Reveals: Portal Activation Style
+    const sections = [
+      { grid: ".instagram-grid", cards: ".instagram-card", image: ".instagram-image", content: ".instagram-content", title: "h3" },
+      { grid: ".events-grid", cards: ".event-card", image: ".event-poster", content: ".event-desc, .event-date", title: ".event-title" },
+      { grid: ".features-grid", cards: ".feature-card", image: ".feature-image", content: ".feature-desc", title: ".feature-title" },
+      { grid: ".team-grid", cards: ".team-card", image: ".team-photo", content: ".team-post", title: ".team-name" },
+      { grid: ".alumni-grid", cards: ".alumni-card", image: ".alumni-photo", content: ".alumni-company, .alumni-batch", title: ".alumni-name" }
+    ];
+    sections.forEach(section => {
+      gsap.from(section.cards, {
+        autoAlpha: 0,
+        y: 100,
+        scale: 0.8,
+        rotation: 45,
+        duration: 1,
+        stagger: 0.1,
+        ease: "power3.out",
+        scrollTrigger: { trigger: section.grid, start: "top 95%", toggleActions: "play none none reverse" },
+        onStart: () => {
+          particlesJS.load(section.grid.replace('.', ''), {
+            particles: { number: { value: 20 }, color: { value: "#00BFA5" }, shape: { type: "circle" }, move: { speed: 10, direction: "top" } },
+            interactivity: { enable: false }
+          });
+        }
+      });
+      gsap.from(`${section.cards} ${section.image}`, {
+        scale: 0.5,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "back.out(1.7)",
+        scrollTrigger: { trigger: section.grid, start: "top 95%" }
+      });
+      gsap.from(`${section.cards} ${section.content}, ${section.cards} ${section.title}`, {
+        autoAlpha: 0,
+        y: 50,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: "power2.out",
+        scrollTrigger: { trigger: section.grid, start: "top 95%" }
+      });
+    });
+    // Section Title Animation: Ethereal Emergence
+    gsap.utils.toArray(".section-title").forEach(title => {
+      const chars = title.textContent.split("");
+      title.innerHTML = chars.map(char => `<span class="title-char" style="display:inline-block;">${char === " " ? "&nbsp;" : char}</span>`).join("");
+      gsap.from(title.querySelectorAll(".title-char"), {
+        autoAlpha: 0,
+        y: 100,
+        rotation: 180,
+        duration: 0.8,
+        stagger: 0.02,
+        ease: "power4.out",
+        scrollTrigger: { trigger: title, start: "top bottom", toggleActions: "play none none reverse" }
+      });
+    });
+    // Swiper for Slideshow
+    function initializeSwiper() {
+      if (typeof Swiper !== 'undefined') {
+        new Swiper('.image-swiper', {
+          loop: true,
+          autoplay: { delay: 1000, disableOnInteraction: false },
+          slidesPerView: 1,
+          spaceBetween: 10,
+          effect: 'slide',
+          speed: 500
+        });
+      } else {
+        console.warn('Swiper not loaded');
+      }
+    }
+    // Hamburger Menu
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+      hamburger.textContent = mobileMenu.classList.contains('active') ? '×' : '≡';
+    });
+    // Resize Handler
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</head>
+<body>
+<!-- Navbar -->
+<header class="modern-navbar">
+  <div class="navbar-container">
+    <div class="navbar-logo">
+      <span class="logo-arrow">&lt;</span>
+      <img src="circlelogotaru.png" alt="TaruGuardians Logo" loading="eager" />
+      <span>TaruGuardians</span>
+      <span class="logo-arrow">&gt;</span>
+    </div>
+    <nav class="navbar-center">
+      <div class="navbar-links">
+        <a href="#hero" class="active">Home</a>
+        <a href="#instagram">Instagram Post</a>
+        <a href="#events">Events</a>
+        <a href="#features">Tech Roadmap</a>
+        <a href="#alumni">Alumni</a>
+      </div>
+    </nav>
+    <a class="taru-blog-btn" href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" target="_blank">Our Blog</a>
+    <div class="hamburger">≡</div>
+  </div>
+  <div class="mobile-menu">
+    <a href="#hero">Home</a>
+    <a href="#instagram">Our Instagram Post</a>
+    <a href="#events">Events</a>
+    <a href="#features">Tech Roadmap</a>
+    <a href="#alumni">Alumni</a>
+    <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" class="taru-blog-btn">Our Blog</a>
+  </div>
+</header>
+<!-- Hero Section -->
+<div class="scene" id="hero">
+  <canvas id="three-canvas"></canvas>
+  <div id="particles-js"></div>
+  <div class="parallax-layer layer-bg" data-speed="0.5"></div>
+  <div class="parallax-layer layer-mid" data-speed="0.3"></div>
+  <div class="parallax-layer layer-front" data-speed="0.1"></div>
+  <div class="hero-content" data-aos="fade-up" data-aos-duration="1500">
+    <h1 class="hero-title">TaruGuardians</h1>
+    <p class="hero-subtitle">Enter the Ultimate Tech Universe!</p>
+    <p class="hero-subtitle">Code, Create, Explore: Join the 95% Tech, 5% Non-Tech Evolution</p>
+    <p class="hero-subtitle">Register for Abhivyaki</p>
+    <a href="https://www.instagram.com/p/DOYJGOOEsWQ/" class="slot-btn block mb-8 mx-auto max-w-fit">View Details</a>
+    <a href="#" class="purple-btn mb-8">Join the Journey →</a>
+  </div>
+  <div class="universe-images">
+    <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=122122030514634550" alt="Digital Universe 1">
+    <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=122121454988930447" alt="Digital Universe 2">
+    <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=10229966945863870" alt="Digital Universe 3">
+  </div>
+  <div class="hero-slideshow">
+    <div class="swiper image-swiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="Event%201.png" alt="Image 1" loading="eager"></div>
+        <div class="swiper-slide"><img src="Event%202.png" alt="Image 2" loading="eager"></div>
+        <div class="swiper-slide"><img src="Event%203.png" alt="Image 3" loading="eager"></div>
+        <div class="swiper-slide"><img src="Event%204.png" alt="Image 4" loading="eager"></div>
+        <div class="swiper-slide"><img src="Event%205.png" alt="Image 5" loading="eager"></div>
+        <div class="swiper-slide"><img src="Event%206.png" alt="Image 6" loading="eager"></div>
+        <div class="swiper-slide"><img src="Event%207.png" alt="Image 7" loading="eager"></div>
+        <div class="swiper-slide"><img src="Event%208.png" alt="Image 8" loading="eager"></div>
+        <div class="swiper-slide"><img src="Event%209.png" alt="Image 9" loading="eager"></div>
+        <div class="swiper-slide"><img src="Event%2010.png" alt="Image 10" loading="eager"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-social" data-aos="fade-up" data-aos-delay="500">
+    <a href="#" class="fab fa-twitter"></a>
+    <a href="#" class="fab fa-linkedin"></a>
+    <a href="#" class="fab fa-github"></a>
+  </div>
+</div>
+<!-- Instagram Section -->
+<section class="premium-instagram" id="instagram">
+  <h2 class="section-title">Mission Updates</h2>
+  <div class="universe-images">
+    <img src="https://images.stockcake.com/public/a/1/c/a1ccfafa-2cdf-43f0-9eb2-3f85d5e0f31d_large/digital-cosmic-consciousness-stockcake.jpg" alt="Digital Universe 4">
+    <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=10161441433636720" alt="Digital Universe 5">
+    <img src="https://images.stockcake.com/public/2/4/5/2455e78a-56a4-48db-8d22-96b7010cdfee_small/digital-being-emerges-stockcake.jpg" alt="Digital Universe 6">
+  </div>
+  <div class="instagram-grid">
+    <a href="responsive instagram highlight.html" style="text-decoration:none; color:inherit;">
+      <div class="instagram-card">
+        <img src="durga7.png" alt="Instagram Post 1" class="instagram-image" loading="eager">
+        <p class="instagram-content">"From circuits to saplings - we explore for a better world."<br>🌍 Enter TaruGuardians and unlock your tech vision.</p>
+      </div>
+    </a>
+    <a href="responsive instagram highlight.html" style="text-decoration:none; color:inherit;">
+      <div class="instagram-card">
+        <img src="durga6.png" alt="Instagram Post 2" class="instagram-image" loading="eager">
+        <p class="instagram-content">"Aiming for the stars with unbreakable spirit" ✈️<br>Salute to the heroes of the Indian Air Force from Team TaruGuardians.</p>
+      </div>
+    </a>
+    <a href="responsive instagram highlight.html" style="text-decoration:none; color:inherit;">
+      <div class="instagram-card">
+        <img src="durga5.png" alt="Instagram Post 3" class="instagram-image" loading="eager">
+        <p class="instagram-content">धर्मो जयति नाधर्मः ✨<br>Team TaruGuardians wishes you a victorious Dussehra! ❤️</p>
+      </div>
+    </a>
+    <a href="responsive instagram highlight.html" style="text-decoration:none; color:inherit;">
+      <div class="instagram-card">
+        <img src="durga4.png" alt="Instagram Post 4" class="instagram-image" loading="eager">
+        <p class="instagram-content">"Truth and non-violence are our guides" 🙏🏻<br>Happy Gandhi Jayanti from Team TaruGuardians! Follow the path of peace. ✨</p>
+      </div>
+    </a>
+  </div>
+</section>
+<div class="premium-divider"></div>
+<!-- Events Section -->
+<section class="premium-events" id="events">
+  <h2 class="section-title">Event Horizons</h2>
+  <div class="universe-images">
+    <img src="https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3735551840282123722" alt="Digital Universe 7">
+    <img src="https://cdn.mos.cms.futurecdn.net/FA9fTmpidBiK3HRPRuMGNn.png" alt="Digital Universe 8">
+    <img src="https://www.thebrighterside.news/uploads/2024/04/95ac29_cdc3ead2eb664aefbee0464b97466caamv2.webp?format=webp&optimize=high&precrop=1%3A1%2Csmart" alt="Digital Universe 9">
+  </div>
+  <div class="events-grid">
+    <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+      <div class="event-card">
+        <img src="Event%202.png" alt="Abhivyakti 2025" class="event-poster" loading="eager">
+        <h3 class="event-title">Abhivyakti 2025</h3>
+        <p class="event-desc">Join the ultimate non-tech exploration: communication and creation!</p>
+        <p class="event-date">Date: September 13, 2025</p>
+      </div>
+    </a>
+    <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+      <div class="event-card">
+        <img src="Event%201.png" alt="Workshop" class="event-poster" loading="eager">
+        <h3 class="event-title">Python Bootcamp</h3>
+        <p class="event-desc">Unlock your coding potential with our Python journey!</p>
+        <p class="event-date">Date: August 17, 2025</p>
+      </div>
+    </a>
+    <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+      <div class="event-card">
+        <img src="Gate.jpg" alt="GATE & Placement Talk" class="event-poster" loading="eager">
+        <h3 class="event-title">GATE & Placement Insight</h3>
+        <p class="event-desc">Navigate GATE & placements with Chandan Jha (AVP, GFG).</p>
+        <p class="event-date">Date: March 23, 2025</p>
+      </div>
+    </a>
+    <a href="responsive%20event%20page.html" style="text-decoration:none; color:inherit;">
+      <div class="event-card">
+        <img src="FIFMAIMAGE.jpg" alt="Figma Workshop" class="event-poster" loading="eager">
+        <h3 class="event-title">FIGMA CRAFT 2.0</h3>
+        <p class="event-desc">Design, collaborate, innovate with TaruGuardians.</p>
+        <p class="event-date">Date: March 1st & 2nd, 2025</p>
+      </div>
+    </a>
+  </div>
+</section>
+<div class="premium-divider"></div>
+<!-- Features Section -->
+<section class="premium-features" id="features">
+  <h2 class="section-title">Tech Pathways</h2>
+  <div class="universe-images">
+    <img src="https://cdn.mos.cms.futurecdn.net/S9PXw2NWR6cBepAGbqRGXn-2543-75.png" alt="Digital Universe 10">
+    <img src="https://i.ytimg.com/vi/-bth5BNF5WY/maxresdefault.jpg" alt="Digital Universe 11">
+    <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=10161365857271352" alt="Digital Universe 12">
+  </div>
+  <div class="features-grid">
+    <a href="responsive roadmap 12.html" style="text-decoration:none; color:inherit;">
+      <div class="feature-card">
+        <img src="cp2.jpg" alt="DSA Image" class="feature-image" loading="eager">
+        <h3 class="feature-title">Competitive Programming</h3>
+        <p class="feature-desc">Equip yourself with TaruGuardians' CP pathway.</p>
+      </div>
+    </a>
+    <a href="responsive roadmap 12.html" style="text-decoration:none; color:inherit;">
+      <div class="feature-card">
+        <img src="cp.jpg" alt="Web Dev Image" class="feature-image" loading="eager">
+        <h3 class="feature-title">Web Development</h3>
+        <p class="feature-desc">Master tech placements with our Web Dev guide.</p>
+      </div>
+    </a>
+    <a href="responsive roadmap 12.html" style="text-decoration:none; color:inherit;">
+      <div class="feature-card">
+        <img src="ios.jpg" alt="iOS Image" class="feature-image" loading="eager">
+        <h3 class="feature-title">iOS Development</h3>
+        <p class="feature-desc">Excel in iOS with TaruGuardians' elite pathway.</p>
+      </div>
+    </a>
+    <a href="responsive roadmap 12.html" style="text-decoration:none; color:inherit;">
+      <div class="feature-card">
+        <img src="code.jpg" alt="Blockchain Image" class="feature-image" loading="eager">
+        <h3 class="feature-title">Blockchain Development</h3>
+        <p class="feature-desc">Forge your path in blockchain with our strategy.</p>
+      </div>
+    </a>
+    <a href="responsive roadmap 12.html" style="text-decoration:none; color:inherit;">
+      <div class="feature-card">
+        <img src="gamedeveloper2.jpg" alt="Game Dev Image" class="feature-image" loading="eager">
+        <h3 class="feature-title">Game Development</h3>
+        <p class="feature-desc">Craft epic games with TaruGuardians' pathway.</p>
+      </div>
+    </a>
+    <a href="responsive roadmap 12.html" style="text-decoration:none; color:inherit;">
+      <div class="feature-card">
+        <img src="cyber%20security.jpg" alt="Cybersecurity Image" class="feature-image" loading="eager">
+        <h3 class="feature-title">Cybersecurity</h3>
+        <p class="feature-desc">Secure the future with our cybersecurity insights.</p>
+      </div>
+    </a>
+  </div>
+</section>
+<div class="premium-divider"></div>
+<!-- Team Section -->
+<section class="premium-team" id="team">
+  <h2 class="section-title">Core Architects</h2>
+  <div class="universe-images">
+    <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=768247039290355" alt="Digital Universe 13">
+    <img src="https://cdn.mos.cms.futurecdn.net/C49xAmUn3cKnp45BgKv7Cn.png" alt="Digital Universe 14">
+    <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=8860474620687949" alt="Digital Universe 15">
+  </div>
+  <div class="team-grid">
+    <a href="resposnsivealumnipage24.html" style="text-decoration:none; color:inherit;">
+      <div class="team-card">
+        <img src="new1president.png" alt="Prakash Kumar" class="team-photo" loading="eager">
+        <h3 class="team-name">Prakash Kumar</h3>
+        <p class="team-post">Visionary</p>
+      </div>
+    </a>
+    <a href="resposnsivealumnipage24.html" style="text-decoration:none; color:inherit;">
+      <div class="team-card">
+        <img src="new2vicepresident.png" alt="Mukul Anand" class="team-photo" loading="eager">
+        <h3 class="team-name">Mukul Anand</h3>
+        <p class="team-post">Co-Visionary</p>
+      </div>
+    </a>
+    <a href="resposnsivealumnipage24.html" style="text-decoration:none; color:inherit;">
+      <div class="team-card">
+        <img src="treasurer.png" alt="Pushkar Aditya" class="team-photo" loading="eager">
+        <h3 class="team-name">Pushkar Aditya</h3>
+        <p class="team-post">Resource Architect</p>
+      </div>
+    </a>
+    <a href="resposnsivealumnipage24.html" style="text-decoration:none; color:inherit;">
+      <div class="team-card">
+        <img src="techhead.png" alt="Aashish Kishore" class="team-photo" loading="eager">
+        <h3 class="team-name">Aashish Kishore</h3>
+        <p class="team-post">Tech Architect</p>
+      </div>
+    </a>
+    <a href="resposnsivealumnipage24.html" style="text-decoration:none; color:inherit;">
+      <div class="team-card">
+        <img src="newjs.png" alt="Akshat Thakur" class="team-photo" loading="eager">
+        <h3 class="team-name">Akshat Thakur</h3>
+        <p class="team-post">Resource Architect</p>
+      </div>
+    </a>
+    <a href="resposnsivealumnipage24.html" style="text-decoration:none; color:inherit;">
+      <div class="team-card">
+        <img src="adminstrative.png" alt="Ritik Kumar" class="team-photo" loading="eager">
+        <h3 class="team-name">Ritik Kumar</h3>
+        <p class="team-post">Ops Architect</p>
+      </div>
+    </a>
+    <a href="resposnsivealumnipage24.html" style="text-decoration:none; color:inherit;">
+      <div class="team-card">
+        <img src="newjs2.png" alt="Kriti Divyansha" class="team-photo" loading="eager">
+        <h3 class="team-name">Kriti Divyansha</h3>
+        <p class="team-post">Joint Ops</p>
+      </div>
+    </a>
+  </div>
+</section>
+<div class="premium-divider"></div>
+<!-- Alumni Section -->
+<section class="premium-alumni" id="alumni">
+  <h2 class="section-title">Eternal Pioneers</h2>
+  <div class="universe-images">
+    <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=122121454988930447" alt="Digital Universe 16">
+    <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=10115754269125288" alt="Digital Universe 17">
+    <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=10172122951720453" alt="Digital Universe 18">
+  </div>
+  <div class="alumni-grid">
+    <a href="resposnsivealumnipage24.html" target="_blank" style="text-decoration:none; color:inherit;">
+      <div class="alumni-card">
+        <img src="rohan%20kumar%20singh.jpg" alt="Rohan Kumar Singh" class="alumni-photo" loading="eager">
+        <h3 class="alumni-name">Rohan Kumar Singh</h3>
+        <p class="alumni-company">Former Visionary</p>
+        <p class="alumni-batch">Batch of 2025</p>
+      </div>
+    </a>
+    <a href="resposnsivealumnipage24.html" target="_blank" style="text-decoration:none; color:inherit;">
+      <div class="alumni-card">
+        <img src="anand%20kumar%20jha.jpg" alt="Anand Kumar Jha" class="alumni-photo" loading="eager">
+        <h3 class="alumni-name">Anand Kumar Jha</h3>
+        <p class="alumni-company">Former Co-Visionary</p>
+        <p class="alumni-batch">Batch of 2025</p>
+      </div>
+    </a>
+    <a href="resposnsivealumnipage24.html" target="_blank" style="text-decoration:none; color:inherit;">
+      <div class="alumni-card">
+        <img src="utsav%20raj.png" alt="Utsav Raj" class="alumni-photo" loading="eager">
+        <h3 class="alumni-name">Utsav Raj</h3>
+        <p class="alumni-company">Former PR Architect</p>
+        <p class="alumni-batch">Batch of 2025</p>
+      </div>
+    </a>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-logo-container">
+    <img src="circlelogotaru.png" alt="TaruGuardians Logo" loading="eager" />
+    <h3>Unlock, Evolve, Transcend</h3>
+  </div>
+  <div class="footer-columns">
+    <div class="footer-column">
+      <h2>TaruGuardians</h2>
+      <p>Enter the tech universe and shape your legacy. Code, create, and explore with us.</p>
+      <p>(ROOTED IN CODE, BUILT FOR INFINITY)</p>
+    </div>
+    <div class="footer-column">
+      <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" class="blog-button">Vision Log</a>
+    </div>
+    <div class="footer-column">
+      <h3>Contact</h3>
+      <p>Taru.Guardians@gmail.com</p>
+    </div>
+    <div class="footer-column">
+      <h3>Join the Collective</h3>
+      <div class="social-icons">
+        <a href="#"><img src="instag.png" alt="Instagram" loading="eager" /></a>
+        <a href="#"><img src="linkden.png" alt="LinkedIn" loading="eager" /></a>
+        <a href="#"><img src="facebook.png" alt="Facebook" loading="eager" /></a>
+        <a href="#"><img src="youtube.webp" alt="YouTube" loading="eager" /></a>
+      </div>
+      <em>Stay connected for vision updates and events</em>
+    </div>
+  </div>
+  <small>© 2025 TaruGuardians. All rights reserved.</small>
+</footer>
+</body>
+</html>
