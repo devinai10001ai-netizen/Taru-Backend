@@ -2152,9 +2152,27 @@
         }
 
         // === Google Login ===
-        const GOOGLE_CLIENT_ID = '1051498095574-7dqk7t1tum4jsuaeor427ak9aviccihm.apps.googleusercontent.com';
+        let GOOGLE_CLIENT_ID = '';
+
+        // Load Google Client ID from backend to ensure frontend and backend stay in sync
+        (async function loadGoogleClientId() {
+            try {
+                const res = await fetch(API_BASE + '/config');
+                const data = await res.json();
+                if (data.success && data.googleClientId) {
+                    GOOGLE_CLIENT_ID = data.googleClientId;
+                }
+            } catch (e) {
+                console.error('Failed to load config:', e);
+            }
+        })();
 
         function handleGoogleLogin() {
+            if (!GOOGLE_CLIENT_ID) {
+                showNotification('Google Sign-In is not configured. Please try again later.', 'error');
+                return;
+            }
+
             if (typeof google === 'undefined' || !google.accounts) {
                 showNotification('Google Sign-In is loading. Please try again.', 'error');
                 return;
@@ -2220,24 +2238,13 @@
             }
 
             try {
-                // Get user info from Google using the access token
-                const userInfoRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-                    headers: { 'Authorization': 'Bearer ' + tokenResponse.access_token }
-                });
-                const userInfo = await userInfoRes.json();
-
-                // Send to our backend
+                // Send the access token to our backend — the backend handles
+                // audience verification and user info retrieval server-side
                 const res = await fetch(API_BASE + '/auth/google', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        credential: tokenResponse.access_token,
-                        googleUser: {
-                            googleId: userInfo.sub,
-                            email: userInfo.email,
-                            name: userInfo.name,
-                            profilePicture: userInfo.picture
-                        }
+                        credential: tokenResponse.access_token
                     })
                 });
 

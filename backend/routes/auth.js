@@ -134,7 +134,7 @@ router.post('/login', async (req, res) => {
 // POST /api/auth/google
 router.post('/google', async (req, res) => {
     try {
-        const { credential, googleUser: directGoogleUser } = req.body;
+        const { credential } = req.body;
 
         if (!credential) {
             return res.status(400).json({
@@ -145,28 +145,49 @@ router.post('/google', async (req, res) => {
 
         let googleUser;
 
-        if (directGoogleUser && directGoogleUser.email && directGoogleUser.googleId) {
-            // Access token flow: verify the token with Google before trusting user data
+        // Auto-detect token type: JWTs (ID tokens) contain dots, access tokens are opaque
+        const isIdToken = credential.includes('.');
+
+        if (isIdToken) {
+            // ID token flow (One Tap): verify with google-auth-library (checks audience)
+            googleUser = await verifyGoogleToken(credential);
+        } else {
+            // Access token flow: verify token with Google and check audience
             try {
+                // First, verify the access token's audience matches our client ID
                 const tokenInfoRes = await fetch(
-                    `https://www.googleapis.com/oauth2/v3/userinfo`,
-                    { headers: { 'Authorization': `Bearer ${credential}` } }
+                    `https://oauth2.googleapis.com/tokeninfo?access_token=${encodeURIComponent(credential)}`
                 );
                 const tokenInfo = await tokenInfoRes.json();
 
-                if (!tokenInfo.email || tokenInfo.email !== directGoogleUser.email) {
+                if (!tokenInfo.aud || tokenInfo.aud !== process.env.GOOGLE_CLIENT_ID) {
+                    console.error('Access token audience mismatch:', tokenInfo.aud, '!==', process.env.GOOGLE_CLIENT_ID);
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Google token verification failed: audience mismatch'
+                    });
+                }
+
+                // Then, get the user's profile info using the verified access token
+                const userInfoRes = await fetch(
+                    `https://www.googleapis.com/oauth2/v3/userinfo`,
+                    { headers: { 'Authorization': `Bearer ${credential}` } }
+                );
+                const userInfo = await userInfoRes.json();
+
+                if (!userInfo.email) {
                     return res.status(401).json({
                         success: false,
                         message: 'Google token verification failed'
                     });
                 }
 
-                // Use verified data from Google, not client-supplied data
+                // Use only Google-verified data
                 googleUser = {
-                    googleId: tokenInfo.sub,
-                    email: tokenInfo.email,
-                    name: tokenInfo.name,
-                    profilePicture: tokenInfo.picture
+                    googleId: userInfo.sub,
+                    email: userInfo.email,
+                    name: userInfo.name,
+                    profilePicture: userInfo.picture
                 };
             } catch (verifyError) {
                 console.error('Google access token verification failed:', verifyError.message);
@@ -175,9 +196,6 @@ router.post('/google', async (req, res) => {
                     message: 'Google token verification failed'
                 });
             }
-        } else {
-            // ID token flow (One Tap): verify with google-auth-library
-            googleUser = await verifyGoogleToken(credential);
         }
 
         if (!googleUser) {
