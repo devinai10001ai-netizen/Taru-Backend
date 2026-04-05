@@ -134,7 +134,7 @@ router.post('/login', async (req, res) => {
 // POST /api/auth/google
 router.post('/google', async (req, res) => {
     try {
-        const { credential } = req.body;
+        const { credential, googleUser: directGoogleUser } = req.body;
 
         if (!credential) {
             return res.status(400).json({
@@ -143,7 +143,43 @@ router.post('/google', async (req, res) => {
             });
         }
 
-        const googleUser = await verifyGoogleToken(credential);
+        let googleUser;
+
+        if (directGoogleUser && directGoogleUser.email && directGoogleUser.googleId) {
+            // Access token flow: verify the token with Google before trusting user data
+            try {
+                const tokenInfoRes = await fetch(
+                    `https://www.googleapis.com/oauth2/v3/userinfo`,
+                    { headers: { 'Authorization': `Bearer ${credential}` } }
+                );
+                const tokenInfo = await tokenInfoRes.json();
+
+                if (!tokenInfo.email || tokenInfo.email !== directGoogleUser.email) {
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Google token verification failed'
+                    });
+                }
+
+                // Use verified data from Google, not client-supplied data
+                googleUser = {
+                    googleId: tokenInfo.sub,
+                    email: tokenInfo.email,
+                    name: tokenInfo.name,
+                    profilePicture: tokenInfo.picture
+                };
+            } catch (verifyError) {
+                console.error('Google access token verification failed:', verifyError.message);
+                return res.status(401).json({
+                    success: false,
+                    message: 'Google token verification failed'
+                });
+            }
+        } else {
+            // ID token flow (One Tap): verify with google-auth-library
+            googleUser = await verifyGoogleToken(credential);
+        }
+
         if (!googleUser) {
             return res.status(401).json({
                 success: false,
