@@ -134,7 +134,7 @@ router.post('/login', async (req, res) => {
 // POST /api/auth/google
 router.post('/google', async (req, res) => {
     try {
-        const { credential, googleUser: directGoogleUser } = req.body;
+        const { credential } = req.body;
 
         if (!credential) {
             return res.status(400).json({
