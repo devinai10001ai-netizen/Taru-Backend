@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaruGuardians - Login & Signup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600;700;800&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        /* ============================================================
+           LEGENDARY AUTH SCREEN - ULTRA PREMIUM PRO MAX
+           TaruGuardians Authentication System
+           2000+ Lines of Pure Animation Magic
+           ============================================================ */
+
+        /* === CSS RESET & BASE === */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00f0ff;
+            --primary-dark: #00b4d8;
+            --primary-glow: rgba(0, 240, 255, 0.6);
+            --secondary: #7b2ff7;
+            --secondary-glow: rgba(123, 47, 247, 0.5);
+            --accent: #ff2d75;
+            --accent-glow: rgba(255, 45, 117, 0.5);
+            --gold: #ffd700;
+            --gold-glow: rgba(255, 215, 0, 0.5);
+            --bg-dark: #020014;
+            --bg-card: rgba(10, 10, 40, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.4);
+            --input-bg: rgba(255, 255, 255, 0.04);
+            --input-border: rgba(255, 255, 255, 0.1);
+            --input-focus: var(--primary);
+            --success: #00ff88;
+            --error: #ff4444;
+            --warning: #ffaa00;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Inter', 'Exo 2', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+        }
+
+        /* === MAIN CONTAINER === */
+        .auth-universe {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* === THREE.JS CANVAS === */
+        #three-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* === PARTICLE NEBULA OVERLAY === */
+        .nebula-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(123, 47, 247, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(255, 45, 117, 0.08) 0%, transparent 50%);
+        }
+
+        /* === FLOATING GEOMETRY PARTICLES === */
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .geo-particle {
+            position: absolute;
+            opacity: 0;
+            animation: floatParticle linear infinite;
+        }
+
+        .geo-particle.circle {
+            border-radius: 50%;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow), inset 0 0 10px var(--primary-glow);
+        }
+
+        .geo-particle.triangle {
+            width: 0 !important;
+            height: 0 !important;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 14px solid var(--secondary);
+            filter: drop-shadow(0 0 6px var(--secondary-glow));
+        }
+
+        .geo-particle.diamond {
+            transform: rotate(45deg);
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        .geo-particle.hexagon {
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0.3;
+        }
+
+        .geo-particle.ring {
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 15px var(--gold-glow);
+            animation-timing-function: ease-in-out;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(110vh) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+                transform: translateY(90vh) rotate(36deg) scale(1);
+            }
+            90% {
+                opacity: 0.6;
+                transform: translateY(-10vh) rotate(324deg) scale(1);
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* === CYBER GRID BACKGROUND === */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            perspective: 600px;
+            overflow: hidden;
+        }
+
+        .cyber-grid-plane {
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 120%;
+            height: 100%;
+            background:
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: rotateX(60deg);
+            animation: gridScroll 20s linear infinite;
+        }
+
+        @keyframes gridScroll {
+            0% { background-position: 0 0; }
+            100% { background-position: 60px 60px; }
+        }
+
+        /* === SCANNER LINE === */
+        .scanner-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), var(--primary), transparent);
+            z-index: 3;
+            animation: scanDown 8s linear infinite;
+            box-shadow: 0 0 20px var(--primary-glow), 0 0 60px var(--primary-glow);
+        }
+
+        @keyframes scanDown {
+            0% { top: -2px; opacity: 0; }
+            5% { opacity: 1; }
+            95% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* === CORNER DECORATIONS === */
+        .corner-decor {
+            position: fixed;
+            width: 80px;
+            height: 80px;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .corner-decor::before, .corner-decor::after {
+            content: '';
+            position: absolute;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .corner-decor.top-left { top: 20px; left: 20px; }
+        .corner-decor.top-left::before { width: 30px; height: 2px; top: 0; left: 0; }
+        .corner-decor.top-left::after { width: 2px; height: 30px; top: 0; left: 0; }
+
+        .corner-decor.top-right { top: 20px; right: 20px; }
+        .corner-decor.top-right::before { width: 30px; height: 2px; top: 0; right: 0; }
+        .corner-decor.top-right::after { width: 2px; height: 30px; top: 0; right: 0; }
+
+        .corner-decor.bottom-left { bottom: 20px; left: 20px; }
+        .corner-decor.bottom-left::before { width: 30px; height: 2px; bottom: 0; left: 0; }
+        .corner-decor.bottom-left::after { width: 2px; height: 30px; bottom: 0; left: 0; }
+
+        .corner-decor.bottom-right { bottom: 20px; right: 20px; }
+        .corner-decor.bottom-right::before { width: 30px; height: 2px; bottom: 0; right: 0; }
+        .corner-decor.bottom-right::after { width: 2px; height: 30px; bottom: 0; right: 0; }
+
+        /* === HUD ELEMENTS === */
+        .hud-element {
+            position: fixed;
+            z-index: 4;
+            pointer-events: none;
+            font-family: 'Orbitron', monospace;
+            font-size: 10px;
+            color: var(--primary);
+            opacity: 0.4;
+            letter-spacing: 2px;
+        }
+
+        .hud-top-left {
+            top: 30px;
+            left: 60px;
+            animation: hudFlicker 4s ease-in-out infinite;
+        }
+
+        .hud-top-right {
+            top: 30px;
+            right: 60px;
+            text-align: right;
+            animation: hudFlicker 4s ease-in-out infinite 1s;
+        }
+
+        .hud-bottom-left {
+            bottom: 30px;
+            left: 60px;
+            animation: hudFlicker 4s ease-in-out infinite 2s;
+        }
+
+        .hud-bottom-right {
+            bottom: 30px;
+            right: 60px;
+            text-align: right;
+            animation: hudFlicker 4s ease-in-out infinite 3s;
+        }
+
+        @keyframes hudFlicker {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.7; }
+            52% { opacity: 0.2; }
+            54% { opacity: 0.7; }
+        }
+
+        /* === MAIN AUTH CARD === */
+        .auth-card-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 480px;
+            max-width: 95vw;
+            perspective: 2000px;
+        }
+
+        .auth-card {
+            position: relative;
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 48px 40px;
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow:
+                0 0 40px rgba(0, 240, 255, 0.05),
+                0 0 80px rgba(123, 47, 247, 0.03),
+                0 25px 60px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            animation: cardEntrance 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            opacity: 0;
+        }
+
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(60px) rotateX(10deg) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotateX(0) scale(1);
+            }
+        }
+
+        /* === CARD GLOW BORDER === */
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 26px;
+            background: linear-gradient(45deg,
+                var(--primary), var(--secondary),
+                var(--accent), var(--gold),
+                var(--primary), var(--secondary));
+            background-size: 400% 400%;
+            z-index: -1;
+            animation: borderGlow 8s ease infinite;
+            opacity: 0.5;
+            filter: blur(3px);
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 0%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+        }
+
+        /* === CARD HOLOGRAPHIC SHIMMER === */
+        .auth-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.03),
+                rgba(255, 255, 255, 0.06),
+                rgba(255, 255, 255, 0.03),
+                transparent
+            );
+            transform: skewX(-20deg);
+            animation: holoShimmer 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes holoShimmer {
+            0% { left: -150%; }
+            50% { left: 150%; }
+            100% { left: 150%; }
+        }
+
+        /* === LOGO SECTION === */
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .auth-logo-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 16px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-logo-icon img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 20px var(--primary-glow);
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+
+        .auth-logo-icon .logo-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: var(--primary);
+            border-right-color: var(--secondary);
+            animation: logoSpin 4s linear infinite;
+        }
+
+        .auth-logo-icon .logo-ring:nth-child(2) {
+            width: 90%;
+            height: 90%;
+            top: 5%;
+            left: 5%;
+            border-top-color: var(--accent);
+            border-left-color: var(--gold);
+            animation-direction: reverse;
+            animation-duration: 3s;
+        }
+
+        @keyframes logoSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { box-shadow: 0 0 20px var(--primary-glow); }
+            50% { box-shadow: 0 0 40px var(--primary-glow), 0 0 60px var(--secondary-glow); }
+        }
+
+        .auth-logo h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--gold), var(--primary));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textShimmer 4s ease-in-out infinite;
+            text-transform: uppercase;
+        }
+
+        @keyframes textShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .auth-logo .subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 13px;
+            color: var(--text-muted);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        /* === TAB SWITCHER === */
+        .auth-tabs {
+            display: flex;
+            position: relative;
+            background: var(--input-bg);
+            border-radius: 16px;
+            padding: 4px;
+            margin-bottom: 32px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px 0;
+            text-align: center;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.4s ease;
+            position: relative;
+            z-index: 2;
+            border: none;
+            background: none;
+            outline: none;
+        }
+
+        .auth-tab.active {
+            color: var(--text-primary);
+        }
+
+        .tab-indicator {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            height: calc(100% - 8px);
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(123, 47, 247, 0.15));
+            border-radius: 12px;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+        }
+
+        .tab-indicator.signup {
+            transform: translateX(100%);
+        }
+
+        /* === FORM CONTAINER === */
+        .forms-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-form {
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .auth-form.hidden {
+            display: none;
+        }
+
+        .auth-form.slide-out-left {
+            transform: translateX(-120%);
+            opacity: 0;
+            position: absolute;
+            top: 0;
+            width: 100%;
+        }
+
+        .auth-form.slide-in-right {
+            animation: slideInRight 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        .auth-form.slide-out-right {
+            transform: translateX(120%);
+            opacity: 0;
+            position: absolute;
+            top: 0;
+            width: 100%;
+        }
+
+        .auth-form.slide-in-left {
+            animation: slideInLeft 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        @keyframes slideInRight {
+            0% { transform: translateX(120%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            0% { transform: translateX(-120%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        /* === INPUT GROUPS === */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+            animation: inputAppear 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .input-group:nth-child(1) { animation-delay: 0.1s; }
+        .input-group:nth-child(2) { animation-delay: 0.2s; }
+        .input-group:nth-child(3) { animation-delay: 0.3s; }
+        .input-group:nth-child(4) { animation-delay: 0.4s; }
+        .input-group:nth-child(5) { animation-delay: 0.5s; }
+        .input-group:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes inputAppear {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 16px;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 16px 16px 48px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            outline: none;
+            position: relative;
+        }
+
+        .input-group input::placeholder {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .input-group input:focus {
+            border-color: var(--input-focus);
+            background: rgba(0, 240, 255, 0.03);
+            box-shadow:
+                0 0 0 3px rgba(0, 240, 255, 0.1),
+                0 0 20px rgba(0, 240, 255, 0.05),
+                inset 0 0 20px rgba(0, 240, 255, 0.02);
+        }
+
+        .input-group input:focus ~ .input-icon {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary-glow);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* === INPUT GLOW LINE === */
+        .input-glow {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            border-radius: 2px;
+            transform: translateX(-50%);
+        }
+
+        .input-group input:focus ~ .input-glow {
+            width: 100%;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        /* === PASSWORD TOGGLE === */
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px;
+            transition: color 0.3s;
+            z-index: 2;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary);
+        }
+
+        /* === PASSWORD STRENGTH METER === */
+        .password-strength {
+            margin-top: 8px;
+            margin-bottom: 4px;
+        }
+
+        .strength-bar-container {
+            width: 100%;
+            height: 4px;
+            background: var(--input-bg);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .strength-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .strength-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: strengthShine 2s linear infinite;
+        }
+
+        @keyframes strengthShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .strength-bar.weak { width: 25%; background: var(--error); }
+        .strength-bar.fair { width: 50%; background: var(--warning); }
+        .strength-bar.good { width: 75%; background: var(--primary); }
+        .strength-bar.strong { width: 100%; background: var(--success); }
+
+        .strength-text {
+            font-size: 11px;
+            margin-top: 4px;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .strength-text.weak { color: var(--error); }
+        .strength-text.fair { color: var(--warning); }
+        .strength-text.good { color: var(--primary); }
+        .strength-text.strong { color: var(--success); }
+
+        /* === SUBMIT BUTTON === */
+        .auth-submit {
+            width: 100%;
+            padding: 16px;
+            margin-top: 8px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 20px rgba(0, 180, 216, 0.3);
+        }
+
+        .auth-submit:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 8px 30px rgba(0, 180, 216, 0.4),
+                0 0 40px rgba(0, 240, 255, 0.2);
+        }
+
+        .auth-submit:active {
+            transform: translateY(0);
+        }
+
+        .auth-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .auth-submit:hover::before {
+            left: 100%;
+        }
+
+        .auth-submit.loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .auth-submit .btn-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-submit .btn-loader {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .auth-submit.loading .btn-text {
+            visibility: hidden;
+        }
+
+        .auth-submit.loading .btn-loader {
+            display: block;
+        }
+
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* === DIVIDER === */
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            margin: 24px 0;
+            gap: 16px;
+        }
+
+        .auth-divider::before, .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+        }
+
+        .auth-divider span {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* === GOOGLE BUTTON === */
+        .google-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .google-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+            transform: translateY(-1px);
+        }
+
+        .google-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* === NOTIFICATION === */
+        .auth-notification {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+            padding: 16px 24px;
+            border-radius: 14px;
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transform: translateX(120%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            max-width: 360px;
+        }
+
+        .auth-notification.show {
+            transform: translateX(0);
+        }
+
+        .auth-notification.success {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: rgba(0, 255, 136, 0.3);
+            color: var(--success);
+        }
+
+        .auth-notification.error {
+            background: rgba(255, 68, 68, 0.1);
+            border-color: rgba(255, 68, 68, 0.3);
+            color: var(--error);
+        }
+
+        /* === BACK BUTTON === */
+        .back-to-home {
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-home:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+        }
+
+        /* === FORGOT PASSWORD LINK === */
+        .forgot-password {
+            text-align: right;
+            margin-top: -8px;
+            margin-bottom: 16px;
+        }
+
+        .forgot-password a {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .forgot-password a:hover {
+            color: var(--primary);
+        }
+
+        /* === TERMS === */
+        .auth-terms {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .auth-terms a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* === VALIDATION === */
+        .input-group.error input {
+            border-color: var(--error);
+            box-shadow: 0 0 0 3px rgba(255, 68, 68, 0.1);
+        }
+
+        .input-group.error .input-icon {
+            color: var(--error);
+        }
+
+        .input-group .error-message {
+            font-size: 11px;
+            color: var(--error);
+            margin-top: 4px;
+            display: none;
+            font-family: 'Inter', sans-serif;
+            animation: errorShake 0.4s ease;
+        }
+
+        .input-group.error .error-message {
+            display: block;
+        }
+
+        @keyframes errorShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .input-group.success input {
+            border-color: var(--success);
+        }
+
+        .input-group.success .input-icon {
+            color: var(--success);
+        }
+
+        /* === MOUSE FOLLOWER === */
+        .mouse-follower {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 3;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+            filter: blur(40px);
+        }
+
+        /* === MATRIX RAIN EFFECT === */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        .matrix-column {
+            position: absolute;
+            top: -100%;
+            font-family: 'Orbitron', monospace;
+            font-size: 14px;
+            color: var(--primary);
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            animation: matrixFall linear infinite;
+            text-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        @keyframes matrixFall {
+            0% { top: -100%; opacity: 0; }
+            5% { opacity: 1; }
+            95% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* === RESPONSIVE - MOBILE === */
+        @media (max-width: 600px) {
+            .auth-card {
+                padding: 32px 24px;
+                border-radius: 20px;
+            }
+
+            .auth-logo h1 {
+                font-size: 20px;
+                letter-spacing: 3px;
+            }
+
+            .auth-logo-icon {
+                width: 60px;
+                height: 60px;
+            }
+
+            .auth-logo-icon img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .corner-decor, .hud-element {
+                display: none;
+            }
+
+            .auth-notification {
+                left: 16px;
+                right: 16px;
+                top: 16px;
+                max-width: none;
+            }
+
+            .back-to-home {
+                top: 12px;
+                left: 12px;
+                padding: 8px 14px;
+                font-size: 11px;
+            }
+
+            .input-group input {
+                padding: 14px 14px 14px 44px;
+            }
+
+            .auth-submit {
+                padding: 14px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .auth-card {
+                padding: 24px 18px;
+            }
+
+            .auth-tabs {
+                margin-bottom: 24px;
+            }
+        }
+
+        /* === LOADING SCREEN === */
+        .auth-loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .auth-loading-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loading-orb {
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+
+        .loading-orb-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid transparent;
+        }
+
+        .loading-orb-ring:nth-child(1) {
+            border-top-color: var(--primary);
+            animation: orbSpin 1.5s linear infinite;
+        }
+
+        .loading-orb-ring:nth-child(2) {
+            width: 70%;
+            height: 70%;
+            top: 15%;
+            left: 15%;
+            border-right-color: var(--secondary);
+            animation: orbSpin 1s linear infinite reverse;
+        }
+
+        .loading-orb-ring:nth-child(3) {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            border-bottom-color: var(--accent);
+            animation: orbSpin 0.8s linear infinite;
+        }
+
+        @keyframes orbSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 24px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--text-muted);
+            animation: loadingPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loadingPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* === PARTICLE BURST ON SUCCESS === */
+        .success-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .success-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: burstParticle 1s ease-out forwards;
+        }
+
+        @keyframes burstParticle {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        /* === DNA HELIX DECORATION === */
+        .dna-helix {
+            position: fixed;
+            right: -20px;
+            top: 0;
+            height: 100%;
+            width: 60px;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .dna-dot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 6px var(--primary-glow);
+            animation: dnaRotate 4s ease-in-out infinite;
+        }
+
+        @keyframes dnaRotate {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(30px); }
+        }
+
+        .dna-dot.reverse {
+            background: var(--secondary);
+            box-shadow: 0 0 6px var(--secondary-glow);
+            animation-direction: reverse;
+        }
+
+        /* === ENERGY LINES === */
+        .energy-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .energy-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0;
+            animation: energyShoot 6s linear infinite;
+        }
+
+        @keyframes energyShoot {
+            0% { left: -100%; opacity: 0; }
+            5% { opacity: 0.6; }
+            95% { opacity: 0.6; }
+            100% { left: 200%; opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="auth-loading-screen" id="loadingScreen">
+        <div class="loading-orb">
+            <div class="loading-orb-ring"></div>
+            <div class="loading-orb-ring"></div>
+            <div class="loading-orb-ring"></div>
+        </div>
+        <div class="loading-text">INITIALIZING</div>
+    </div>
+
+    <!-- Mouse Follower -->
+    <div class="mouse-follower" id="mouseFollower"></div>
+
+    <!-- 3D Canvas -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Nebula Overlay -->
+    <div class="nebula-overlay"></div>
+
+    <!-- Cyber Grid -->
+    <div class="cyber-grid">
+        <div class="cyber-grid-plane"></div>
+    </div>
+
+    <!-- Matrix Rain -->
+    <div class="matrix-rain" id="matrixRain"></div>
+
+    <!-- Floating Particles -->
+    <div class="floating-particles" id="floatingParticles"></div>
+
+    <!-- Energy Lines -->
+    <div class="energy-lines" id="energyLines"></div>
+
+    <!-- DNA Helix -->
+    <div class="dna-helix" id="dnaHelix"></div>
+
+    <!-- Scanner Line -->
+    <div class="scanner-line"></div>
+
+    <!-- Corner Decorations -->
+    <div class="corner-decor top-left"></div>
+    <div class="corner-decor top-right"></div>
+    <div class="corner-decor bottom-left"></div>
+    <div class="corner-decor bottom-right"></div>
+
+    <!-- HUD Elements -->
+    <div class="hud-element hud-top-left">
+        <div>SYS.AUTH.V2.0</div>
+        <div id="hudTime">00:00:00</div>
+    </div>
+    <div class="hud-element hud-top-right">
+        <div>SECURE CONNECTION</div>
+        <div>ENCRYPTED: AES-256</div>
+    </div>
+    <div class="hud-element hud-bottom-left">
+        <div>PROTOCOL: TG-AUTH</div>
+        <div id="hudDate">2024.01.01</div>
+    </div>
+    <div class="hud-element hud-bottom-right">
+        <div>STATUS: ONLINE</div>
+        <div>LATENCY: <span id="hudLatency">12</span>ms</div>
+    </div>
+
+    <!-- Back Button -->
+    <a href="index.html" class="back-to-home">
+        <i class="fas fa-arrow-left"></i>
+        <span>HOME</span>
+    </a>
+
+    <!-- Notification -->
+    <div class="auth-notification" id="notification"></div>
+
+    <!-- Success Particles Container -->
+    <div class="success-particles" id="successParticles"></div>
+
+    <!-- Main Auth Card -->
+    <div class="auth-universe">
+        <div class="auth-card-wrapper">
+            <div class="auth-card" id="authCard">
+                <!-- Logo -->
+                <div class="auth-logo">
+                    <div class="auth-logo-icon">
+                        <div class="logo-ring"></div>
+                        <div class="logo-ring"></div>
+                        <img src="circlelogotaru.png" alt="TaruGuardians" onerror="this.style.display='none'">
+                    </div>
+                    <h1>TaruGuardians</h1>
+                    <div class="subtitle">Authentication Portal</div>
+                </div>
+
+                <!-- Tab Switcher -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="loginTab" onclick="switchTab('login')">Login</button>
+                    <button class="auth-tab" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+                    <div class="tab-indicator" id="tabIndicator"></div>
+                </div>
+
+                <!-- Forms Container -->
+                <div class="forms-container">
+                    <!-- Login Form -->
+                    <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="input-group">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="loginEmail" placeholder="Email Address" required autocomplete="email">
+                            <div class="input-glow"></div>
+                            <div class="error-message" id="loginEmailError">Please enter a valid email</div>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="loginPassword" placeholder="Password" required autocomplete="current-password">
+                            <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <div class="input-glow"></div>
+                            <div class="error-message" id="loginPasswordError">Password is required</div>
+                        </div>
+
+                        <div class="forgot-password">
+                            <a href="#">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="auth-submit" id="loginBtn">
+                            <span class="btn-text">Access Portal</span>
+                            <div class="btn-loader"><div class="spinner"></div></div>
+                        </button>
+
+                        <div class="auth-divider">
+                            <span>Or Continue With</span>
+                        </div>
+
+                        <button type="button" class="google-btn" onclick="handleGoogleLogin()">
+                            <svg viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                            </svg>
+                            <span>Continue with Google</span>
+                        </button>
+                    </form>
+
+                    <!-- Signup Form -->
+                    <form class="auth-form hidden" id="signupForm" onsubmit="handleSignup(event)">
+                        <div class="input-group">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="signupName" placeholder="Full Name" required autocomplete="name">
+                            <div class="input-glow"></div>
+                            <div class="error-message" id="signupNameError">Name is required</div>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="signupEmail" placeholder="Email Address" required autocomplete="email">
+                            <div class="input-glow"></div>
+                            <div class="error-message" id="signupEmailError">Please enter a valid email</div>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-phone input-icon"></i>
+                            <input type="tel" id="signupPhone" placeholder="Phone Number (optional)" autocomplete="tel">
+                            <div class="input-glow"></div>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-university input-icon"></i>
+                            <input type="text" id="signupCollege" placeholder="College / University (optional)" autocomplete="organization">
+                            <div class="input-glow"></div>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="signupPassword" placeholder="Create Password" required autocomplete="new-password" oninput="checkPasswordStrength(this.value)">
+                            <button type="button" class="password-toggle" onclick="togglePassword('signupPassword', this)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <div class="input-glow"></div>
+                            <div class="error-message" id="signupPasswordError">Password must be at least 6 characters</div>
+                            <div class="password-strength">
+                                <div class="strength-bar-container">
+                                    <div class="strength-bar" id="strengthBar"></div>
+                                </div>
+                                <div class="strength-text" id="strengthText"></div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required autocomplete="new-password">
+                            <div class="input-glow"></div>
+                            <div class="error-message" id="signupConfirmError">Passwords do not match</div>
+                        </div>
+
+                        <button type="submit" class="auth-submit" id="signupBtn">
+                            <span class="btn-text">Create Account</span>
+                            <div class="btn-loader"><div class="spinner"></div></div>
+                        </button>
+
+                        <div class="auth-divider">
+                            <span>Or Continue With</span>
+                        </div>
+
+                        <button type="button" class="google-btn" onclick="handleGoogleLogin()">
+                            <svg viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                            </svg>
+                            <span>Continue with Google</span>
+                        </button>
+
+                        <div class="auth-terms">
+                            By creating an account, you agree to our
+                            <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Frontend Auth Script -->
+    <script src="frontend-auth.js"></script>
+
+    <script>
+        /* ============================================================
+           LEGENDARY ANIMATION ENGINE
+           Ultra Premium Interactive Effects System
+           ============================================================ */
+
+        // === API Configuration ===
+        const API_BASE = window.location.origin + '/api';
+
+        // === Loading Screen ===
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hide');
+            }, 1500);
+        });
+
+        // === Three.js 3D Background ===
+        (function initThreeScene() {
+            try {
+                const canvas = document.getElementById('three-canvas');
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                renderer.setSize(window.innerWidth, window.innerHeight);
+
+                // Icosahedron wireframe core
+                const icoGeo = new THREE.IcosahedronGeometry(2.5, 1);
+                const icoMat = new THREE.ShaderMaterial({
+                    uniforms: {
+                        uTime: { value: 0 },
+                        uMouse: { value: new THREE.Vector2(0, 0) }
+                    },
+                    vertexShader: `
+                        varying vec3 vPos;
+                        uniform float uTime;
+                        void main() {
+                            vPos = position;
+                            vec3 p = position;
+                            p += sin(uTime * 0.5 + position.x * 3.0) * 0.15;
+                            p += cos(uTime * 0.3 + position.y * 2.0) * 0.1;
+                            gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+                        }
+                    `,
+                    fragmentShader: `
+                        uniform float uTime;
+                        varying vec3 vPos;
+                        void main() {
+                            float pulse = sin(uTime * 2.0 + vPos.y * 3.0) * 0.5 + 0.5;
+                            vec3 c1 = vec3(0.0, 0.94, 1.0);
+                            vec3 c2 = vec3(0.48, 0.18, 0.97);
+                            vec3 color = mix(c1, c2, pulse);
+                            float rim = 1.0 - abs(dot(normalize(vPos), vec3(0.0, 0.0, 1.0)));
+                            float alpha = rim * 0.4 * (0.6 + 0.4 * pulse);
+                            gl_FragColor = vec4(color, alpha);
+                        }
+                    `,
+                    transparent: true,
+                    wireframe: true,
+                    side: THREE.DoubleSide
+                });
+                const ico = new THREE.Mesh(icoGeo, icoMat);
+                scene.add(ico);
+
+                // Torus knot
+                const torusGeo = new THREE.TorusKnotGeometry(1.2, 0.3, 100, 16);
+                const torusMat = new THREE.ShaderMaterial({
+                    uniforms: { uTime: { value: 0 } },
+                    vertexShader: `
+                        varying vec3 vPos;
+                        uniform float uTime;
+                        void main() {
+                            vPos = position;
+                            vec3 p = position;
+                            p += sin(uTime + position.z * 2.0) * 0.08;
+                            gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+                        }
+                    `,
+                    fragmentShader: `
+                        uniform float uTime;
+                        varying vec3 vPos;
+                        void main() {
+                            float pulse = sin(uTime * 1.5 + vPos.x * 4.0) * 0.5 + 0.5;
+                            vec3 color = mix(vec3(1.0, 0.18, 0.46), vec3(1.0, 0.84, 0.0), pulse);
+                            float rim = pow(1.0 - abs(dot(normalize(vPos), vec3(0.0, 0.0, 1.0))), 2.0);
+                            gl_FragColor = vec4(color, rim * 0.2);
+                        }
+                    `,
+                    transparent: true,
+                    wireframe: true
+                });
+                const torus = new THREE.Mesh(torusGeo, torusMat);
+                scene.add(torus);
+
+                // Particle field
+                const pCount = 3000;
+                const pGeo = new THREE.BufferGeometry();
+                const pPos = new Float32Array(pCount * 3);
+                const pColors = new Float32Array(pCount * 3);
+                const pVelocities = [];
+
+                for (let i = 0; i < pCount; i++) {
+                    const theta = Math.random() * Math.PI * 2;
+                    const phi = Math.acos(2 * Math.random() - 1);
+                    const r = 5 + Math.random() * 15;
+                    pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+                    pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+                    pPos[i * 3 + 2] = r * Math.cos(phi);
+
+                    const colorChoice = Math.random();
+                    if (colorChoice < 0.33) {
+                        pColors[i * 3] = 0; pColors[i * 3 + 1] = 0.94; pColors[i * 3 + 2] = 1;
+                    } else if (colorChoice < 0.66) {
+                        pColors[i * 3] = 0.48; pColors[i * 3 + 1] = 0.18; pColors[i * 3 + 2] = 0.97;
+                    } else {
+                        pColors[i * 3] = 1; pColors[i * 3 + 1] = 0.18; pColors[i * 3 + 2] = 0.46;
+                    }
+
+                    pVelocities.push({
+                        x: (Math.random() - 0.5) * 0.005,
+                        y: (Math.random() - 0.5) * 0.005,
+                        z: (Math.random() - 0.5) * 0.005
+                    });
+                }
+
+                pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+                pGeo.setAttribute('color', new THREE.BufferAttribute(pColors, 3));
+                const pMat = new THREE.PointsMaterial({
+                    size: 0.06,
+                    vertexColors: true,
+                    transparent: true,
+                    opacity: 0.8,
+                    blending: THREE.AdditiveBlending
+                });
+                const particles = new THREE.Points(pGeo, pMat);
+                scene.add(particles);
+
+                // Lighting
+                scene.add(new THREE.AmbientLight(0x404040, 0.5));
+                const pLight1 = new THREE.PointLight(0x00f0ff, 2, 20);
+                pLight1.position.set(5, 5, 5);
+                scene.add(pLight1);
+                const pLight2 = new THREE.PointLight(0x7b2ff7, 1.5, 15);
+                pLight2.position.set(-5, -5, -5);
+                scene.add(pLight2);
+
+                camera.position.set(0, 0, 8);
+
+                let mouseX = 0, mouseY = 0;
+                document.addEventListener('mousemove', (e) => {
+                    mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                    mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+                    icoMat.uniforms.uMouse.value.set(mouseX, mouseY);
+                });
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    const t = performance.now() * 0.001;
+
+                    icoMat.uniforms.uTime.value = t;
+                    torusMat.uniforms.uTime.value = t;
+
+                    ico.rotation.x = t * 0.15 + mouseY * 0.3;
+                    ico.rotation.y = t * 0.2 + mouseX * 0.3;
+
+                    torus.rotation.x = t * 0.1;
+                    torus.rotation.y = t * 0.15;
+                    torus.rotation.z = t * 0.05;
+
+                    const positions = pGeo.attributes.position.array;
+                    for (let i = 0; i < pCount; i++) {
+                        positions[i * 3] += pVelocities[i].x;
+                        positions[i * 3 + 1] += pVelocities[i].y;
+                        positions[i * 3 + 2] += pVelocities[i].z;
+
+                        const dist = Math.sqrt(
+                            positions[i * 3] ** 2 +
+                            positions[i * 3 + 1] ** 2 +
+                            positions[i * 3 + 2] ** 2
+                        );
+
+                        if (dist > 20 || dist < 3) {
+                            pVelocities[i].x *= -1;
+                            pVelocities[i].y *= -1;
+                            pVelocities[i].z *= -1;
+                        }
+                    }
+                    pGeo.attributes.position.needsUpdate = true;
+
+                    particles.rotation.y = t * 0.02;
+
+                    renderer.render(scene, camera);
+                }
+                animate();
+
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+            } catch (e) {
+                console.warn('WebGL not available, continuing without 3D');
+            }
+        })();
+
+        // === Matrix Rain Generator ===
+        (function initMatrixRain() {
+            const container = document.getElementById('matrixRain');
+            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            const columns = Math.floor(window.innerWidth / 30);
+
+            for (let i = 0; i < columns; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = (i * 30 + Math.random() * 10) + 'px';
+                column.style.animationDuration = (8 + Math.random() * 12) + 's';
+                column.style.animationDelay = Math.random() * 8 + 's';
+                column.style.fontSize = (10 + Math.random() * 6) + 'px';
+
+                let text = '';
+                const length = 10 + Math.floor(Math.random() * 20);
+                for (let j = 0; j < length; j++) {
+                    text += chars[Math.floor(Math.random() * chars.length)] + '\n';
+                }
+                column.textContent = text;
+                container.appendChild(column);
+            }
+        })();
+
+        // === Floating Geometric Particles ===
+        (function initFloatingParticles() {
+            const container = document.getElementById('floatingParticles');
+            const types = ['circle', 'triangle', 'diamond', 'hexagon', 'ring'];
+
+            for (let i = 0; i < 40; i++) {
+                const particle = document.createElement('div');
+                const type = types[Math.floor(Math.random() * types.length)];
+                particle.className = `geo-particle ${type}`;
+
+                const size = 6 + Math.random() * 20;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (15 + Math.random() * 25) + 's';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+
+                container.appendChild(particle);
+            }
+        })();
+
+        // === Energy Lines ===
+        (function initEnergyLines() {
+            const container = document.getElementById('energyLines');
+            for (let i = 0; i < 8; i++) {
+                const line = document.createElement('div');
+                line.className = 'energy-line';
+                line.style.top = (10 + Math.random() * 80) + '%';
+                line.style.width = (20 + Math.random() * 40) + '%';
+                line.style.animationDuration = (4 + Math.random() * 8) + 's';
+                line.style.animationDelay = Math.random() * 6 + 's';
+                container.appendChild(line);
+            }
+        })();
+
+        // === DNA Helix ===
+        (function initDNAHelix() {
+            const container = document.getElementById('dnaHelix');
+            for (let i = 0; i < 30; i++) {
+                const dot1 = document.createElement('div');
+                dot1.className = 'dna-dot';
+                dot1.style.top = (i * 3.3) + '%';
+                dot1.style.animationDelay = (i * 0.15) + 's';
+                container.appendChild(dot1);
+
+                const dot2 = document.createElement('div');
+                dot2.className = 'dna-dot reverse';
+                dot2.style.top = (i * 3.3) + '%';
+                dot2.style.animationDelay = (i * 0.15) + 's';
+                container.appendChild(dot2);
+            }
+        })();
+
+        // === Mouse Follower ===
+        (function initMouseFollower() {
+            const follower = document.getElementById('mouseFollower');
+            let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+            let fx = mx, fy = my;
+
+            document.addEventListener('mousemove', (e) => {
+                mx = e.clientX;
+                my = e.clientY;
+            });
+
+            function updateFollower() {
+                fx += (mx - fx) * 0.08;
+                fy += (my - fy) * 0.08;
+                follower.style.left = fx + 'px';
+                follower.style.top = fy + 'px';
+                requestAnimationFrame(updateFollower);
+            }
+            updateFollower();
+        })();
+
+        // === HUD Clock ===
+        (function initHUD() {
+            function updateHUD() {
+                const now = new Date();
+                document.getElementById('hudTime').textContent =
+                    now.toTimeString().split(' ')[0];
+                document.getElementById('hudDate').textContent =
+                    now.toISOString().split('T')[0].replace(/-/g, '.');
+                document.getElementById('hudLatency').textContent =
+                    Math.floor(8 + Math.random() * 15);
+            }
+            updateHUD();
+            setInterval(updateHUD, 1000);
+        })();
+
+        // === 3D Card Tilt Effect ===
+        (function initCardTilt() {
+            const card = document.getElementById('authCard');
+            const wrapper = document.querySelector('.auth-card-wrapper');
+
+            wrapper.addEventListener('mousemove', (e) => {
+                const rect = wrapper.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+
+                const rotateX = (y - 0.5) * -8;
+                const rotateY = (x - 0.5) * 8;
+
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            wrapper.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateX(0) rotateY(0)';
+            });
+        })();
+
+        // === Tab Switching ===
+        let currentTab = 'login';
+
+        function switchTab(tab) {
+            if (tab === currentTab) return;
+
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const loginTabBtn = document.getElementById('loginTab');
+            const signupTabBtn = document.getElementById('signupTab');
+            const indicator = document.getElementById('tabIndicator');
+
+            clearErrors();
+
+            if (tab === 'signup') {
+                loginForm.style.display = 'none';
+                signupForm.classList.remove('hidden');
+                signupForm.style.display = 'block';
+
+                loginTabBtn.classList.remove('active');
+                signupTabBtn.classList.add('active');
+                indicator.classList.add('signup');
+
+                // Re-trigger input animations
+                signupForm.querySelectorAll('.input-group').forEach((g, i) => {
+                    g.style.animation = 'none';
+                    g.offsetHeight;
+                    g.style.animation = `inputAppear 0.5s ease ${i * 0.08}s forwards`;
+                    g.style.opacity = '0';
+                });
+            } else {
+                signupForm.style.display = 'none';
+                signupForm.classList.add('hidden');
+                loginForm.style.display = 'block';
+
+                signupTabBtn.classList.remove('active');
+                loginTabBtn.classList.add('active');
+                indicator.classList.remove('signup');
+
+                loginForm.querySelectorAll('.input-group').forEach((g, i) => {
+                    g.style.animation = 'none';
+                    g.offsetHeight;
+                    g.style.animation = `inputAppear 0.5s ease ${i * 0.08}s forwards`;
+                    g.style.opacity = '0';
+                });
+            }
+
+            currentTab = tab;
+
+            // GSAP card morph
+            if (typeof gsap !== 'undefined') {
+                gsap.fromTo('.auth-card', {
+                    scale: 0.98,
+                    boxShadow: '0 0 60px rgba(0, 240, 255, 0.15)'
+                }, {
+                    scale: 1,
+                    boxShadow: '0 0 40px rgba(0, 240, 255, 0.05), 0 25px 60px rgba(0, 0, 0, 0.5)',
+                    duration: 0.5,
+                    ease: 'back.out(1.7)'
+                });
+            }
+        }
+
+        // === Password Toggle ===
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // === Password Strength ===
+        function checkPasswordStrength(password) {
+            const bar = document.getElementById('strengthBar');
+            const text = document.getElementById('strengthText');
+            let score = 0;
+
+            if (password.length >= 6) score++;
+            if (password.length >= 10) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+
+            bar.className = 'strength-bar';
+            text.className = 'strength-text';
+
+            if (password.length === 0) {
+                text.textContent = '';
+                bar.style.width = '0%';
+                return;
+            }
+
+            if (score <= 1) {
+                bar.classList.add('weak');
+                text.classList.add('weak');
+                text.textContent = '● WEAK - Add uppercase, numbers & symbols';
+            } else if (score <= 2) {
+                bar.classList.add('fair');
+                text.classList.add('fair');
+                text.textContent = '●● FAIR - Getting better';
+            } else if (score <= 3) {
+                bar.classList.add('good');
+                text.classList.add('good');
+                text.textContent = '●●● GOOD - Almost there';
+            } else {
+                bar.classList.add('strong');
+                text.classList.add('strong');
+                text.textContent = '●●●● STRONG - Excellent password!';
+            }
+        }
+
+        // === Validation ===
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function clearErrors() {
+            document.querySelectorAll('.input-group').forEach(g => {
+                g.classList.remove('error', 'success');
+            });
+        }
+
+        function showError(inputId, errorId, message) {
+            const group = document.getElementById(inputId).closest('.input-group');
+            group.classList.add('error');
+            group.classList.remove('success');
+            if (errorId) {
+                const errorEl = document.getElementById(errorId);
+                if (errorEl) errorEl.textContent = message;
+            }
+        }
+
+        function showSuccess(inputId) {
+            const group = document.getElementById(inputId).closest('.input-group');
+            group.classList.remove('error');
+            group.classList.add('success');
+        }
+
+        // === Notification ===
+        function showNotification(message, type = 'success') {
+            const notif = document.getElementById('notification');
+            notif.textContent = message;
+            notif.className = `auth-notification ${type} show`;
+
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 4000);
+        }
+
+        // === Success Particle Burst ===
+        function createSuccessBurst() {
+            const container = document.getElementById('successParticles');
+            const colors = ['#00f0ff', '#7b2ff7', '#ff2d75', '#ffd700', '#00ff88'];
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'success-particle';
+                particle.style.left = centerX + 'px';
+                particle.style.top = centerY + 'px';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.boxShadow = `0 0 6px ${particle.style.background}`;
+
+                const angle = (Math.PI * 2 * i) / 60;
+                const velocity = 100 + Math.random() * 200;
+                particle.style.setProperty('--tx', Math.cos(angle) * velocity + 'px');
+                particle.style.setProperty('--ty', Math.sin(angle) * velocity + 'px');
+
+                container.appendChild(particle);
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        // === Login Handler ===
+        async function handleLogin(e) {
+            e.preventDefault();
+            clearErrors();
+
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            let hasError = false;
+
+            if (!validateEmail(email)) {
+                showError('loginEmail', 'loginEmailError', 'Please enter a valid email address');
+                hasError = true;
+            }
+
+            if (!password) {
+                showError('loginPassword', 'loginPasswordError', 'Password is required');
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            const btn = document.getElementById('loginBtn');
+            btn.classList.add('loading');
+
+            try {
+                const response = await fetch(API_BASE + '/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    TaruAuth.saveAuth(data.token, data.refreshToken, data.user);
+                    createSuccessBurst();
+                    showNotification('Welcome back, ' + data.user.name + '!', 'success');
+
+                    setTimeout(() => {
+                        if (data.user.role === 'admin') {
+                            window.location.href = 'admin.html';
+                        } else {
+                            window.location.href = 'dashboard.html';
+                        }
+                    }, 1500);
+                } else {
+                    showNotification(data.message || 'Login failed', 'error');
+                    showError('loginEmail', 'loginEmailError', data.message || 'Invalid credentials');
+                }
+            } catch (error) {
+                showNotification('Connection error. Please try again.', 'error');
+            } finally {
+                btn.classList.remove('loading');
+            }
+        }
+
+        // === Signup Handler ===
+        async function handleSignup(e) {
+            e.preventDefault();
+            clearErrors();
+
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const college = document.getElementById('signupCollege').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+            let hasError = false;
+
+            if (!name) {
+                showError('signupName', 'signupNameError', 'Full name is required');
+                hasError = true;
+            }
+
+            if (!validateEmail(email)) {
+                showError('signupEmail', 'signupEmailError', 'Please enter a valid email address');
+                hasError = true;
+            }
+
+            if (password.length < 6) {
+                showError('signupPassword', 'signupPasswordError', 'Password must be at least 6 characters');
+                hasError = true;
+            }
+
+            if (password !== confirmPassword) {
+                showError('signupConfirmPassword', 'signupConfirmError', 'Passwords do not match');
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            const btn = document.getElementById('signupBtn');
+            btn.classList.add('loading');
+
+            try {
+                const response = await fetch(API_BASE + '/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password, phone, college })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    TaruAuth.saveAuth(data.token, data.refreshToken, data.user);
+                    createSuccessBurst();
+                    showNotification('Account created! Welcome, ' + data.user.name + '!', 'success');
+
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    showNotification(data.message || 'Registration failed', 'error');
+                    if (data.message && data.message.includes('email')) {
+                        showError('signupEmail', 'signupEmailError', data.message);
+                    }
+                }
+            } catch (error) {
+                showNotification('Connection error. Please try again.', 'error');
+            } finally {
+                btn.classList.remove('loading');
+            }
+        }
+
+        // === Google Login ===
+        function handleGoogleLogin() {
+            showNotification('Google Sign-In: Configure GOOGLE_CLIENT_ID in backend/.env', 'error');
+        }
+
+        // === Input Real-time Validation ===
+        document.querySelectorAll('input[type="email"]').forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value && !validateEmail(this.value)) {
+                    this.closest('.input-group').classList.add('error');
+                } else if (this.value) {
+                    this.closest('.input-group').classList.add('success');
+                    this.closest('.input-group').classList.remove('error');
+                }
+            });
+        });
+
+        // === GSAP Entrance Animations ===
+        if (typeof gsap !== 'undefined') {
+            gsap.from('.auth-logo-icon', {
+                duration: 1.2,
+                scale: 0,
+                rotation: 720,
+                ease: 'back.out(1.7)',
+                delay: 1.5
+            });
+
+            gsap.from('.auth-logo h1', {
+                duration: 0.8,
+                y: 30,
+                opacity: 0,
+                ease: 'power3.out',
+                delay: 2
+            });
+
+            gsap.from('.auth-logo .subtitle', {
+                duration: 0.6,
+                y: 20,
+                opacity: 0,
+                ease: 'power3.out',
+                delay: 2.3
+            });
+
+            gsap.from('.auth-tabs', {
+                duration: 0.6,
+                y: 20,
+                opacity: 0,
+                ease: 'power3.out',
+                delay: 2.5
+            });
+        }
+
+        // === Auto redirect if already logged in ===
+        if (typeof TaruAuth !== 'undefined' && TaruAuth.isLoggedIn()) {
+            const user = TaruAuth.getUser();
+            if (user && user.role === 'admin') {
+                window.location.href = 'admin.html';
+            } else {
+                window.location.href = 'dashboard.html';
+            }
+        }
+
+        // === Check URL params for tab ===
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('tab') === 'signup') {
+            setTimeout(() => switchTab('signup'), 100);
+        }
+    </script>
+</body>
+</html>

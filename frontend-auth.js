@@ -1,229 +1,184 @@
-// Authentication System
-let currentUser = null;
-let authToken = null;
+/* ============================================================
+   TaruGuardians Frontend Authentication System
+   Shared auth logic for all pages
+   ============================================================ */
 
-// DOM Elements
-const authModal = document.getElementById('authModal');
-const loginForm = document.getElementById('loginForm');
-const registerForm = document.getElementById('registerForm');
-const authToggle = document.getElementById('authToggle');
-const authBtn = document.getElementById('authBtn');
-const userProfile = document.getElementById('userProfile');
-const userNameDisplay = document.getElementById('userNameDisplay');
-const logoutBtn = document.getElementById('logoutBtn');
-const certificatesSection = document.getElementById('certificatesSection');
-const closeModal = document.querySelector('.close');
+const TaruAuth = (function () {
+    const API_BASE = window.location.origin + '/api';
+    const TOKEN_KEY = 'taru_token';
+    const REFRESH_KEY = 'taru_refresh_token';
+    const USER_KEY = 'taru_user';
 
-// Initialize
+    function saveAuth(token, refreshToken, user) {
+        localStorage.setItem(TOKEN_KEY, token);
+        if (refreshToken) localStorage.setItem(REFRESH_KEY, refreshToken);
+        localStorage.setItem(USER_KEY, JSON.stringify(user));
+    }
+
+    function getToken() {
+        return localStorage.getItem(TOKEN_KEY);
+    }
+
+    function getRefreshToken() {
+        return localStorage.getItem(REFRESH_KEY);
+    }
+
+    function getUser() {
+        try {
+            const raw = localStorage.getItem(USER_KEY);
+            return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function isLoggedIn() {
+        const token = getToken();
+        if (!token) return false;
+        try {
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            return payload.exp * 1000 > Date.now();
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function logout() {
+        const token = getToken();
+        if (token) {
+            fetch(API_BASE + '/auth/logout', {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Bearer ' + token,
+                    'Content-Type': 'application/json'
+                }
+            }).catch(function() {});
+        }
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(REFRESH_KEY);
+        localStorage.removeItem(USER_KEY);
+        window.location.href = 'auth.html';
+    }
+
+    async function authFetch(url, options) {
+        options = options || {};
+        var token = getToken();
+
+        if (!token) {
+            logout();
+            throw new Error('No token');
+        }
+
+        options.headers = options.headers || {};
+        options.headers['Authorization'] = 'Bearer ' + token;
+
+        if (!(options.body instanceof FormData)) {
+            options.headers['Content-Type'] = 'application/json';
+        }
+
+        var response = await fetch(API_BASE + url, options);
+
+        if (response.status === 401) {
+            var data = await response.json();
+            if (data.expired) {
+                var refreshed = await refreshAuthToken();
+                if (refreshed) {
+                    token = getToken();
+                    options.headers['Authorization'] = 'Bearer ' + token;
+                    response = await fetch(API_BASE + url, options);
+                } else {
+                    logout();
+                    throw new Error('Session expired');
+                }
+            } else {
+                logout();
+                throw new Error('Unauthorized');
+            }
+        }
+
+        return response;
+    }
+
+    async function refreshAuthToken() {
+        var refreshToken = getRefreshToken();
+        if (!refreshToken) return false;
+
+        try {
+            var response = await fetch(API_BASE + '/auth/refresh', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ refreshToken: refreshToken })
+            });
+
+            var data = await response.json();
+            if (data.success) {
+                localStorage.setItem(TOKEN_KEY, data.token);
+                localStorage.setItem(REFRESH_KEY, data.refreshToken);
+                return true;
+            }
+            return false;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function requireAuth() {
+        if (!isLoggedIn()) {
+            window.location.href = 'auth.html';
+            return false;
+        }
+        return true;
+    }
+
+    function requireAdmin() {
+        if (!requireAuth()) return false;
+        var user = getUser();
+        if (!user || user.role !== 'admin') {
+            window.location.href = 'dashboard.html';
+            return false;
+        }
+        return true;
+    }
+
+    function updateNavbar() {
+        var loginBtns = document.querySelectorAll('.auth-login-btn');
+        var userMenus = document.querySelectorAll('.auth-user-menu');
+        var userNames = document.querySelectorAll('.auth-user-name');
+        var userAvatars = document.querySelectorAll('.auth-user-avatar');
+
+        if (isLoggedIn()) {
+            var user = getUser();
+            loginBtns.forEach(function(btn) { btn.style.display = 'none'; });
+            userMenus.forEach(function(menu) { menu.style.display = 'flex'; });
+            userNames.forEach(function(el) { el.textContent = user ? user.name : 'User'; });
+            userAvatars.forEach(function(el) {
+                if (user && user.profilePicture) {
+                    el.src = user.profilePicture;
+                }
+            });
+        } else {
+            loginBtns.forEach(function(btn) { btn.style.display = 'inline-flex'; });
+            userMenus.forEach(function(menu) { menu.style.display = 'none'; });
+        }
+    }
+
+    return {
+        saveAuth: saveAuth,
+        getToken: getToken,
+        getRefreshToken: getRefreshToken,
+        getUser: getUser,
+        isLoggedIn: isLoggedIn,
+        logout: logout,
+        authFetch: authFetch,
+        requireAuth: requireAuth,
+        requireAdmin: requireAdmin,
+        updateNavbar: updateNavbar,
+        API_BASE: API_BASE
+    };
+})();
+
 document.addEventListener('DOMContentLoaded', function() {
-    checkAuthStatus();
-    setupEventListeners();
+    if (typeof TaruAuth !== 'undefined') {
+        TaruAuth.updateNavbar();
+    }
 });
-
-function setupEventListeners() {
-    authBtn.addEventListener('click', showAuthModal);
-    closeModal.addEventListener('click', hideAuthModal);
-    authToggle.addEventListener('click', toggleAuthForms);
-    logoutBtn.addEventListener('click', handleLogout);
-
-    loginForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const email = document.getElementById('loginEmail').value;
-        const password = document.getElementById('loginPassword').value;
-        handleLogin(email, password);
-    });
-
-    registerForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const formData = {
-            name: document.getElementById('registerName').value,
-            email: document.getElementById('registerEmail').value,
-            password: document.getElementById('registerPassword').value,
-            phone: document.getElementById('registerPhone').value,
-            college: document.getElementById('registerCollege').value,
-            year: document.getElementById('registerYear').value
-        };
-        handleRegistration(formData);
-    });
-
-    // Close modal when clicking outside
-    window.addEventListener('click', function(e) {
-        if (e.target === authModal) {
-            hideAuthModal();
-        }
-    });
-}
-
-function checkAuthStatus() {
-    const token = localStorage.getItem('authToken');
-    const user = localStorage.getItem('currentUser');
-
-    if (token && user) {
-        authToken = token;
-        currentUser = JSON.parse(user);
-        updateUIForLoggedInUser();
-    }
-}
-
-function updateUIForLoggedInUser() {
-    authBtn.style.display = 'none';
-    userProfile.style.display = 'block';
-    userNameDisplay.textContent = currentUser.name;
-    certificatesSection.style.display = 'block';
-    loadUserCertificates();
-}
-
-function updateUIForLoggedOutUser() {
-    authBtn.style.display = 'block';
-    userProfile.style.display = 'none';
-    certificatesSection.style.display = 'none';
-}
-
-function showAuthModal() {
-    authModal.style.display = 'block';
-}
-
-function hideAuthModal() {
-    authModal.style.display = 'none';
-    loginForm.reset();
-    registerForm.reset();
-}
-
-function toggleAuthForms() {
-    if (loginForm.style.display === 'none') {
-        loginForm.style.display = 'block';
-        registerForm.style.display = 'none';
-        authToggle.textContent = "Don't have an account? Register";
-    } else {
-        loginForm.style.display = 'none';
-        registerForm.style.display = 'block';
-        authToggle.textContent = 'Already have an account? Login';
-    }
-}
-
-async function handleLogin(email, password) {
-    try {
-        const response = await fetch('/api/login', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ email, password }),
-        });
-
-        const data = await response.json();
-
-        if (response.ok) {
-            authToken = data.token;
-            currentUser = data.user;
-
-            localStorage.setItem('authToken', authToken);
-            localStorage.setItem('currentUser', JSON.stringify(currentUser));
-
-            updateUIForLoggedInUser();
-            hideAuthModal();
-            showNotification('Login successful!', 'success');
-        } else {
-            showNotification(data.message, 'error');
-        }
-    } catch (error) {
-        console.error('Login error:', error);
-        showNotification('Login failed. Please try again.', 'error');
-    }
-}
-
-async function handleRegistration(userData) {
-    try {
-        const response = await fetch('/api/register', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(userData),
-        });
-
-        const data = await response.json();
-
-        if (response.ok) {
-            showNotification('Registration successful! Please check your email.', 'success');
-            toggleAuthForms();
-        } else {
-            showNotification(data.message, 'error');
-        }
-    } catch (error) {
-        console.error('Registration error:', error);
-        showNotification('Registration failed. Please try again.', 'error');
-    }
-}
-
-async function loadUserCertificates() {
-    try {
-        const response = await fetch('/api/certificates', {
-            method: 'GET',
-            headers: {
-                'Authorization': `Bearer ${authToken}`,
-            },
-        });
-
-        if (response.ok) {
-            const certificates = await response.json();
-            displayCertificates(certificates);
-        }
-    } catch (error) {
-        console.error('Error loading certificates:', error);
-    }
-}
-
-function displayCertificates(certificates) {
-    const certificatesContainer = document.getElementById('certificatesContainer');
-
-    if (certificates.length === 0) {
-        certificatesContainer.innerHTML = '<p style="color: white; text-align: center;">No certificates available yet.</p>';
-        return;
-    }
-
-    certificatesContainer.innerHTML = certificates.map(cert => `
-        <div class="certificate-card">
-            <h3>${cert.eventName}</h3>
-            <p style="color: white;">Certificate ID: ${cert.certificateId}</p>
-            <p style="color: white;">Issued: ${new Date(cert.issueDate).toLocaleDateString()}</p>
-            <button onclick="downloadCertificate('${cert.certificateId}')" class="download-btn">
-                Download Certificate
-            </button>
-        </div>
-    `).join('');
-}
-
-async function downloadCertificate(certificateId) {
-    try {
-        const response = await fetch(`/api/certificates/${certificateId}/download`, {
-            method: 'GET',
-            headers: {
-                'Authorization': `Bearer ${authToken}`,
-            },
-        });
-
-        if (response.ok) {
-            showNotification('Certificate download started!', 'success');
-        } else {
-            showNotification('Failed to download certificate', 'error');
-        }
-    } catch (error) {
-        console.error('Download error:', error);
-        showNotification('Download failed. Please try again.', 'error');
-    }
-}
-
-function handleLogout() {
-    localStorage.removeItem('authToken');
-    localStorage.removeItem('currentUser');
-    authToken = null;
-    currentUser = null;
-    updateUIForLoggedOutUser();
-    showNotification('Logged out successfully', 'success');
-}
-
-function showNotification(message, type) {
-    // Simple notification implementation
-    alert(message);
-}
