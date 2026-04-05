@@ -134,7 +134,7 @@ router.post('/login', async (req, res) => {
 // POST /api/auth/google
 router.post('/google', async (req, res) => {
     try {
-        const { credential } = req.body;
+        const { credential, tokenType } = req.body;
 
         if (!credential) {
             return res.status(400).json({
@@ -145,10 +145,9 @@ router.post('/google', async (req, res) => {
 
         let googleUser;
 
-        // Auto-detect token type: JWTs (ID tokens) contain dots, access tokens are opaque
-        const isIdToken = credential.includes('.');
-
-        if (isIdToken) {
+        // Use the explicit tokenType from the client to determine the verification flow.
+        // 'access_token' = OAuth2 popup flow, anything else (or missing) = ID token (One Tap) flow.
+        if (tokenType !== 'access_token') {
             // ID token flow (One Tap): verify with google-auth-library (checks audience)
             googleUser = await verifyGoogleToken(credential);
         } else {

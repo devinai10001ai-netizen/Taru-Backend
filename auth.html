@@ -2244,7 +2244,8 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        credential: tokenResponse.access_token
+                        credential: tokenResponse.access_token,
+                        tokenType: 'access_token'
                     })
                 });
 
